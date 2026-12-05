@@ -73,12 +73,32 @@ export async function POST(request) {
       const normalized = normalizeResult(aiRes.data);
       outcome = 'success';
       status = normalized.status;
+      console.log(
+        '[api/analyze]',
+        JSON.stringify({
+          source: 'ai',
+          status: normalized.status,
+          confidence: normalized.confidence,
+          item: normalized.item?.name,
+          category: normalized.item?.category,
+          imgBytes: images[0]?.length || 0,
+          ms: Math.round(performance.now() - startedAt),
+        })
+      );
       return Response.json({ ...normalized, _meta: { source: 'ai' } });
     }
 
     const fb = fallbackAnalyze();
     outcome = 'fallback';
     status = fb.status;
+    console.log(
+      '[api/analyze]',
+      JSON.stringify({
+        source: 'fallback',
+        imgBytes: images[0]?.length || 0,
+        ms: Math.round(performance.now() - startedAt),
+      })
+    );
     return Response.json({ ...fb, _meta: { source: 'fallback' } });
   } catch (err) {
     console.error('[api/analyze] error:', err?.message || err);

@@ -687,7 +687,15 @@ function drawSpark(){
  $('#spark').innerHTML=`<polygon points="0,${H} ${pts.join(' ')} ${W},${H}" fill="#d9ede2"/><polyline points="${pts.join(' ')}" fill="none" stroke="#172b27" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
 }
 
-/* 이미지 압축 (긴 변 768px, JPEG 75% — 빠른 Vision 분석용) */
+/* 이미지 압축 (긴 변 768px, JPEG 75% — 실패 시 원본 DataURL 폴백) */
+function readAsDataUrl(file){
+ return new Promise((resolve,reject)=>{
+  const r=new FileReader();
+  r.onload=()=>resolve(String(r.result||''));
+  r.onerror=()=>reject(new Error('파일 읽기 실패'));
+  r.readAsDataURL(file);
+ });
+}
 function compressImage(file){
  return new Promise((resolve,reject)=>{
   const url=URL.createObjectURL(file);
@@ -700,7 +708,7 @@ function compressImage(file){
    cv.getContext('2d').drawImage(img,0,0,w,h);
    resolve(cv.toDataURL('image/jpeg',.75));
   };
-  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('이미지 로드 실패'))};
+  img.onerror=()=>{URL.revokeObjectURL(url);readAsDataUrl(file).then(resolve,reject)};
   img.src=url;
  });
 }
@@ -769,7 +777,8 @@ async function analyze(){
  const ctrl=new AbortController();
  const killer=setTimeout(()=>ctrl.abort(),16000);
  try{
-  const imgPayload=S.photoDataUrl||(await examplePhotoDataUrl());
+  const imgPayload=S.photo==='ex'?(await examplePhotoDataUrl()):S.photoDataUrl;
+  if(!imgPayload)throw new Error('이미지를 읽을 수 없어요 (JPG/PNG로 올려주세요)');
   const req=fetch('/api/analyze',{
    method:'POST',
    signal:ctrl.signal,
@@ -968,7 +977,7 @@ document.addEventListener('click',e=>{
   case 'back':back();break;
   case 'example':S.photo='ex';S.photoDataUrl=null;analyze();break;
   case 'pick':$('#file').click();break;
-  case 'force':S.demo='ok';S.resultStatus='ok';S.phase='done';render(true);break;
+  case 'force':S.demo='ok';S.resultStatus='ok';S.phase='done';if(S.ai.status!=='ok'){S.item={name:'',cat:'기타',size:'중형',qty:1};S.edited=['name']}render(true);break;
   case 'demo':S.demo=v;if(S.photo)analyze();else render(true);break;
   case 'set':S.item[b.dataset.f]=v;if(!S.edited.includes(b.dataset.f))S.edited.push(b.dataset.f);render(true);break;
   case 'qty':S.item.qty=Math.max(1,Math.min(9,S.item.qty+ +b.dataset.d));if(!S.edited.includes('qty'))S.edited.push('qty');render(true);break;
