@@ -1,0 +1,18 @@
+{
+  "name": "keep-it",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check": "node --check api/analyze.js api/chat.js api/bootstrap.js api/storage.js api/rentals.js lib/ai.js lib/supabase.js lib/catalog.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "@vercel/functions": "3.12.1",
+    "ai": "7.1.1",
+    "zod": "4.6.7"
+  }
+}

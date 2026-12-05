@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>키빗 목업</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<style>
+/* VOICE 실제 출시 앱처럼 보이는 키빗 클릭 목업 (원본 UI 토큰 그대로)
+   IDEA iPhone 화면 안의 키빗 앱 + 옆에 플로우 목록과 AI/목업 표시
+   PICTURE 393×852 폰 프레임, 상태바·하단 CTA·바텀시트까지 갖춘 화면
+   COLOUR green #172b27, sage #d9ede2, gold #e6b977, ivory #f7f8f5
+   TYPE Noto Sans KR
+   LAYOUT 데스크톱: 왼쪽 목록 + 가운데 폰 / 모바일: 앱 화면만 */
+:root{--green:#172b27;--green2:#24413a;--ch:#202724;--sage:#d9ede2;--gold:#e6b977;--goldbg:#fbf1df;--ivory:#f7f8f5;--line:#e5e9e5;--mut:#747d78;--soft:#eff5f1;--red:#c4533a;color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#e6ebe7;color:var(--ch);font:14px/1.5 "Noto Sans KR",-apple-system,"Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:disabled{cursor:not-allowed}
+input,textarea,select{font:inherit;font-size:16px;color:var(--ch)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.stage{display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:24px 16px}
+.side{width:250px;position:sticky;top:24px}
+.side h1{font-size:22px;line-height:1.2;margin:0 0 6px;color:var(--green);letter-spacing:-.02em}
+.side p{margin:0 0 12px;color:var(--mut);font-size:13px}
+.flow{list-style:none;margin:0 0 14px;padding:0}
+.flow .grp{font-size:12px;font-weight:800;color:var(--mut);margin:12px 0 4px}
+.flow button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:6px 10px;border-radius:10px;font-size:13.5px}
+.flow button:hover{background:#fff}
+.flow button.on{background:var(--green);color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:#c3cbc6}
+.dot.ai{background:var(--gold)}
+.lg{display:grid;gap:6px;font-size:12.5px;background:#fff;border-radius:12px;padding:12px}
+.lg label{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.lg span{display:flex;align-items:center;gap:8px}
+.sw{width:22px;height:12px;border-radius:4px;border:2px solid var(--gold);background:var(--goldbg)}
+.sw.mk{border:2px dashed #9aa6a0;background:none}
+.phone{width:393px;height:852px;background:var(--ivory);border:11px solid #141a18;border-radius:54px;overflow:hidden;position:relative;box-shadow:0 30px 80px #172b2733;flex:none;display:flex;flex-direction:column}
+.sbar{height:46px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0 30px;font-weight:700;font-size:15px;position:relative;z-index:5;background:var(--sbg,var(--ivory));color:var(--sfg,var(--ch));transition:background .2s}
+.sbar::after{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);width:110px;height:30px;border-radius:20px;background:#141a18}
+.sbar .r{display:flex;gap:5px;align-items:center}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.scr{min-height:100%;display:flex;flex-direction:column;animation:in .22s ease-out}
+@keyframes in{from{opacity:.4;transform:translateX(18px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.scr{animation:none}}
+.grow{flex:1}
+@media(max-width:760px){.side{display:none}.stage{padding:0}.phone{width:100vw;height:100svh;border:0;border-radius:0}.sbar::after{display:none}}
+/* 공통 */
+.top{height:52px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 8px;flex:none}
+.top b{text-align:center;font-size:16px}
+.icb{width:42px;height:42px;display:grid;place-items:center;border-radius:12px}
+.icb:active{background:#0000000d}
+.badge{justify-self:end;font-size:11px;font-weight:700;background:var(--line);border-radius:99px;padding:3px 9px;margin-right:6px}
+.prog{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0 20px}
+.prog i{height:3px;border-radius:2px;background:var(--line)}
+.prog i.on{background:var(--green)}
+.copy{padding:20px 22px 16px}
+.eb{letter-spacing:1.5px;color:#75847e;font-size:10px;font-weight:800}
+.copy h2{font-size:25px;line-height:1.32;letter-spacing:-.9px;margin:6px 0 6px;color:var(--green);font-weight:800}
+.copy p{margin:0;color:var(--mut);font-size:13px}
+.sec{margin:20px 20px 0}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px}
+.sh b{font-size:16px;color:var(--green)}
+.sh span,.sh button{font-size:12px;color:var(--mut)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}
+.tag{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;border-radius:6px;padding:2px 6px;background:var(--sage);color:var(--green);white-space:nowrap}
+.tag.g{background:#f6ead6;color:#8a6424}
+.tag.ai{background:var(--gold);color:var(--green)}
+.tag.ed{background:#e8ecea;color:var(--mut)}
+.tag.red{background:#f9e2dc;color:var(--red)}
+.btn{background:var(--green);color:#fff;border-radius:18px;width:100%;height:56px;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 9px 20px #172b2729;transition:transform .1s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:#b7c0bc;box-shadow:none;transform:none}
+.btn.gold{background:var(--gold);color:var(--green);box-shadow:none}
+.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--line);box-shadow:none}
+.cta{position:sticky;bottom:0;padding:14px 20px 18px;background:linear-gradient(#f7f8f500,var(--ivory) 26%);margin-top:auto;z-index:4}
+.cta .hint{text-align:center;font-size:12px;color:var(--mut);margin-bottom:8px}
+.seg{display:flex;gap:7px}
+.seg button{flex:1;height:44px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:700;font-size:13px}
+.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.seg button small{display:block;font-weight:500;font-size:10.5px;opacity:.75;line-height:1.1}
+.fl{display:flex;gap:6px;align-items:center;font-weight:700;font-size:13px;margin:0 0 7px}
+.inp{width:100%;height:50px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 14px;outline:0}
+.inp:focus{border-color:var(--green)}
+textarea.inp{height:116px;padding:12px 14px;resize:none;line-height:1.55;font-size:14px}
+.row{display:flex;gap:8px;align-items:center}
+.ico{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.art{display:grid;place-items:center;background:var(--soft);border-radius:14px;overflow:hidden}
+.art svg{width:78%;height:78%}
+.art img{width:100%;height:100%;object-fit:cover}
+.nav{height:76px;background:#fffffff2;border-top:1px solid #e7ebe8;display:grid;grid-template-columns:repeat(4,1fr);padding:8px 14px 16px;flex:none}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#9aa39e;font-weight:700}
+.nav button.on{color:var(--green)}
+.nav .ico{width:23px;height:23px}
+.review .AI{outline:2px solid var(--gold);outline-offset:3px}
+.review .MK{outline:2px dashed #9aa6a0;outline-offset:3px}
+.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,12px);background:#172b27ee;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:30;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* 홈 */
+.hero{background:var(--green);color:#fff;padding:10px 22px 74px}
+.hrow{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px}
+.logo i{width:28px;height:28px;border-radius:9px;background:#fff;color:var(--green);display:grid;place-items:center;font-style:normal;font-size:14px}
+.logo small{display:block;font-size:9px;font-weight:500;opacity:.7;letter-spacing:0}
+.bell{width:38px;height:38px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;position:relative}
+.bell::after{content:"";position:absolute;top:9px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.hero h2{font-size:24px;line-height:1.38;letter-spacing:-.8px;margin:22px 0 0;font-weight:700}
+.promo{background:var(--sage);border-radius:26px;margin:-50px 16px 0;padding:22px 20px 18px;position:relative;overflow:hidden}
+.promo h3{font-size:22px;line-height:1.36;margin:8px 0 6px;color:var(--green);letter-spacing:-.6px}
+.promo p{margin:0 0 16px;font-size:12.5px;color:#55635d;max-width:62%}
+.promo .pa{position:absolute;right:10px;top:16px;width:118px;height:100px}
+.earnstrip{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px}
+.earnstrip b{font-size:19px;color:var(--green);letter-spacing:-.4px}
+.earnstrip small{color:var(--mut);font-size:12px;display:block}
+.plus{color:#2e7d5b}
+.it{display:flex;gap:12px;align-items:center;padding:12px;background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:8px;width:100%;text-align:left}
+.it .art{width:56px;height:56px;flex:none}
+.it b{display:block;font-size:14px}
+.it .tags{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.it .r{margin-left:auto;text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}
+.it .r b{color:var(--green);font-size:13px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.duo .card{padding:14px;text-align:left}
+.duo b{display:block;font-size:15px;color:var(--green);margin:8px 0 3px}
+.duo p{margin:0;font-size:12px;color:var(--mut)}
+.hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.hs>*{flex:none}
+.dem{width:136px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:left}
+.dem .art{height:84px;margin-bottom:8px}
+.dem b{display:block;font-size:13px}
+.dem small{font-size:11.5px;color:var(--red);font-weight:700}
+/* 업로드, 분석 */
+.upload{margin:0 20px;min-height:220px;background:var(--soft);border:1.5px dashed #aebdb6;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;position:relative;overflow:hidden;cursor:pointer}
+.upload.has{border:0;min-height:250px}
+.upload .cam{width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;margin-bottom:6px;color:var(--green)}
+.upload b{color:var(--green);font-size:15px}
+.upload small{color:var(--mut);font-size:12px}
+.upload img,.upload .ex{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.upload .ex{display:grid;place-items:center;background:linear-gradient(160deg,#dfe9e3,#a9bdb3)}
+.upload .ex svg{width:62%;height:62%}
+.chg{position:absolute;right:12px;bottom:12px;background:#172b27d9;color:#fff;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;display:flex;gap:5px;align-items:center}
+.scan{position:absolute;inset:0;background:#172b2755;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
+.scan b{color:#fff;background:#172b27cc;border-radius:99px;padding:6px 14px;font-size:13px}
+.scan i{position:absolute;left:0;right:0;height:3px;background:var(--gold);box-shadow:0 0 18px var(--gold);animation:sc 1.3s ease-in-out infinite alternate}
+@keyframes sc{from{top:6%}to{top:90%}}
+@media(prefers-reduced-motion:reduce){.scan i{animation:none;top:50%}}
+.exl{display:block;text-align:center;font-size:12.5px;color:var(--mut);text-decoration:underline;margin:10px auto 0}
+.steps{margin:16px 20px 0;display:grid;gap:8px}
+.steps div{display:flex;gap:9px;align-items:center;font-size:13.5px;color:#a4ada8}
+.steps .done{color:var(--green);font-weight:700}
+.steps .cur{color:var(--ch);font-weight:700}
+.steps i{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;flex:none;display:grid;place-items:center}
+.steps .done i{background:var(--green);border-color:var(--green)}
+.steps .done i::after{content:"";width:7px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.steps .cur i{border-color:var(--gold);border-top-color:transparent;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.res{background:#f1f7f3;border:1px solid #cfe2d6;border-radius:20px;padding:14px}
+.rh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.rh b{display:flex;gap:6px;align-items:center;color:var(--green)}
+.note{background:#fff;border-radius:12px;padding:9px 11px;font-size:12.5px;margin-top:7px;color:#47524d}
+.fields{display:grid;gap:14px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:#fff;height:44px;width:132px;justify-content:space-between}
+.step button{width:42px;height:42px;font-size:18px}
+.step b{font-size:15px}
+.earn{background:var(--green);color:#fff;border-radius:22px;padding:18px}
+.eh{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}
+.earn .big{font-size:34px;font-weight:800;letter-spacing:-1px;margin:6px 0 0;line-height:1.1}
+.earn .rng{font-size:12.5px;opacity:.72;margin-bottom:12px}
+.calc{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:3px;align-items:center;text-align:center;background:#ffffff14;border-radius:14px;padding:10px 4px;margin-bottom:12px}
+.calc small{display:block;font-size:10.5px;opacity:.7}
+.calc b{font-size:14px;white-space:nowrap}
+.calc em{font-style:normal;opacity:.55}
+.why{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;font-size:12.5px}
+.why li{display:flex;gap:8px}
+.why li span{color:var(--gold);font-weight:800;flex:none;width:28px}
+.lk{display:flex;justify-content:space-between;align-items:center;width:100%;background:#ffffff14;border-radius:12px;padding:11px 12px;font-size:13px;font-weight:700;color:#fff}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;position:relative}
+.opt+.opt{margin-top:8px}
+.opt.on{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+.opt .rad{position:absolute;right:16px;top:16px;width:22px;height:22px;border-radius:50%;border:2px solid #c3cbc6}
+.opt.on .rad{border:7px solid var(--green)}
+.opt b{font-size:15px;color:var(--green)}
+.opt .v{font-size:22px;font-weight:800;letter-spacing:-.5px;margin:4px 0 2px}
+.opt small{display:block;color:var(--mut);font-size:12px}
+.perk{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.alert{border-radius:20px;padding:16px;background:#fff6ef;border:1px solid #f1d9c4}
+.alert b{display:block;font-size:16px;color:#8a3b12;margin-bottom:4px}
+.alert p{margin:0 0 10px;font-size:13px;color:#6b5a4f}
+.alert ul{margin:0 0 12px;padding-left:18px;font-size:12.5px;color:#6b5a4f}
+.alert .row button{flex:1;height:44px;border-radius:12px;background:#fff;border:1px solid #ecd6c4;font-weight:700;font-size:13px}
+.demo{margin:22px 20px 0;display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px;color:#a4ada8}
+.demo button{border:1px dashed #c3cbc6;border-radius:99px;padding:2px 9px;font-size:11px;color:#8a948f}
+.demo button.on{border-style:solid;border-color:var(--green);color:var(--green);font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:5px 11px;background:#fff;white-space:nowrap}
+button.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+/* 캘린더 */
+.cal{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 12px 8px}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ch b{font-size:15px}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px;text-align:center}
+.cg>span{font-size:11px;color:var(--mut);padding:4px 0}
+.cg>span:first-child{color:var(--red)}
+.cg button{height:40px;font-size:14px;position:relative;border-radius:12px}
+.cg button:disabled{color:#c9cfcc}
+.cg button.today::after{content:"";position:absolute;bottom:5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gold)}
+.cg button.in{background:var(--sage);border-radius:0}
+.cg button.on{background:var(--green);color:#fff;font-weight:700;border-radius:12px}
+.cg button.s{border-radius:12px 0 0 12px}
+.cg button.e{border-radius:0 12px 12px 0}
+.cg button.s.e{border-radius:12px}
+.cnote{font-size:12.5px;color:var(--mut);padding:6px 4px 0;display:flex;justify-content:space-between;gap:8px}
+.cnote b{color:var(--green)}
+/* 요약, 결제 */
+.sum{display:grid;gap:9px;font-size:13.5px}
+.sum>div{display:flex;justify-content:space-between;gap:10px}
+.sum>div>span:first-child{color:#58635e}
+.sum .t{border-top:1px solid var(--line);padding-top:11px;font-weight:800;font-size:16px;color:var(--green)}
+.sum .t span{color:var(--green)!important}
+.sum s{color:#a4ada8;margin-right:6px}
+.paybig{text-align:center;padding:4px 0 12px}
+.paybig small{color:var(--mut);font-size:12.5px}
+.paybig b{display:block;font-size:34px;color:var(--green);letter-spacing:-1px;line-height:1.2}
+.pm{display:grid;gap:8px}
+.pm button{display:flex;align-items:center;gap:12px;height:58px;padding:0 14px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-weight:700;text-align:left}
+.pm button.on{border-color:var(--green)}
+.pm i{width:34px;height:24px;border-radius:5px;flex:none;font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center}
+.pm small{display:block;font-weight:500;font-size:11.5px;color:var(--mut)}
+.agree{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;font-size:13px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.agree .ck{width:22px;height:22px;border-radius:7px;border:2px solid #c3cbc6;flex:none;display:grid;place-items:center}
+.agree.on .ck{background:var(--green);border-color:var(--green)}
+.agree.on .ck::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.agree small{display:block;color:var(--mut);font-size:11.5px}
+.done{text-align:center;padding:36px 24px 0}
+.done .ok{width:76px;height:76px;border-radius:50%;background:var(--sage);display:grid;place-items:center;margin:0 auto 18px;color:var(--green);animation:pop .4s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.done .ok .ico{width:36px;height:36px;stroke-width:2.4}
+.done h2{font-size:24px;line-height:1.36;color:var(--green);margin:0 0 6px;letter-spacing:-.6px}
+.done>p{color:var(--mut);margin:0 0 18px;font-size:13.5px}
+.tl{list-style:none;margin:0;padding:0;text-align:left}
+.tl li{display:flex;gap:12px;position:relative;padding-bottom:16px}
+.tl li::before{content:"";position:absolute;left:10px;top:22px;bottom:0;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl i{width:22px;height:22px;border-radius:50%;background:var(--line);flex:none;margin-top:1px}
+.tl li.on i{background:var(--green);box-shadow:0 0 0 4px var(--sage)}
+.tl b{display:block;font-size:14px}
+.tl small{color:var(--mut);font-size:12px}
+/* 시트 */
+.dim{position:absolute;inset:0;background:#0b141166;z-index:40;display:flex;align-items:flex-end;animation:fd .2s}
+@keyframes fd{from{opacity:0}}
+.sheet{background:var(--ivory);width:100%;border-radius:26px 26px 0 0;padding:10px 20px 24px;max-height:82%;overflow-y:auto;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px)}}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:#d0d6d3;margin:0 auto 14px}
+.sheet h3{margin:0 0 12px;font-size:18px;color:var(--green)}
+.ar{display:block;width:100%;text-align:left;padding:13px 4px;border-bottom:1px solid var(--line)}
+.ar b{display:block;font-size:14px}
+.ar small{color:var(--mut);font-size:12px}
+/* 근거 */
+.st2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st2 .card{padding:14px}
+.st2 small{font-size:11.5px;color:var(--mut);display:block}
+.st2 b{display:block;font-size:24px;color:var(--green);letter-spacing:-.6px;line-height:1.3}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:76px 1fr 56px;gap:8px;align-items:center;font-size:12.5px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--sage)}
+.bar.me i{background:var(--gold)}
+.bar.me{font-weight:800}
+.bar em{font-style:normal;text-align:right;white-space:nowrap}
+.spark{width:100%;height:96px;display:block}
+/* 빌리기 */
+.search{display:flex;align-items:center;gap:8px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--line);padding:0 14px;color:var(--mut);width:100%;font-size:14px}
+.aiban{display:flex;gap:12px;align-items:center;background:var(--green);color:#fff;border-radius:20px;padding:16px;width:100%;text-align:left}
+.aiban .spk{width:46px;height:46px;border-radius:15px;background:var(--gold);color:var(--green);display:grid;place-items:center;flex:none}
+.aiban b{display:block;font-size:15px}
+.aiban small{opacity:.75;font-size:12px}
+.prods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left}
+.prod .art{height:118px;border-radius:0}
+.prod div.i{padding:10px 12px 12px}
+.prod b{display:block;font-size:13px;line-height:1.35;min-height:35px}
+.prod .pr{font-size:14px;font-weight:800;color:var(--green)}
+.prod .pr small{font-size:11px;color:var(--mut);font-weight:500}
+.prod .meta{font-size:11px;color:var(--mut)}
+/* 챗 */
+.chat{padding:6px 16px 10px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:84%;padding:10px 13px;border-radius:18px;font-size:13.5px;line-height:1.55;animation:in .2s}
+.msg.u{align-self:flex-end;background:var(--green);color:#fff;border-bottom-right-radius:5px}
+.msg.a{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+.recs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;align-self:stretch;scrollbar-width:none}
+.rec{flex:none;width:164px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px;text-align:left}
+.rec .art{height:74px;margin-bottom:7px}
+.rec b{display:block;font-size:12.5px;line-height:1.35}
+.rec small{display:block;font-size:11.5px;color:var(--mut);margin:3px 0;line-height:1.4}
+.rec span{font-size:12.5px;font-weight:800;color:var(--green)}
+.bundle{align-self:stretch;background:var(--goldbg);border-radius:16px;padding:12px}
+.bundle p{margin:0 0 10px;font-size:13px}
+.bundle .btn{height:46px;font-size:14px;border-radius:14px;box-shadow:none}
+.typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#a4ada8;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}
+.quick button{border:1px solid var(--green);color:var(--green);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:700;background:#fff}
+.composer{display:flex;gap:8px;padding:10px 14px 18px;border-top:1px solid var(--line);background:#fff}
+.composer input{flex:1;height:44px;border-radius:22px;border:1px solid var(--line);padding:0 16px;background:var(--ivory);outline:0}
+.composer button{width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+/* 상세 */
+.dh{height:280px;position:relative}
+.dh .art{position:absolute;inset:0;border-radius:0;background:linear-gradient(160deg,#e3ede7,#bccdc3)}
+.dh .art svg{width:58%;height:58%}
+.dh .top{position:absolute;top:0;left:0;right:0}
+.dh .icb{background:#ffffffcc}
+.pg{position:absolute;bottom:12px;right:14px;background:#0006;color:#fff;font-size:11px;border-radius:99px;padding:2px 9px}
+.dinfo{padding:18px 20px 0}
+.dinfo h2{font-size:21px;margin:6px 0 2px;color:var(--green);letter-spacing:-.5px}
+.price{font-size:21px;font-weight:800;color:var(--green)}
+.price small{font-size:13px;color:var(--mut);font-weight:500}
+.owner{display:flex;gap:10px;align-items:center;margin-top:14px;padding:12px;background:#fff;border:1px solid var(--line);border-radius:14px;font-size:12.5px}
+.owner i{width:36px;height:36px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-style:normal;font-weight:800;color:var(--green)}
+.kv{display:grid;grid-template-columns:70px 1fr;gap:7px 10px;font-size:13px;margin:0}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0}
+.rv{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rv:last-child{border:0}
+.rv b{font-size:12.5px}
+.rv span{color:var(--gold);letter-spacing:1px}
+.rv p{margin:3px 0 0;color:#47524d}
+/* 마이 */
+.prof{background:var(--green);color:#fff;padding:10px 22px 22px}
+.prof h2{margin:4px 0 2px;font-size:22px}
+.prof small{opacity:.75}
+.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.ms div{background:#ffffff14;border-radius:14px;padding:10px;text-align:center}
+.ms b{display:block;font-size:17px}
+.ms small{font-size:11px}
+.menu{background:#fff;border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.menu button{display:flex;justify-content:space-between;width:100%;padding:15px 16px;border-bottom:1px solid var(--line);font-size:14px;text-align:left}
+.menu button:last-child{border-bottom:0}
+.menu small{color:var(--mut)}
+</style>
+</head>
+<body class="review">
+<div class="stage">
+  <aside class="side">
+    <h1>키빗 목업</h1>
+    <p>실제 앱처럼 눌러 보세요. 목록에서 원하는 화면으로 바로 갈 수도 있어요.</p>
+    <ul class="flow" id="flow"></ul>
+    <div class="lg">
+      <label><input type="checkbox" id="rv" checked> 검토 표시</label>
+      <span><i class="sw"></i> AI 연결 (실제 모델)</span>
+      <span><i class="sw mk"></i> 목업 데이터</span>
+    </div>
+  </aside>
+  <div class="phone" id="phone">
+    <div class="sbar"><span>9:41</span><span class="r"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="currentColor"/><rect x="23" y="4" width="1.5" height="4" rx=".75" fill="currentColor" opacity=".4"/></svg></span></div>
+    <div class="view" id="view"></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="toast" id="toast"></div>
+    <div id="layer"></div>
+  </div>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const man=n=>(Math.round(n/1000)/10).toLocaleString('ko-KR')+'만원';
+const I=(p,c='')=>`<svg class="ico ${c}" viewBox="0 0 24 24">${p}</svg>`;
+const IC={back:'<path d="M15 5l-7 7 7 7"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',chk:'<path d="M5 12l4.5 4.5L19 7"/>',arr:'<path d="M5 12h14M13 6l6 6-6 6"/>',srch:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/>',pin:'<path d="M12 21s-7-6.5-7-11a7 7 0 0114 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',chev:'<path d="M9 6l6 6-6 6"/>',share:'<path d="M12 4v11M7 9l5-5 5 5M5 14v5h14v-5"/>',heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',home:'<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>',box:'<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'};
+
+/* 일러스트 */
+const ART={
+ chair:'<ellipse cx="50" cy="88" rx="30" ry="4" fill="#0002"/><path d="M30 30h40l-4 34H34z" fill="#3f6f5f"/><path d="M30 30h40l-1 8H31z" fill="#4f8573"/><path d="M34 64l-8 22M66 64l8 22M42 64l-4 22M58 64l4 22" stroke="#2b3431" stroke-width="3.5" stroke-linecap="round"/><path d="M24 50h12M64 50h12" stroke="#2b3431" stroke-width="3.5" stroke-linecap="round"/><path d="M26 76h48" stroke="#2b3431" stroke-width="3"/>',
+ tent:'<ellipse cx="50" cy="86" rx="40" ry="5" fill="#0002"/><path d="M50 18L12 84h76z" fill="#e6b977"/><path d="M50 18l38 66H50z" fill="#c9954f"/><path d="M50 46L38 84h24z" fill="#6b4b2a"/><path d="M50 18v66" stroke="#8a6424" stroke-width="2"/>',
+ sleep:'<ellipse cx="50" cy="88" rx="26" ry="4" fill="#0002"/><rect x="28" y="12" width="44" height="74" rx="20" fill="#3f6f5f"/><rect x="34" y="18" width="32" height="22" rx="11" fill="#d9ede2"/><path d="M66 40v40" stroke="#e6b977" stroke-width="2.5" stroke-dasharray="3 3"/><path d="M32 54h36M32 68h36" stroke="#2f5a4c" stroke-width="2"/>',
+ lamp:'<ellipse cx="50" cy="88" rx="20" ry="4" fill="#0002"/><path d="M40 16a10 10 0 0120 0" fill="none" stroke="#2b3431" stroke-width="3.5"/><rect x="34" y="20" width="32" height="10" rx="3" fill="#2b3431"/><rect x="37" y="30" width="26" height="40" rx="6" fill="#ffe7a8"/><circle cx="50" cy="50" r="9" fill="#fff6d6"/><rect x="34" y="70" width="32" height="14" rx="4" fill="#2b3431"/>',
+ cool:'<ellipse cx="50" cy="88" rx="38" ry="4" fill="#0002"/><rect x="14" y="36" width="72" height="50" rx="8" fill="#e07a5f"/><rect x="14" y="30" width="72" height="16" rx="6" fill="#f2f2ee"/><rect x="38" y="20" width="24" height="10" rx="3" fill="none" stroke="#2b3431" stroke-width="3"/><rect x="40" y="56" width="20" height="8" rx="3" fill="#c4533a"/>',
+ cam:'<ellipse cx="50" cy="86" rx="36" ry="4" fill="#0002"/><rect x="14" y="30" width="72" height="50" rx="9" fill="#2b2f2e"/><rect x="22" y="24" width="20" height="10" rx="3" fill="#2b2f2e"/><circle cx="56" cy="55" r="18" fill="#454b49"/><circle cx="56" cy="55" r="11" fill="#151918"/><circle cx="52" cy="51" r="3" fill="#fff8"/><rect x="72" y="36" width="8" height="5" rx="2" fill="#e6b977"/>',
+ bag:'<ellipse cx="50" cy="90" rx="24" ry="4" fill="#0002"/><rect x="40" y="6" width="20" height="10" rx="4" fill="none" stroke="#2b3431" stroke-width="3.5"/><rect x="26" y="16" width="48" height="68" rx="9" fill="#5d6f67"/><path d="M38 20v60M50 20v60M62 20v60" stroke="#4b5b54" stroke-width="3"/><circle cx="34" cy="88" r="3.5" fill="#2b3431"/><circle cx="66" cy="88" r="3.5" fill="#2b3431"/>',
+ coat:'<ellipse cx="50" cy="90" rx="30" ry="4" fill="#0002"/><path d="M38 12l12 6 12-6 22 14-8 18-8-4v46H32V40l-8 4-8-18z" fill="#2f4858"/><path d="M32 34h36M32 50h36M32 66h36" stroke="#253a47" stroke-width="2.5"/><path d="M50 18v68" stroke="#e6b977" stroke-width="2"/>',
+ bike:'<ellipse cx="50" cy="88" rx="40" ry="3" fill="#0002"/><circle cx="26" cy="66" r="17" fill="none" stroke="#2b3431" stroke-width="4"/><circle cx="74" cy="66" r="17" fill="none" stroke="#2b3431" stroke-width="4"/><path d="M26 66l16-26h22l10 26M42 40l10 26h12M60 30h10" stroke="#3f6f5f" stroke-width="4" fill="none" stroke-linejoin="round"/>'
+};
+const art=(k,cls='',imgUrl='')=>`<div class="art ${cls}">${imgUrl?`<img src="${esc(imgUrl)}" alt="">`:`<svg viewBox="0 0 100 100">${ART[k]||ART.chair}</svg>`}</div>`;
+const catToArt=c=>({'캠핑':'chair','여행':'bag','계절·의류':'coat','취미·스포츠':'bike','전자기기':'cam'}[c]||'chair');
+
+/* 세션 ID (Supabase RLS용, 로그인 없이 브라우저별 보관함 유지) */
+const SESSION_ID=(()=>{
+ try{
+  let id=localStorage.getItem('keepit_session_id');
+  if(!id||id.length<16){
+   id=(crypto.randomUUID?crypto.randomUUID():('kp_'+Date.now()+'_'+Math.random().toString(36).slice(2,12))).replace(/[^A-Za-z0-9_-]/g,'');
+   localStorage.setItem('keepit_session_id',id);
+  }
+  return id;
+ }catch{return 'kp_fallback_session_0001'}
+})();
+
+/* 날짜 */
+const TODAY=(()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())})();
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const pad2=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const isoDate=k=>{const d=parse(k);return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`};
+const parse=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const WD='일월화수목금토';
+const fmt=k=>{const d=parse(k);return `${d.getMonth()+1}월 ${d.getDate()}일(${WD[d.getDay()]})`};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+
+/* 데이터 (Supabase에서 최신화되며 오프라인 시 기본값 유지) */
+const P={
+ tent:{a:'tent',n:'3~4인 원터치 텐트',c:'캠핑',p:25000,dep:50000,why:'처음이어도 5분이면 설치돼요',d:'펼치기만 하면 서는 원터치 텐트라 첫 캠핑에 부담이 적어요. 3~4인 가족이 자기 넉넉하고, 플라이와 그라운드시트까지 함께 보내드려요.',st:'A등급 · 2회 사용, 오염 없음',ow:'민',r:4.9,rc:31,inc:'텐트 본체, 플라이, 그라운드시트, 팩·스트링'},
+ sleep:{a:'sleep',n:'동계 침낭 2개',c:'캠핑',p:12000,dep:30000,why:'산은 밤에 영하로 떨어질 수 있어요',d:'영하 5도까지 버티는 동계 침낭 2개예요. 산속은 밤 기온이 많이 떨어지니 봄·가을에도 챙기면 든든해요. 사용 후 전문 세탁해서 보내드려요.',st:'A등급 · 전문 세탁 완료',ow:'서',r:4.8,rc:18,inc:'침낭 2개, 압축 색 2개'},
+ chair:{a:'chair',n:'캠핑 체어 4개 세트',c:'캠핑',p:10000,dep:20000,why:'4인 가족이 함께 앉기 좋아요',d:'접으면 우산처럼 작아지는 릴렉스 체어 4개 세트예요. 등받이가 높아 오래 앉아도 편해요.',st:'B등급 · 팔걸이 사용감 약간',ow:'준',r:4.7,rc:42,inc:'체어 4개, 수납 가방 4개'},
+ lamp:{a:'lamp',n:'LED 캠핑 랜턴 2개',c:'캠핑',p:5000,dep:10000,why:'텐트 안과 테이블에 하나씩',d:'충전식 LED 랜턴 2개라 텐트 안과 테이블에 하나씩 두기 좋아요. 한 번 충전으로 하룻밤 넉넉해요.',st:'A등급 · 작동 확인 완료',ow:'하',r:4.9,rc:27,inc:'랜턴 2개, 충전 케이블'},
+ cool:{a:'cool',n:'하드 쿨러 45L',c:'캠핑',p:6000,dep:15000,why:'1박 2일 식재료가 넉넉히 들어가요',d:'4인 가족 1박 2일 식재료와 음료가 넉넉히 들어가는 45L 하드 쿨러예요. 얼음이 이틀 정도 유지돼요.',st:'B등급 · 외관 생활 기스',ow:'윤',r:4.6,rc:12,inc:'쿨러 본체'},
+ cam:{a:'cam',n:'소니 미러리스 카메라',c:'전자기기',p:15000,dep:150000,why:'가족 사진을 남기기 좋아요',d:'가볍게 들고 다니기 좋은 입문용 미러리스예요. 번들 렌즈와 배터리 2개, 충전기까지 함께 보내드려요.',st:'A등급 · 외관 흠집 거의 없음',ow:'지',r:4.9,rc:54,inc:'본체, 번들 렌즈, 배터리 2개, 충전기'},
+ bag:{a:'bag',n:'28인치 여행 캐리어',c:'여행',p:9000,dep:30000,why:'일주일 이상 여행에 넉넉해요',d:'일주일 이상 장기 여행에 넉넉한 28인치 하드 캐리어예요. TSA 잠금장치가 있고 바퀴 소음이 적어요.',st:'A등급 · 내부 세척 완료',ow:'현',r:4.8,rc:39,inc:'캐리어 본체'}
+};
+const ADDR=[['서울 성동구 왕십리로 83-21','성수동1가 · 우편번호 04769'],['서울 성동구 왕십리로 50','성수동1가 · 우편번호 04768'],['서울 성동구 성수이로 113','성수동2가 · 우편번호 04782']];
+const STORAGE={'소형':8000,'중형':12000,'대형':18000};
+const SHARE=.7;
+
+const DEFAULT_AI={
+ status:'ok',confidence:.92,
+ condition:{grade:'B',note:'팔걸이에 사용감이 조금 있지만 천과 프레임은 깨끗해요.'},
+ price:{new_price:90000,used_min:40000,used_max:55000},
+ demand:{level:'높음',reason:'봄·가을 주말 캠핑 수요가 많은 품목이에요'},
+ earning:{day_rate:8000,days_per_month:6,monthly_min:25000,monthly_max:42000,reasons:{price:'신품 9만원대 세트라 대여료를 높게 잡았어요',condition:'B등급이라 대여료를 10% 낮췄어요',demand:'봄·가을 주말 캠핑 수요가 많은 품목이에요'}},
+ listing:{title:'캠핑 체어 2개 세트 빌려드려요',body:'등받이가 높아 오래 앉아도 편한 릴렉스 체어 2개예요. 접으면 작아져서 차에 싣기 좋고, 키빗 검수 후 세척해서 보내드려요. 주말 캠핑이나 피크닉에 딱 맞아요.',highlights:['접이식','2개 세트'],good_for:['가족 피크닉']},
+ blocked:null,retake_reason:null,unitDayRate:4000,baseQty:2,source:'fallback'
+};
+
+/* 상태 */
+const S={
+ stack:['home'],demo:'auto',resultStatus:'ok',photo:null,photoDataUrl:null,phase:'none',step:0,
+ ai:structuredClone(DEFAULT_AI),
+ item:{name:'캠핑 체어 2개',cat:'캠핑',size:'중형',qty:2},edited:[],
+ lend:true,period:3,post:{t:DEFAULT_AI.listing.title,b:DEFAULT_AI.listing.body,chips:['접이식','2개 세트','가족 피크닉 추천']},
+ pk:{date:null,slot:'오전',addr:'',addr2:'',memo:''},
+ sAgree:false,sPay:'card',submitted:false,
+ stored:[{a:'bag',n:'24인치 캐리어',t:[['g','수거 예정'],['','보관 후 대여 시작']],e:'월 +1.9만원'},{a:'coat',n:'겨울 패딩 박스',t:[['','안전 보관 중'],['ed','대여 안 함']],e:'월 −1.2만원'},{a:'chair',n:'캠핑 체어 세트',t:[['','안전 보관 중'],['g','대여 중 · 12.9 반납']],e:'월 +2.6만원'},{a:'bike',n:'접이식 자전거',t:[['','안전 보관 중'],['','대여 대기']],e:'월 +1.1만원'}],
+ cal:{},
+ rent:{items:[],s:null,e:null,ship:'fast',addr:'서울 성동구 왕십리로 83-21, 101동 1203호',pay:'kakao',agree:false},
+ filter:'전체',detail:'tent',
+ chat:{log:[],history:[],turn:0,quick:[],busy:false}
+};
+const cur=()=>S.stack[S.stack.length-1];
+const daysPerMonth=()=>Math.max(0,Number(S.ai.earning?.days_per_month??6));
+const dayRate=()=>Math.round(((S.ai.unitDayRate||4000)*S.item.qty)/100)*100;
+const income=()=>Math.round(dayRate()*daysPerMonth()*SHARE);
+const fee=()=>STORAGE[S.item.size];
+const net=()=>income()-fee();
+const incomeRange=()=>{
+ if(S.item.qty===S.ai.baseQty&&S.ai.earning?.monthly_min&&S.ai.earning?.monthly_max){
+  return [S.ai.earning.monthly_min,S.ai.earning.monthly_max];
+ }
+ const inc=income();return [Math.round(inc*.75),Math.round(inc*1.25)];
+};
+const effectiveStatus=()=>S.demo==='auto'?S.resultStatus:S.demo;
+
+/* 공통 조각 */
+const top=(t,back=true,right='')=>`<div class="top">${back?`<button class="icb" data-a="back" aria-label="뒤로">${I(IC.back)}</button>`:'<span></span>'}<b>${t}</b>${right||'<span></span>'}</div>`;
+const prog=n=>`<div class="prog">${[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`;
+const cta=(label,ok,hint='',act='')=>`<div class="cta">${!ok&&hint?`<div class="hint">${hint}</div>`:''}<button class="btn" ${ok?'':'disabled'} data-a="${act}">${label}</button></div>`;
+const photoHTML=()=>S.photo==='ex'?`<div class="ex"><svg viewBox="0 0 100 100">${ART.chair}</svg></div>`:`<img src="${S.photo}" alt="올린 물품 사진">`;
+const tagAI=f=>S.edited.includes(f)?'<span class="tag ed">직접 수정</span>':'<span class="tag ai">AI 추정</span>';
+
+function cal(id,mode,min,sel){
+ const c=S.cal[id]||(S.cal[id]={y:min.getFullYear(),m:min.getMonth()});
+ const first=new Date(c.y,c.m,1),dim=new Date(c.y,c.m+1,0).getDate(),max=addD(TODAY,60);
+ let h=`<div class="cal"><div class="ch"><button class="icb" data-a="calm" data-id="${id}" data-d="-1" aria-label="이전 달" ${c.y===TODAY.getFullYear()&&c.m===TODAY.getMonth()?'disabled':''}>${I(IC.back)}</button><b>${c.y}년 ${c.m+1}월</b><button class="icb" data-a="calm" data-id="${id}" data-d="1" aria-label="다음 달">${I(IC.chev)}</button></div><div class="cg">${[...WD].map(w=>`<span>${w}</span>`).join('')}`;
+ for(let i=0;i<first.getDay();i++)h+='<i></i>';
+ for(let d=1;d<=dim;d++){
+  const dt=new Date(c.y,c.m,d),k=key(dt),off=dt<min||dt>max||(mode==='single'&&dt.getDay()===0);
+  let cl=[];if(+dt===+TODAY)cl.push('today');
+  if(mode==='single'&&sel.s===k)cl.push('on');
+  if(mode==='range'){if(sel.s===k)cl.push('on','s');if(sel.e===k)cl.push('on','e');if(sel.s&&sel.e&&dt>parse(sel.s)&&dt<parse(sel.e))cl.push('in');if(sel.s===k&&!sel.e)cl.push('e')}
+  h+=`<button class="${cl.join(' ')}" data-a="day" data-id="${id}" data-k="${k}" ${off?'disabled':''}>${d}</button>`;
+ }
+ return h+'</div></div>';
+}
+
+/* 화면 */
+const SCR={};
+SCR.home=()=>{
+ const mine=S.stored.slice(0,3);
+ return `<div class="scr" data-sbar="dark">
+ <div class="hero"><div class="hrow"><div class="logo"><i>K</i><span>KEEP IT<small>소유는 그대로, 공간은 자유롭게</small></span></div><button class="bell" aria-label="알림">${I(IC.bell)}</button></div>
+ <h2>오늘도 공간을<br>가볍게 만들어 볼까요?</h2></div>
+ <div class="promo"><span class="eb">KEEP IT SPACE</span><h3>안 쓰는 물건,<br>맡기고 돈 버세요.</h3><p>사진 한 장이면 AI가 빌려줬을 때 월 얼마 버는지 알려드려요.</p>
+ <svg class="pa" viewBox="0 0 120 100">${'<g transform="translate(40,0) scale(.8)">'+ART.bag+'</g><g transform="translate(-4,22) scale(.78)">'+ART.chair+'</g>'}</svg>
+ <button class="btn" data-a="go" data-to="apply">${I(IC.cam)} 사진으로 내 수익 확인하기</button></div>
+ <div class="sec"><div class="card earnstrip MK"><div><small>이번 달 내 순수익 · 보관료 차감 후</small><b class="plus">+17,200원</b></div><div style="text-align:right"><small>대여 수익 41,200원</small><small>보관료 −24,000원</small></div></div></div>
+ <div class="sec"><div class="sh"><b>나의 키빗</b><button data-a="go" data-to="box">전체 보기 ›</button></div><div class="MK" style="border-radius:16px">${mine.map(itemRow).join('')}</div></div>
+ <div class="sec"><div class="sh"><b>지금 많이 찾는 물건</b><span>성동구 기준</span></div><div class="hs MK">${[['chair','캠핑 체어',23],['tent','텐트',19],['bag','여행 캐리어',14],['cam','미러리스 카메라',11]].map(d=>`<button class="dem" data-a="go" data-to="apply">${art(d[0])}<b>${d[1]}</b><small>${d[2]}명이 찾는 중</small></button>`).join('')}</div></div>
+ <div class="sec" style="margin-bottom:24px"><div class="sh"><b>내게 맞는 키빗</b></div><div class="duo">
+ <button class="card" data-a="go" data-to="apply"><span class="tag">보관 · 수익</span><b>공간이 필요할 때</b><p>맡기고, 빌려주면 수익까지</p></button>
+ <button class="card" data-a="go" data-to="chat"><span class="tag ai">AI 상담</span><b>물건이 필요할 때</b><p>상황만 말하면 골라드려요</p></button></div></div>
+ </div>`};
+const itemRow=s=>`<button class="it" data-a="go" data-to="box">${art(s.a,'',s.img||'')}<div><b>${esc(s.n)}</b><div class="tags">${s.t.map(t=>`<span class="tag ${t[0]}">${esc(t[1])}</span>`).join('')}</div></div><div class="r">${s.e.startsWith('월 +')?`<b class="plus">${esc(s.e)}</b>`:esc(s.e)}</div></button>`;
+
+SCR.apply=()=>{
+ const ph=S.phase,st=effectiveStatus(),ok=ph==='done'&&st==='ok';
+ const STEPS=['물품을 알아보고 있어요','상태와 시세를 확인하고 있어요','대여 수요를 살펴보고 있어요','월 예상 수익을 계산하고 있어요'];
+ let body='';
+ if(ph==='scan')body=`<div class="steps">${STEPS.map((s,i)=>`<div class="${i<S.step?'done':i===S.step?'cur':''}"><i></i>${s}</div>`).join('')}</div>`;
+ if(ph==='done'&&st==='retry'){
+  const pct=S.demo==='retry'?42:Math.round((S.ai.confidence||.42)*100);
+  const reason=S.demo==='retry'?'물건이 겹쳐 보여서 정확히 알아보기 어려워요.':(S.ai.retake_reason||'물건이 겹쳐 보여서 정확히 알아보기 어려워요.');
+  body=`<div class="sec"><div class="alert AI"><b>사진을 한 장 더 올려주세요</b><p>${esc(reason)} (신뢰도 ${pct}%)</p><ul><li>밝은 곳에서 물건 전체가 나오게</li><li>여러 물건은 한 개씩 따로</li></ul><div class="row"><button data-a="pick">다시 찍기</button><button data-a="force">직접 입력할게요</button></div></div></div>`;
+ }
+ if(ph==='done'&&st==='block'){
+  const btype=S.demo==='block'?'위험물':(S.ai.blocked?.type||'보관 불가 품목');
+  const breason=S.demo==='block'?'위험물(가스·인화성 물질·단독 배터리)은 화재 위험이 있어 보관할 수 없어요.':(S.ai.blocked?.reason||'보관 정책상 보관이 어려운 품목으로 판단되었어요.');
+  body=`<div class="sec"><div class="alert AI"><b>보관할 수 없는 물품으로 보여요 (${esc(btype)})</b><p>${esc(breason)}</p><div class="row"><button data-a="pick">다른 물건 올리기</button><button data-a="force">AI 판단이 틀렸어요</button></div></div></div>`;
+ }
+ if(ok){
+  const it=S.item,ai=S.ai,confPct=Math.round((ai.confidence||.92)*100);
+  const [rngMin,rngMax]=incomeRange();
+  const netVal=net();
+  const chips=S.post.chips&&S.post.chips.length?S.post.chips:['접이식',`${it.qty}개 세트`,'키빗 검수'];
+  body=`
+ <div class="sec"><div class="res AI"><div class="rh"><b>${I(IC.spark)} AI 분석 완료</b><span class="tag">신뢰도 ${confPct}%</span></div>
+ <div class="note" style="margin-top:0"><b>상태 ${esc(ai.condition?.grade||'B')}등급</b> · ${esc(ai.condition?.note||DEFAULT_AI.condition.note)}</div>
+ <div class="note">신품가 약 ${man(ai.price?.new_price||90000)} · 중고 시세 ${man(ai.price?.used_min||40000)}~${man(ai.price?.used_max||55000)}</div></div></div>
+ <div class="sec"><div class="sh"><b>물품 정보</b><span>틀리면 고쳐 주세요</span></div><div class="fields">
+  <div><div class="fl">물품 이름 ${tagAI('name')}</div><input class="inp" data-m="name" value="${esc(it.name)}"></div>
+  <div><div class="fl">카테고리 ${tagAI('cat')}</div><div class="chips">${['캠핑','여행','계절·의류','취미·스포츠','전자기기','기타'].map(c=>`<button class="chip ${it.cat===c?'on':''}" data-a="set" data-f="cat" data-v="${c}">${c}</button>`).join('')}</div></div>
+  <div class="row" style="align-items:flex-end;gap:12px"><div style="flex:1"><div class="fl">크기 ${tagAI('size')}</div><div class="seg">${['소형','중형','대형'].map(s=>`<button class="${it.size===s?'on':''}" data-a="set" data-f="size" data-v="${s}">${s}</button>`).join('')}</div></div>
+  <div><div class="fl">수량 ${tagAI('qty')}</div><div class="step"><button data-a="qty" data-d="-1" aria-label="빼기">−</button><b>${it.qty}개</b><button data-a="qty" data-d="1" aria-label="더하기">+</button></div></div></div>
+ </div></div>
+ <div class="sec"><div class="earn AI"><div class="eh"><span>빌려주면 월 예상 수익</span><span class="tag ai">AI 산정</span></div>
+  <div class="big">월 ${won(income())}</div><div class="rng">${man(rngMin)}~${man(rngMax)} 사이로 예상돼요</div>
+  <div class="calc"><div><small>1일 대여료</small><b>${won(dayRate())}</b></div><em>×</em><div><small>월 대여일수</small><b>약 ${daysPerMonth()}일</b></div><em>×</em><div><small>내 몫</small><b>${SHARE*100}%</b></div></div>
+  <ul class="why"><li><span>가격</span>${esc(ai.earning?.reasons?.price||DEFAULT_AI.earning.reasons.price)}</li><li><span>상태</span>${esc(ai.earning?.reasons?.condition||DEFAULT_AI.earning.reasons.condition)}</li><li><span>수요</span>${esc(ai.earning?.reasons?.demand||DEFAULT_AI.earning.reasons.demand)}</li></ul>
+  <button class="lk" data-a="go" data-to="proof">비슷한 상품은 얼마 벌고 있을까? <span>›</span></button></div></div>
+ <div class="sec"><div class="sh"><b>어떻게 맡기실래요?</b></div>
+  <button class="opt ${S.lend?'on':''}" data-a="lend" data-v="1"><i class="rad"></i><b>빌려주고 돈 벌기</b> <span class="tag g">추천</span><div class="v ${netVal>=0?'plus':''}">${netVal>=0?`매달 +${won(netVal)}`:`매달 −${won(Math.abs(netVal))}`}</div><small>대여 수익 ${won(income())} − 보관료 ${won(fee())}</small><div class="perk"><span class="tag">수거비 무료</span><span class="tag">보관료는 수익에서 자동 차감</span><span class="tag">대여 전후 검수</span></div></button>
+  <button class="opt ${S.lend?'':'on'}" data-a="lend" data-v="0"><i class="rad"></i><b>보관만 하기</b><div class="v">매달 −${won(fee())}</div><small>대여 없이 보관만 해요. 수거비 1만원은 따로 내요.</small></button></div>
+ ${S.lend?`<div class="sec"><div class="sh"><b>대여 게시글</b><span class="tag ai">AI 작성</span></div><div class="card AI" style="display:grid;gap:10px">
+  <input class="inp" data-m="pt" value="${esc(S.post.t)}" aria-label="게시글 제목"><textarea class="inp" data-m="pb" aria-label="게시글 내용">${esc(S.post.b)}</textarea>
+  <div class="chips">${chips.map(ch=>`<span class="chip">${esc(ch)}</span>`).join('')}</div></div></div>`:''}
+ <div class="sec"><div class="sh"><b>얼마나 맡기실 건가요?</b>${S.lend?`<span class="${netVal>=0?'plus':''}" style="font-weight:700">${S.period}개월 순수익 ${netVal>=0?'+':'−'}${won(Math.abs(netVal)*S.period)}</span>`:''}</div>
+  <div class="seg">${[1,3,6,12].map(p=>`<button class="${S.period===p?'on':''}" data-a="period" data-v="${p}">${p}개월</button>`).join('')}</div></div>`;
+ }
+ return `<div class="scr">${top('보관 신청',true,'<span class="badge">1 / 3</span>')}${prog(1)}
+ <div class="copy"><span class="eb">KEEP IT SPACE</span><h2>어떤 물건을<br>맡기실 건가요?</h2><p>사진을 올리면 AI가 물건을 알아보고, 빌려주면 월 얼마 버는지 계산해 드려요.</p></div>
+ <label class="upload ${S.photo?'has':''} ${ph!=='none'?'AI':''}" for="file">
+  ${S.photo?photoHTML()+(ph==='scan'?'<div class="scan"><i></i><b>AI 분석 중</b></div>':`<span class="chg">${I(IC.cam)} 사진 바꾸기</span>`):`<span class="cam">${I(IC.cam)}</span><b>사진 촬영 또는 업로드</b><small>물건 전체가 잘 보이게 찍어주세요</small>`}
+ </label>
+ ${S.photo?'':'<button class="exl" data-a="example">사진이 없으면 예시 사진으로 해보기</button>'}
+ ${body}
+ <div class="demo">시연용 결과 ${[['auto','자동(AI)'],['ok','정상'],['retry','흐린 사진'],['block','보관 불가']].map(d=>`<button class="${S.demo===d[0]?'on':''}" data-a="demo" data-v="${d[0]}">${d[1]}</button>`).join('')}</div>
+ ${cta('다음: 수거 날짜 정하기',ok,ph==='scan'?'분석이 끝나면 다음으로 넘어갈 수 있어요':'사진을 올리면 다음으로 넘어갈 수 있어요','go-pickup')}</div>`};
+
+SCR.proof=()=>{
+ const lvl=S.ai.demand?.level||'높음';
+ const preset={
+  '높음':{h:'지금 찾는 사람이 많아요',ppl:'23명',delta:'지난달보다 +6명',first:'2.3일',days:'6.4일',top:62000,avg:41000,low:18000},
+  '보통':{h:'꾸준히 대여 문의가 있어요',ppl:'12명',delta:'지난달보다 +2명',first:'4.5일',days:'4.2일',top:42000,avg:26000,low:11000},
+  '낮음':{h:'계절·시기별로 찾는 편이에요',ppl:'4명',delta:'최근 30일 기준',first:'9.1일',days:'1.8일',top:24000,avg:14000,low:6000}
+ }[lvl]||{h:'지금 찾는 사람이 많아요',ppl:'23명',delta:'지난달보다 +6명',first:'2.3일',days:'6.4일',top:62000,avg:41000,low:18000};
+ const mx=Math.max(preset.top,income(),10000);
+ return `<div class="scr">${top('수익 근거')}
+ <div class="copy"><span class="eb">SHARE INSIGHT</span><h2>${esc(S.item.cat)} 용품은<br>${preset.h}</h2><p>성동구 근처 · 최근 30일 기준</p></div>
+ <div class="sec" style="margin-top:0"><div class="st2 MK"><div class="card"><small>이 물건을 찾는 사람</small><b>${preset.ppl}</b><small class="plus">${preset.delta}</small></div><div class="card"><small>입고 후 첫 대여까지</small><b>${preset.first}</b><small>평균</small></div><div class="card"><small>월 평균 대여일수</small><b>${preset.days}</b><small>비슷한 상품</small></div><div class="card"><small>대여 후 만족도</small><b>4.8점</b><small>리뷰 126개</small></div></div></div>
+ <div class="sec"><div class="sh"><b>비슷한 상품 보관자 월 수익</b><span>보관료 차감 전</span></div><div class="card bars MK">${[['상위 10%',preset.top],['평균',preset.avg],['내 예상',income(),1],['하위 30%',preset.low]].map(b=>`<div class="bar ${b[2]?'me':''}"><span>${b[0]}</span><i style="width:${Math.min(100,Math.max(8,Math.round(b[1]/mx*100)))}%"></i><em>${man(b[1])}</em></div>`).join('')}</div></div>
+ <div class="sec" style="margin-bottom:8px"><div class="sh"><b>최근 3개월 대여 문의</b><span>주별 건수</span></div><div class="card MK"><svg class="spark" id="spark" viewBox="0 0 320 96" preserveAspectRatio="none"></svg><div class="row" style="justify-content:space-between;font-size:11px;color:var(--mut)"><span>9월</span><span>10월</span><span>11월</span><span>12월</span></div></div></div>
+ ${cta('확인했어요',true,'','back')}</div>`;
+};
+
+SCR.pickup=()=>{
+ const p=S.pk,ok=p.date&&p.addr&&p.addr2.trim();
+ return `<div class="scr">${top('수거 예약',true,'<span class="badge">2 / 3</span>')}${prog(2)}
+ <div class="copy"><span class="eb">PICK UP</span><h2>언제 가지러<br>갈까요?</h2><p>기사님이 문 앞에서 직접 받아 가요. 일요일은 쉬어요.</p></div>
+ <div class="sec" style="margin-top:0">${cal('pk','single',addD(TODAY,1),{s:p.date})}
+ ${p.date?`<div class="cnote"><span>선택한 날</span><b>${fmt(p.date)}</b></div>`:''}</div>
+ <div class="sec"><div class="sh"><b>방문 시간</b></div><div class="seg">${[['오전','9~12시'],['오후','1~6시']].map(s=>`<button class="${p.slot===s[0]?'on':''}" data-a="slot" data-v="${s[0]}">${s[0]}<small>${s[1]}</small></button>`).join('')}</div></div>
+ <div class="sec"><div class="sh"><b>수거 주소</b></div>
+  <button class="inp row" style="text-align:left;color:${p.addr?'var(--ch)':'#a4ada8'}" data-a="addr">${I(IC.pin)} ${p.addr?esc(p.addr):'도로명, 건물명으로 검색'}</button>
+  <input class="inp" style="margin-top:8px" data-m="addr2" value="${esc(p.addr2)}" placeholder="상세 주소 (동, 호수)" aria-label="상세 주소">
+  <input class="inp" style="margin-top:8px" data-m="memo" value="${esc(p.memo)}" placeholder="기사님께 요청사항 (선택)" aria-label="요청사항"></div>
+ ${cta('다음: 신청 내용 확인',ok,!p.date?'수거 날짜를 골라 주세요':!p.addr?'수거 주소를 검색해 주세요':'상세 주소를 입력해 주세요','go-confirm')}</div>`};
+
+SCR.confirm=()=>{
+ const p=S.pk,payNow=S.lend?0:fee()+10000,netVal=net();
+ return `<div class="scr">${top('신청 확인',true,'<span class="badge">3 / 3</span>')}${prog(3)}
+ <div class="copy"><span class="eb">CHECK</span><h2>${S.lend?'오늘 낼 돈은<br>0원이에요':'신청 내용을<br>확인해 주세요'}</h2><p>${S.lend?'보관료는 매달 대여 수익에서 빠져요.':'결제가 끝나면 수거 예약이 확정돼요.'}</p></div>
+ <div class="sec" style="margin-top:0"><div class="card"><div class="row" style="gap:12px"><div class="art" style="width:58px;height:58px;position:relative">${S.photo&&S.photo!=='ex'?`<img src="${S.photo}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<svg viewBox="0 0 100 100">${ART[catToArt(S.item.cat)]}</svg>`}</div><div><b>${esc(S.item.name)}</b><div style="font-size:12px;color:var(--mut)">${S.item.size} · ${S.period}개월 보관</div><div class="row" style="gap:4px;margin-top:3px">${S.lend?'<span class="tag g">대여 허용</span>':'<span class="tag ed">보관만</span>'}</div></div></div>
+ <div class="sum" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div><span>수거</span><b>${fmt(p.date)} ${p.slot}</b></div><div><span>주소</span><b style="text-align:right">${esc(p.addr)}<br>${esc(p.addr2)}</b></div></div></div></div>
+ <div class="sec"><div class="sh"><b>${S.lend?'매달 이렇게 정산돼요':'결제 금액'}</b></div><div class="card">
+ ${S.lend?`<div class="sum"><div><span>예상 대여 수익</span><b class="plus">+${won(income())}</b></div><div><span>보관료 (${S.item.size})</span><b>−${won(fee())}</b></div><div class="t"><span>예상 순수익</span><span>${netVal>=0?'+':'−'}${won(Math.abs(netVal))} / 월</span></div></div>
+  <div class="note" style="background:var(--soft)">수익이 보관료보다 적은 달은 차액만 등록한 카드로 결제돼요. 방문 수거비 <s>10,000원</s> 무료.</div>`
+ :`<div class="sum"><div><span>첫 달 보관료</span><b>${won(fee())}</b></div><div><span>방문 수거비</span><b>10,000원</b></div><div class="t"><span>오늘 결제</span><span>${won(payNow)}</span></div></div>`}</div></div>
+ <div class="sec"><div class="sh"><b>${S.lend?'수익 받을 곳 · 차액 결제 카드':'결제 수단'}</b></div><div class="pm MK">
+  ${S.lend?`<button class="on" data-a="noop"><i style="background:#ffe600">bank</i><span>카카오뱅크 3333-**-1234<small>수익은 매달 10일에 입금돼요</small></span></button>`:''}
+  ${[['card','신한카드 ****1234','#1f4fa0','#fff','card'],['kakao','카카오페이','#ffe600','#191600','pay'],['naver','네이버페이','#03c75a','#fff','N']].map(m=>`<button class="${S.sPay===m[0]?'on':''}" data-a="spay" data-v="${m[0]}"><i style="background:${m[2]};color:${m[3]}">${m[4]}</i><span>${m[1]}<small>${m[0]==='card'?'등록된 카드':'간편결제'}</small></span></button>`).join('')}</div></div>
+ <div class="sec"><button class="agree ${S.sAgree?'on':''}" data-a="sagree"><i class="ck"></i><span><b>보관·대여 약관과 정산 방식에 동의해요</b><small>대여 전후 검수, 파손 시 보상 기준, 월 정산 방식</small></span></button></div>
+ ${cta(S.lend?'0원으로 보관 신청하기':`${won(payNow)} 결제하기`,S.sAgree,'약관에 동의해 주세요','submit')}</div>`};
+
+SCR.sdone=()=>{const netVal=net();return `<div class="scr"><div class="done"><div class="ok">${I(IC.chk)}</div><h2>보관 신청이<br>접수되었어요!</h2><p>${fmt(S.pk.date)} ${S.pk.slot}에 기사님이 방문해요.</p>
+ <div class="card" style="text-align:left"><ul class="tl"><li class="on"><i></i><div><b>신청 완료</b><small>방금</small></div></li><li><i></i><div><b>방문 수거</b><small>${fmt(S.pk.date)} ${S.pk.slot}</small></div></li><li><i></i><div><b>입고 검수 · 사진 촬영</b><small>수거 다음 날</small></div></li>${S.lend?`<li><i></i><div><b>대여 게시글 공개</b><small>검수가 끝나면 바로</small></div></li><li><i></i><div><b>첫 정산</b><small>다음 달 10일 · 예상 ${netVal>=0?'+':'−'}${won(Math.abs(netVal))}</small></div></li>`:''}</ul></div></div>
+ <div class="cta"><button class="btn" data-a="tab" data-to="box">내 보관함 보기</button><button class="btn ghost" style="margin-top:8px" data-a="tab" data-to="home">홈으로</button></div></div>`};
+
+SCR.box=()=>`<div class="scr">${top('내 보관함',S.stack.length>1)}
+ <div class="copy"><span class="eb">MY STORAGE</span><h2>맡긴 물건이<br>돈을 벌고 있어요</h2></div>
+ <div class="sec" style="margin-top:0"><div class="st2 MK"><div class="card"><small>이번 달 대여 수익</small><b class="plus">41,200원</b></div><div class="card"><small>이번 달 보관료</small><b>24,000원</b></div></div></div>
+ <div class="sec" style="margin-bottom:24px"><div class="sh"><b>보관 중 ${S.stored.length}개</b><span>월 순수익 기준</span></div><div class="MK" style="border-radius:16px">${S.stored.map(itemRow).join('')}</div></div></div>`;
+
+SCR.rent=()=>{
+ const cats=['전체','캠핑','여행','전자기기'];const list=Object.entries(P).filter(([k,p])=>S.filter==='전체'||p.c===S.filter);
+ return `<div class="scr">${top('빌리기',false)}
+ <div class="sec" style="margin-top:4px"><button class="search" data-a="go" data-to="chat">${I(IC.srch)} 어떤 물건이 필요하세요?</button></div>
+ <div class="sec" style="margin-top:12px"><button class="aiban AI" data-a="go" data-to="chat"><span class="spk">${I(IC.spark)}</span><span><b>어디 가세요? 말만 하세요</b><small>AI가 상황에 맞는 물건을 골라 한 번에 빌려드려요</small></span></button></div>
+ <div class="sec"><div class="chips" style="margin-bottom:12px">${cats.map(c=>`<button class="chip ${S.filter===c?'on':''}" data-a="filter" data-v="${c}">${c}</button>`).join('')}</div>
+ <div class="prods MK" style="margin-bottom:24px">${list.map(([k,p])=>`<button class="prod" data-a="detail" data-k="${k}">${art(p.a)}<div class="i"><b>${esc(p.n)}</b><div class="pr">${won(p.p)}<small> /일</small></div><div class="meta">★ ${p.r} · 리뷰 ${p.rc}</div></div></button>`).join('')}</div></div></div>`};
+
+SCR.chat=()=>`<div class="scr" style="height:100%;min-height:0">${top('대여 상담',true,'<span class="tag ai" style="justify-self:end;margin-right:8px">AI</span>')}
+ <div style="flex:1;overflow-y:auto" id="cbody"><div class="chat AI" id="chat" style="border-radius:0">${S.chat.log.join('')}${S.chat.busy?'<div class="typing"><i></i><i></i><i></i></div>':''}</div></div>
+ <div class="quick">${S.chat.quick.map(q=>`<button data-a="say" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+ <form class="composer" id="composer"><input id="msg" placeholder="상황을 자유롭게 말해 주세요" aria-label="메시지" autocomplete="off"><button aria-label="보내기">${I(IC.arr)}</button></form></div>`;
+
+SCR.detail=()=>{const k=S.detail,p=P[k];return `<div class="scr"><div class="dh">${art(p.a)}${top('',true,`<button class="icb" aria-label="공유" style="justify-self:end">${I(IC.share)}</button>`)}<span class="pg">1 / 4</span></div>
+ <div class="dinfo"><span class="tag">${esc(p.c)}</span><h2>${esc(p.n)}</h2><div class="price">${won(p.p)} <small>/ 1일 · 보증금 ${won(p.dep)}</small></div>
+ <div class="owner MK"><i>${esc(p.ow)}</i><div><b>${esc(p.ow)}** 님의 물건</b><br><span style="color:var(--mut)">키빗 보관소에서 검수 후 발송</span></div><span class="tag" style="margin-left:auto">키빗 검수</span></div></div>
+ <div class="sec"><div class="card AI"><div class="sh" style="margin-bottom:6px"><b style="font-size:14px">상품 설명</b><span class="tag ai">AI 작성</span></div><p style="margin:0;font-size:13.5px;color:#47524d;line-height:1.65">${esc(p.d)}</p></div></div>
+ <div class="sec"><div class="card MK"><dl class="kv"><dt>상태</dt><dd>${esc(p.st)}</dd><dt>구성품</dt><dd>${esc(p.inc)}</dd><dt>배송</dt><dd>빠른 배송 3,000원 · 당일 퀵 15,000원</dd></dl></div></div>
+ <div class="sec"><div class="sh"><b>후기 ★ ${p.r}</b><span>${p.rc}개</span></div><div class="card MK" style="padding:4px 16px"><div class="rv"><b>캠린이**</b> <span>★★★★★</span><p>사진보다 상태가 더 좋았어요. 세척까지 돼서 바로 썼어요.</p></div><div class="rv"><b>주말러**</b> <span>★★★★☆</span><p>반납도 문 앞에서 가져가서 편했어요.</p></div></div></div>
+ ${cta('대여 기간 선택하기',true,'','rent-one')}</div>`};
+
+SCR.checkout=()=>{
+ const R=S.rent,items=R.items.map(k=>P[k]).filter(Boolean),days=R.s&&R.e?diff(R.s,R.e):0;
+ const per=items.reduce((a,p)=>a+p.p,0),dep=items.reduce((a,p)=>a+p.dep,0),ship=R.ship==='fast'?3000:15000,rentFee=per*days,svc=Math.round(rentFee*.05/100)*100,tot=rentFee+dep+ship+svc;
+ const arrive=R.s?(R.ship==='fast'?fmt(key(addD(parse(R.s),-1)))+' 도착':fmt(R.s)+' 저녁 도착'):'';
+ const ok=days>0&&R.agree;
+ return `<div class="scr">${top('주문·결제')}
+ <div class="sec" style="margin-top:4px"><div class="sh"><b>빌릴 물건 ${items.length}개</b><span>1일 ${won(per)}</span></div><div class="card" style="padding:8px 12px">${R.items.filter(k=>P[k]).map(k=>`<div class="row" style="padding:6px 0;gap:10px">${art(P[k].a).replace('class="art','style="width:44px;height:44px;flex:none" class="art')}<div style="flex:1"><b style="font-size:13.5px">${esc(P[k].n)}</b><div style="font-size:12px;color:var(--mut)">${won(P[k].p)} / 일</div></div>${R.items.length>1?`<button class="icb" data-a="rm" data-k="${k}" aria-label="빼기">${I(IC.x)}</button>`:''}</div>`).join('')}</div></div>
+ <div class="sec"><div class="sh"><b>대여 기간</b><span>${R.s&&!R.e?'반납일을 골라 주세요':'받는 날과 반납일을 골라 주세요'}</span></div>${cal('rt','range',addD(TODAY,1),{s:R.s,e:R.e})}
+ ${days?`<div class="cnote"><span>${fmt(R.s)} → ${fmt(R.e)}</span><b>${days}박 ${days+1}일 · ${days}일 요금</b></div>`:''}</div>
+ <div class="sec"><div class="sh"><b>배송</b>${arrive?`<span>${arrive}</span>`:''}</div><div class="seg">${[['fast','빠른 배송','하루 전 도착 · 3,000원'],['quick','당일 퀵','당일 저녁 · 15,000원']].map(s=>`<button style="height:54px" class="${R.ship===s[0]?'on':''}" data-a="ship" data-v="${s[0]}">${s[1]}<small>${s[2]}</small></button>`).join('')}</div>
+ <button class="inp row" style="margin-top:8px;text-align:left;font-size:13.5px" data-a="noop">${I(IC.pin)} ${esc(R.addr)}</button></div>
+ <div class="sec"><div class="sh"><b>결제 금액</b></div><div class="card MK"><div class="sum"><div><span>대여료 ${won(per)} × ${days}일</span><b>${won(rentFee)}</b></div><div><span>보증금 <small style="color:var(--mut)">반납 검수 후 환불</small></span><b>${won(dep)}</b></div><div><span>배송비</span><b>${won(ship)}</b></div><div><span>서비스 수수료</span><b>${won(svc)}</b></div><div class="t"><span>총 결제 금액</span><span>${won(tot)}</span></div></div></div></div>
+ <div class="sec"><div class="pm MK">${[['kakao','카카오페이','#ffe600','#191600','pay'],['card','신한카드 ****1234','#1f4fa0','#fff','card']].map(m=>`<button class="${R.pay===m[0]?'on':''}" data-a="rpay" data-v="${m[0]}"><i style="background:${m[2]};color:${m[3]}">${m[4]}</i><span>${m[1]}</span></button>`).join('')}</div></div>
+ <div class="sec"><button class="agree ${R.agree?'on':''}" data-a="ragree"><i class="ck"></i><span><b>대여 약관과 보증금 규정에 동의해요</b><small>파손·분실 시 보증금에서 차감될 수 있어요</small></span></button></div>
+ ${cta(days?`${won(tot)} 결제하기`:'결제하기',ok,!days?'대여 기간을 골라 주세요':'약관에 동의해 주세요','rent-pay')}</div>`};
+
+SCR.rdone=()=>{const R=S.rent;return `<div class="scr"><div class="done"><div class="ok">${I(IC.chk)}</div><h2>대여 신청이<br>완료되었어요!</h2><p>${R.ship==='fast'?fmt(key(addD(parse(R.s),-1))):fmt(R.s)}에 받아볼 수 있어요.</p>
+ <div class="card" style="text-align:left"><ul class="tl"><li class="on"><i></i><div><b>결제 완료</b><small>${R.items.filter(k=>P[k]).map(k=>P[k].n).join(', ')}</small></div></li><li><i></i><div><b>배송 출발</b><small>출발하면 알림을 보내드려요</small></div></li><li><i></i><div><b>사용 기간</b><small>${fmt(R.s)} ~ ${fmt(R.e)}</small></div></li><li><i></i><div><b>문 앞 반납</b><small>${fmt(R.e)} · 기사님이 가져가요</small></div></li><li><i></i><div><b>보증금 환불</b><small>반납 검수 후 1~2일</small></div></li></ul></div></div>
+ <div class="cta"><button class="btn" data-a="tab" data-to="rent">빌리기로 돌아가기</button></div></div>`};
+
+SCR.my=()=>`<div class="scr" data-sbar="dark"><div class="prof"><small>안녕하세요</small><h2>김키빗 님</h2><small>공간을 가볍게 만든 지 124일째</small>
+ <div class="ms MK"><div><b>${S.stored.length}개</b><small>보관 물품</small></div><div><b>12.4만원</b><small>누적 순수익</small></div><div><b>2장</b><small>쿠폰</small></div></div></div>
+ <div class="sec"><div class="card MK"><div class="sh" style="margin-bottom:8px"><b>12월 정산 예정</b><span>1월 10일 입금</span></div><div class="sum"><div><span>대여 수익</span><b class="plus">+41,200원</b></div><div><span>보관료</span><b>−24,000원</b></div><div class="t"><span>받을 돈</span><span>+17,200원</span></div></div></div></div>
+ <div class="sec" style="margin-bottom:24px"><div class="menu"><button data-a="go" data-to="box">내 보관함 <small>${S.stored.length}개 보관 중 ›</small></button><button>정산 내역 <small>›</small></button><button>대여 내역 <small>진행 중 1건 ›</small></button><button>배송지 관리 <small>›</small></button><button>알림 설정 <small>›</small></button><button>고객센터 <small>평일 10–18시 ›</small></button></div></div></div>`;
+
+/* 렌더 */
+const NAVT=[['home','홈',IC.home],['apply','보관하기',IC.box],['rent','빌리기',IC.srch],['my','마이',IC.user]];
+const TABOF={home:'home',apply:'apply',proof:'apply',pickup:'apply',confirm:'apply',sdone:'apply',rent:'rent',chat:'rent',detail:'rent',checkout:'rent',rdone:'rent',my:'my',box:'my'};
+const NAVON=['home','rent','my','box'];
+let lastId=null;
+function render(keep){
+ const id=cur(),v=$('#view'),y=v.scrollTop;if(id==='chat'&&!S.chat.log.length)startChat();
+ v.innerHTML=SCR[id]();
+ const s=v.firstElementChild;
+ if(keep&&id===lastId){s.style.animation='none';v.scrollTop=y}else v.scrollTop=0;
+ lastId=id;
+ const dark=s.dataset.sbar==='dark';$('#phone').style.setProperty('--sbg',dark?'var(--green)':'var(--ivory)');$('#phone').style.setProperty('--sfg',dark?'#fff':'var(--ch)');
+ $('#nav').style.display=NAVON.includes(id)?'grid':'none';
+ $('#nav').innerHTML=NAVT.map(t=>`<button class="${TABOF[id]===t[0]?'on':''}" data-a="tab" data-to="${t[0]}">${I(t[2])}${t[1]}</button>`).join('');
+ document.querySelectorAll('#flow button').forEach(b=>b.classList.toggle('on',b.dataset.j===id));
+ if(id==='proof')drawSpark();
+ if(id==='chat'){const cb=$('#cbody');cb.scrollTop=cb.scrollHeight;$('#composer').onsubmit=e=>{e.preventDefault();say($('#msg').value)}}
+}
+const go=to=>{S.stack.push(to);render()};
+const tab=to=>{S.stack=[to];render()};
+const back=()=>{if(S.stack.length>1)S.stack.pop();else S.stack=['home'];render()};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
+function drawSpark(){
+ const lvl=S.ai.demand?.level||'높음';
+ const v=lvl==='낮음'?[2,1,2,1,2,3,2,2,1,2,2,3]:lvl==='보통'?[3,4,3,5,4,5,6,5,6,5,7,7]:[3,4,4,6,5,7,6,8,9,8,11,12];
+ const W=320,H=96,mx=Math.max(...v)+1;
+ const pts=v.map((y,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(H-6-y/mx*(H-16)).toFixed(1)}`);
+ $('#spark').innerHTML=`<polygon points="0,${H} ${pts.join(' ')} ${W},${H}" fill="#d9ede2"/><polyline points="${pts.join(' ')}" fill="none" stroke="#172b27" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+}
+
+/* 이미지 압축 (긴 변 1280px, JPEG 80% — 명세서 §5.2) */
+function compressImage(file){
+ return new Promise((resolve,reject)=>{
+  const url=URL.createObjectURL(file);
+  const img=new Image();
+  img.onload=()=>{
+   URL.revokeObjectURL(url);
+   const max=1280;let w=img.width,h=img.height;
+   if(Math.max(w,h)>max){if(w>=h){h=Math.round(h*max/w);w=max}else{w=Math.round(w*max/h);h=max}}
+   const cv=document.createElement('canvas');cv.width=w;cv.height=h;
+   cv.getContext('2d').drawImage(img,0,0,w,h);
+   resolve(cv.toDataURL('image/jpeg',.8));
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('이미지 로드 실패'))};
+  img.src=url;
+ });
+}
+function examplePhotoDataUrl(){
+ return new Promise(resolve=>{
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100"><rect width="100" height="100" fill="#dfe9e3"/>${ART.chair}</svg>`;
+  const img=new Image();
+  img.onload=()=>{
+   const cv=document.createElement('canvas');cv.width=512;cv.height=512;
+   cv.getContext('2d').drawImage(img,0,0,512,512);
+   resolve(cv.toDataURL('image/jpeg',.8));
+  };
+  img.onerror=()=>resolve('');
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+ });
+}
+
+/* AI-A 사진 분석 (/api/analyze, 8초 타임아웃 + 자동 fallback) */
+let timers=[],analyzeSeq=0;
+function applyAnalyzeData(data){
+ const qty=Math.max(1,Math.min(9,Number(data.item?.quantity)||1));
+ const dr=Math.max(0,Math.round((Number(data.earning?.day_rate)||8000)/100)*100);
+ S.ai={
+  ...DEFAULT_AI,
+  ...data,
+  unitDayRate:Math.max(1000,Math.round((dr/qty)/100)*100),
+  baseQty:qty,
+  source:data._meta?.source||'ai'
+ };
+ S.resultStatus=data.status==='blocked'?'block':data.status==='retry'?'retry':'ok';
+ if(S.resultStatus==='ok'&&data.item){
+  S.item={
+   name:data.item.name||'캠핑 체어 2개',
+   cat:data.item.category||'캠핑',
+   size:['소형','중형','대형'].includes(data.item.size)?data.item.size:'중형',
+   qty
+  };
+  const chips=[...(data.listing?.highlights||[]),...(data.listing?.good_for||[])].slice(0,4);
+  S.post={
+   t:data.listing?.title||`${S.item.name} 빌려드려요`,
+   b:data.listing?.body||DEFAULT_AI.listing.body,
+   chips:chips.length?chips:['접이식',`${qty}개 세트`,'키빗 검수']
+  };
+ }
+}
+async function analyze(){
+ timers.forEach(clearTimeout);timers=[];
+ const seq=++analyzeSeq;
+ S.phase='scan';S.step=0;S.edited=[];S.submitted=false;render(true);
+
+ for(let i=1;i<=3;i++){
+  timers.push(setTimeout(()=>{if(seq===analyzeSeq&&S.phase==='scan'){S.step=i;if(cur()==='apply')render(true)}},i*650));
+ }
+
+ if(S.demo!=='auto'){
+  timers.push(setTimeout(()=>{
+   if(seq!==analyzeSeq)return;
+   S.step=4;S.phase='done';
+   if(S.demo==='ok'){applyAnalyzeData(DEFAULT_AI);toast('AI 분석이 끝났어요')}
+   if(cur()==='apply')render(true);
+  },2400));
+  return;
+ }
+
+ const minWait=new Promise(r=>setTimeout(r,2000));
+ const ctrl=new AbortController();
+ const killer=setTimeout(()=>ctrl.abort(),8000);
+ try{
+  const imgPayload=S.photoDataUrl||(await examplePhotoDataUrl());
+  const req=fetch('/api/analyze',{
+   method:'POST',
+   signal:ctrl.signal,
+   headers:{'content-type':'application/json','x-client-session-id':SESSION_ID},
+   body:JSON.stringify({images:[imgPayload],region:'서울 성동구',season:`${TODAY.getMonth()+1}월`})
+  }).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+
+  const [data]=await Promise.all([req,minWait]);
+  clearTimeout(killer);
+  if(seq!==analyzeSeq)return;
+  applyAnalyzeData(data);
+  S.step=4;S.phase='done';
+  if(effectiveStatus()==='ok')toast('AI 분석이 끝났어요');
+  if(cur()==='apply')render(true);
+ }catch(err){
+  clearTimeout(killer);
+  console.warn('[KEEP IT] /api/analyze fallback:',err?.message||err);
+  await minWait;
+  if(seq!==analyzeSeq)return;
+  applyAnalyzeData({...DEFAULT_AI,_meta:{source:'fallback'}});
+  S.step=4;S.phase='done';
+  toast('AI 분석이 끝났어요');
+  if(cur()==='apply')render(true);
+ }
+}
+
+$('#file').addEventListener('change',async e=>{
+ const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ if(S.photo&&S.photo!=='ex'&&S.photo.startsWith('blob:'))URL.revokeObjectURL(S.photo);
+ S.photo=URL.createObjectURL(f);
+ try{S.photoDataUrl=await compressImage(f)}catch{S.photoDataUrl=null}
+ analyze();
+});
+
+/* AI-B 챗봇 (/api/chat, 8초 타임아웃 + 자동 fallback) */
+const SCRIPT=[
+ {r:'첫 가족 캠핑이시군요! 몇 분이 가시고, 며칠 다녀오세요?',q:['4명, 1박 2일','3명, 2박 3일']},
+ {r:'산은 밤에 기온이 많이 떨어지니 보온을 꼭 챙기세요. 처음이시라 설치와 사용이 쉬운 물건 위주로 골랐어요.',k:['tent','sleep','chair','lamp'],d:2,q:['더 저렴하게','쿨러도 필요해요']},
+ {r:'꼭 필요한 것만 남겼어요. 의자는 돗자리로 대신해도 충분해요.',k:['tent','sleep','lamp'],d:2,q:['처음 조합으로 볼래요','쿨러도 필요해요']},
+ {r:'좋아요, 말씀하신 조건까지 담아서 다시 골랐어요.',k:['tent','sleep','chair','lamp','cool'],d:2,q:['더 저렴하게']}
+];
+function startChat(){
+ S.chat.log.push(`<div class="msg a">안녕하세요, 키빗 대여 상담이에요. 어디로, 누구와 가시나요? 상황을 말해 주시면 딱 맞는 물건을 골라 한 번에 빌려드릴게요.</div>`);
+ S.chat.quick=['가족이랑 산으로 첫 캠핑','친구들과 계곡 캠핑','혼자 백패킹','해외여행 준비'];
+}
+async function say(t){
+ t=(t||'').trim();if(!t||S.chat.busy)return;
+ S.chat.log.push(`<div class="msg u">${esc(t)}</div>`);
+ S.chat.history.push({role:'user',content:t});
+ S.chat.quick=[];S.chat.busy=true;render(true);
+
+ const ctrl=new AbortController();
+ const killer=setTimeout(()=>ctrl.abort(),8000);
+ try{
+  const res=await fetch('/api/chat',{
+   method:'POST',
+   signal:ctrl.signal,
+   headers:{'content-type':'application/json','x-client-session-id':SESSION_ID},
+   body:JSON.stringify({messages:S.chat.history})
+  });
+  clearTimeout(killer);
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const data=await res.json();
+  S.chat.busy=false;
+  const replyText=data.reply||(data.ask||'상황에 맞는 물건을 골라봤어요.');
+  S.chat.history.push({role:'assistant',content:replyText});
+  S.chat.log.push(`<div class="msg a">${esc(replyText)}</div>`);
+
+  const recs=(data.recommendations||[]).filter(r=>r&&P[r.id]);
+  if(recs.length){
+   const days=data.bundle?.days||2;
+   const tot=data.bundle?.total||recs.reduce((a,r)=>a+P[r.id].p,0)*days;
+   S.chat.log.push(`<div class="recs">${recs.map(r=>`<button class="rec" data-a="detail" data-k="${r.id}">${art(P[r.id].a)}<b>${esc(P[r.id].n)}</b><small>${esc(r.reason||P[r.id].why)}</small><span>${won(P[r.id].p)}/일</span></button>`).join('')}</div><div class="bundle"><p>추천 조합 <b>${days}일 기준 약 ${won(tot)}</b> · 보증금·배송비 별도</p><button class="btn" data-a="rent-set" data-k="${recs.map(r=>r.id).join(',')}">이 조합으로 빌리기</button></div>`);
+  }
+  S.chat.quick=Array.isArray(data.quick_replies)?data.quick_replies.slice(0,4):['더 저렴하게','쿨러도 필요해요'];
+  if(cur()==='chat')render(true);
+ }catch(err){
+  clearTimeout(killer);
+  console.warn('[KEEP IT] /api/chat fallback:',err?.message||err);
+  const s=SCRIPT[Math.min(S.chat.turn,SCRIPT.length-1)];
+  S.chat.turn++;S.chat.busy=false;
+  S.chat.history.push({role:'assistant',content:s.r});
+  S.chat.log.push(`<div class="msg a">${esc(s.r)}</div>`);
+  if(s.k){
+   const tot=s.k.reduce((a,k)=>a+P[k].p,0)*s.d;
+   S.chat.log.push(`<div class="recs">${s.k.map(k=>`<button class="rec" data-a="detail" data-k="${k}">${art(P[k].a)}<b>${esc(P[k].n)}</b><small>${esc(P[k].why)}</small><span>${won(P[k].p)}/일</span></button>`).join('')}</div><div class="bundle"><p>추천 조합 <b>${s.d}일 기준 약 ${won(tot)}</b> · 보증금·배송비 별도</p><button class="btn" data-a="rent-set" data-k="${s.k.join(',')}">이 조합으로 빌리기</button></div>`);
+  }
+  S.chat.quick=s.q;
+  if(cur()==='chat')render(true);
+ }
+}
+
+/* Supabase 동기화 (/api/bootstrap, /api/storage, /api/rentals) */
+async function hydrateFromSupabase(){
+ try{
+  const res=await fetch('/api/bootstrap',{headers:{'x-client-session-id':SESSION_ID}});
+  if(!res.ok)return;
+  const data=await res.json();
+  if(Array.isArray(data.catalog)&&data.catalog.length){
+   for(const row of data.catalog){
+    P[row.id]={a:row.art_key,n:row.name,c:row.category,p:row.day_rate,dep:row.deposit,why:row.why,d:row.description,st:row.condition_text,ow:row.owner_initial,r:Number(row.rating),rc:row.review_count,inc:row.included};
+   }
+  }
+  if(Array.isArray(data.storedApplications)&&data.storedApplications.length){
+   const fromDb=data.storedApplications.map(r=>{
+    const dStr=r.pickup_date?fmt(r.pickup_date.replace(/-0/g,'-')):'';
+    const netSign=r.monthly_net>=0?'+':'−';
+    return {
+     id:r.id,a:r.art_key||'chair',img:r.photo_url||'',n:r.item_name,
+     t:[['g',`${r.status||'수거 예정'}${dStr?' · '+dStr:''}`],r.lend?['','보관 후 대여 시작']:['ed','대여 안 함']],
+     e:r.lend?`월 ${netSign}${man(Math.abs(r.monthly_net))}`:`월 −${man(r.storage_fee)}`
+    };
+   });
+   const existingIds=new Set(S.stored.map(x=>x.id).filter(Boolean));
+   const fresh=fromDb.filter(x=>!existingIds.has(x.id));
+   if(fresh.length){S.stored=[...fresh,...S.stored];render(true)}
+  }
+ }catch(err){console.warn('[KEEP IT] bootstrap skipped:',err?.message||err)}
+}
+
+async function persistStorageApplication(){
+ try{
+  const res=await fetch('/api/storage',{
+   method:'POST',
+   headers:{'content-type':'application/json','x-client-session-id':SESSION_ID},
+   body:JSON.stringify({
+    art_key:catToArt(S.item.cat),
+    photo:S.photoDataUrl||null,
+    item_name:S.item.name,
+    category:S.item.cat,
+    size:S.item.size,
+    quantity:S.item.qty,
+    lend:S.lend,
+    period_months:S.period,
+    day_rate:dayRate(),
+    days_per_month:daysPerMonth(),
+    monthly_income:income(),
+    storage_fee:fee(),
+    monthly_net:net(),
+    listing_title:S.lend?S.post.t:null,
+    listing_body:S.lend?S.post.b:null,
+    ai_analysis:S.ai,
+    pickup_date:isoDate(S.pk.date),
+    pickup_slot:S.pk.slot,
+    pickup_addr:S.pk.addr,
+    pickup_addr_detail:S.pk.addr2,
+    pickup_memo:S.pk.memo,
+    pay_method:S.sPay
+   })
+  });
+  if(res.ok){
+   const d=await res.json();
+   if(d.application?.photo_url&&S.stored[0]){S.stored[0].img=d.application.photo_url;S.stored[0].id=d.application.id}
+  }
+ }catch(err){console.warn('[KEEP IT] /api/storage save skipped:',err?.message||err)}
+}
+
+async function persistRentalOrder(){
+ const R=S.rent,items=R.items.map(k=>P[k]).filter(Boolean),days=R.s&&R.e?diff(R.s,R.e):1;
+ const per=items.reduce((a,p)=>a+p.p,0),dep=items.reduce((a,p)=>a+p.dep,0),ship=R.ship==='fast'?3000:15000,rentFee=per*days,svc=Math.round(rentFee*.05/100)*100,tot=rentFee+dep+ship+svc;
+ try{
+  await fetch('/api/rentals',{
+   method:'POST',
+   headers:{'content-type':'application/json','x-client-session-id':SESSION_ID},
+   body:JSON.stringify({
+    item_ids:R.items,
+    start_date:isoDate(R.s),
+    end_date:isoDate(R.e),
+    days,
+    ship_type:R.ship,
+    ship_addr:R.addr,
+    rent_fee:rentFee,
+    deposit:dep,
+    ship_fee:ship,
+    service_fee:svc,
+    total_amount:tot,
+    pay_method:R.pay
+   })
+  });
+ }catch(err){console.warn('[KEEP IT] /api/rentals save skipped:',err?.message||err)}
+}
+
+/* 바텀시트 */
+function sheet(html){$('#layer').innerHTML=`<div class="dim" data-a="close"><div class="sheet"><div class="grab"></div>${html}</div></div>`}
+function addrSheet(){sheet(`<h3>주소 검색</h3><input class="inp" value="왕십리로" aria-label="주소 검색어"><div style="margin-top:6px">${ADDR.map((a,i)=>`<button class="ar" data-a="addrpick" data-i="${i}"><b>${a[0]}</b><small>${a[1]}</small></button>`).join('')}</div>`)}
+
+/* 이벤트 */
+const ensureItem=()=>{if(S.phase!=='done'||effectiveStatus()!=='ok'){S.photo=S.photo||'ex';S.resultStatus='ok';S.phase='done'}};
+const ensurePk=()=>{if(!S.pk.date){let d=addD(TODAY,2);if(d.getDay()===0)d=addD(d,1);S.pk.date=key(d)}if(!S.pk.addr){S.pk.addr=ADDR[0][0];S.pk.addr2='101동 1203호'}};
+const ensureRent=()=>{if(!S.rent.items.length)S.rent.items=['tent']};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+ switch(a){
+  case 'go':go(b.dataset.to);break;
+  case 'tab':tab(b.dataset.to);break;
+  case 'back':back();break;
+  case 'example':S.photo='ex';S.photoDataUrl=null;analyze();break;
+  case 'pick':$('#file').click();break;
+  case 'force':S.demo='ok';S.resultStatus='ok';S.phase='done';render(true);break;
+  case 'demo':S.demo=v;if(S.photo)analyze();else render(true);break;
+  case 'set':S.item[b.dataset.f]=v;if(!S.edited.includes(b.dataset.f))S.edited.push(b.dataset.f);render(true);break;
+  case 'qty':S.item.qty=Math.max(1,Math.min(9,S.item.qty+ +b.dataset.d));if(!S.edited.includes('qty'))S.edited.push('qty');render(true);break;
+  case 'lend':S.lend=v==='1';render(true);break;
+  case 'period':S.period=+v;render(true);break;
+  case 'go-pickup':go('pickup');break;
+  case 'go-confirm':go('confirm');break;
+  case 'calm':{const c=S.cal[b.dataset.id];c.m+= +b.dataset.d;if(c.m<0){c.m=11;c.y--}if(c.m>11){c.m=0;c.y++}render(true);break}
+  case 'day':{const k=b.dataset.k;if(b.dataset.id==='pk'){S.pk.date=k}else{const R=S.rent;if(!R.s||R.e){R.s=k;R.e=null}else if(parse(k)<=parse(R.s)){R.s=k}else if(diff(R.s,k)>30){toast('최대 30일까지 빌릴 수 있어요')}else{R.e=k}}render(true);break}
+  case 'slot':S.pk.slot=v;render(true);break;
+  case 'addr':addrSheet();break;
+  case 'addrpick':S.pk.addr=ADDR[+b.dataset.i][0];$('#layer').innerHTML='';render(true);break;
+  case 'close':if(e.target===b)$('#layer').innerHTML='';break;
+  case 'spay':S.sPay=v;render(true);break;
+  case 'sagree':S.sAgree=!S.sAgree;render(true);break;
+  case 'submit':
+   if(!S.submitted){
+    const netVal=net();
+    S.stored.unshift({a:catToArt(S.item.cat),img:(S.photo&&S.photo!=='ex')?S.photo:'',n:S.item.name,t:[['g',`수거 예정 · ${fmt(S.pk.date)}`],S.lend?['','보관 후 대여 시작']:['ed','대여 안 함']],e:S.lend?`월 ${netVal>=0?'+':'−'}${man(Math.abs(netVal))}`:`월 −${man(fee())}`});
+    S.submitted=true;
+    persistStorageApplication();
+   }
+   S.stack=['sdone'];render();break;
+  case 'filter':S.filter=v;render(true);break;
+  case 'detail':S.detail=b.dataset.k;go('detail');break;
+  case 'rent-one':S.rent.items=[S.detail];S.rent.agree=false;go('checkout');break;
+  case 'rent-set':S.rent.items=b.dataset.k.split(',');S.rent.agree=false;go('checkout');break;
+  case 'rm':S.rent.items=S.rent.items.filter(k=>k!==b.dataset.k);render(true);break;
+  case 'ship':S.rent.ship=v;render(true);break;
+  case 'rpay':S.rent.pay=v;render(true);break;
+  case 'ragree':S.rent.agree=!S.rent.agree;render(true);break;
+  case 'rent-pay':persistRentalOrder();S.stack=['rdone'];render();break;
+  case 'say':say(v);break;
+ }
+});
+document.addEventListener('input',e=>{const m=e.target.dataset&&e.target.dataset.m;if(!m)return;const val=e.target.value;
+ if(m==='name'){S.item.name=val;if(!S.edited.includes('name'))S.edited.push('name')}
+ else if(m==='pt')S.post.t=val;else if(m==='pb')S.post.b=val;
+ else if(m==='addr2'||m==='memo'){S.pk[m]=val;if(m==='addr2'){const btn=document.querySelector('.cta .btn'),ok=S.pk.date&&S.pk.addr&&val.trim();btn.disabled=!ok;const h=document.querySelector('.cta .hint');if(h)h.style.display=ok?'none':''}}
+});
+
+/* 옆 목록 */
+const FLOW=[['보관하기'],['home','홈'],['apply','보관 신청 · 사진 분석',1],['proof','수익 근거'],['pickup','수거 날짜·주소'],['confirm','신청 확인 · 정산 방식'],['sdone','신청 완료'],['box','내 보관함'],['빌리기'],['rent','빌리기 목록'],['chat','AI 대여 상담',1],['detail','물품 상세'],['checkout','기간 선택 · 결제'],['rdone','대여 완료'],['기타'],['my','마이']];
+$('#flow').innerHTML=FLOW.map(f=>f.length===1?`<li class="grp">${f[0]}</li>`:`<li><button data-j="${f[0]}"><i class="dot ${f[2]?'ai':''}"></i>${f[1]}</button></li>`).join('');
+$('#flow').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const j=b.dataset.j;$('#layer').innerHTML='';
+ if(['pickup','confirm','sdone','proof'].includes(j))ensureItem();if(['confirm','sdone'].includes(j))ensurePk();
+ if(['checkout','rdone'].includes(j))ensureRent();if(j==='rdone'&&!(S.rent.s&&S.rent.e)){S.rent.s=key(addD(TODAY,3));S.rent.e=key(addD(TODAY,5))}
+ const base={home:['home'],apply:['apply'],proof:['apply','proof'],pickup:['apply','pickup'],confirm:['apply','pickup','confirm'],sdone:['sdone'],box:['box'],rent:['rent'],chat:['rent','chat'],detail:['rent','detail'],checkout:['rent','detail','checkout'],rdone:['rdone'],my:['my']};
+ S.stack=base[j].slice();render()});
+$('#rv').addEventListener('change',e=>document.body.classList.toggle('review',e.target.checked));
+render();
+hydrateFromSupabase();
+}
+</script>
+</body>
+</html>
