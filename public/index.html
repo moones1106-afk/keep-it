@@ -1163,10 +1163,63 @@ function render(keep){
  renderScanModal();
  runCountUps(changed);
 }
-const go=to=>{navDir='fwd';S.stack.push(to);render()};
-const tab=to=>{navDir='none';S.stack=[to];render()};
-const back=()=>{navDir='back';if(S.stack.length>1)S.stack.pop();else S.stack=['home'];render()};
+let sheetHistoryPushed=false,ignoreNextPop=false,lastExitWarn=0;
+const go=to=>{navDir='fwd';S.stack.push(to);history.pushState({stack:S.stack.slice()},'');render()};
+const tab=to=>{if(to===cur()&&S.stack.length===1)return;navDir='none';S.stack=[to];history.pushState({stack:[to]},'');render()};
+const back=()=>{
+ if(S.stack.length>1){history.back();return}
+ if(cur()!=='home'){navDir='back';S.stack=['home'];history.pushState({stack:['home']},'');render()}
+};
 let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
+
+window.addEventListener('popstate',e=>{
+ if(ignoreNextPop){ignoreNextPop=false;return}
+ if(S.phase==='scan'){
+  analyzeSeq++;
+  timers.forEach(clearTimeout);timers=[];
+  if(activeCtrl){try{activeCtrl.abort()}catch{}}
+  S.phase='none';S.resultStatus='ok';
+  history.pushState({stack:S.stack.slice()},'');
+  render(true);
+  return;
+ }
+ if(sheetHistoryPushed||$('#layer .dim')){
+  sheetHistoryPushed=false;
+  closeSheet(true);
+  return;
+ }
+ if(cur()==='sdone'){
+  navDir='back';S.stack=['home'];
+  history.replaceState({stack:['home']},'');
+  render();
+  return;
+ }
+ if(cur()==='rdone'){
+  navDir='back';S.stack=['rent'];
+  history.replaceState({stack:['rent']},'');
+  render();
+  return;
+ }
+ if(e.state&&Array.isArray(e.state.stack)){
+  navDir='back';
+  S.stack=e.state.stack.slice();
+  render();
+  return;
+ }
+ if(e.state&&e.state.guard){
+  if(cur()!=='home'){
+   navDir='back';S.stack=['home'];
+   history.pushState({stack:['home']},'');
+   render();
+  }else if(Date.now()-lastExitWarn<2000){
+   history.back();
+  }else{
+   lastExitWarn=Date.now();
+   history.pushState({stack:['home']},'');
+   toast('뒤로 가기를 한 번 더 누르면 종료돼요');
+  }
+ }
+});
 
 function drawSpark(){
  const lvl=S.ai.demand?.level||'높음';
@@ -1479,7 +1532,12 @@ async function persistRentalOrder(){
 }
 
 /* 바텀시트 (아래로 드래그해 닫기) */
-function closeSheet(){
+function closeSheet(fromPop){
+ if(!fromPop&&sheetHistoryPushed){
+  sheetHistoryPushed=false;
+  ignoreNextPop=true;
+  history.back();
+ }
  const dim=$('#layer .dim'),sh=$('#layer .sheet');
  if(!dim||!sh){$('#layer').innerHTML='';return}
  sh.style.transition='transform 200ms ease';
@@ -1488,6 +1546,10 @@ function closeSheet(){
  setTimeout(()=>{$('#layer').innerHTML=''},200);
 }
 function sheet(html){
+ if(!sheetHistoryPushed){
+  sheetHistoryPushed=true;
+  history.pushState({stack:S.stack.slice(),sheet:true},'');
+ }
  $('#layer').innerHTML=`<div class="dim" data-a="close"><div class="sheet"><div class="grab"></div>${html}</div></div>`;
  const dim=$('#layer .dim'),sh=$('#layer .sheet');
  let startY=0,dy=0,dragging=false;
@@ -1570,7 +1632,7 @@ document.addEventListener('click',async e=>{
     S.submitted=true;
     persistStorageApplication();
    }
-   navDir='fwd';S.stack=['sdone'];render();break;
+   navDir='fwd';S.stack=['home','sdone'];history.replaceState({stack:S.stack.slice()},'');render();break;
   case 'filter':S.filter=v;render(true);break;
   case 'detail':S.detail=b.dataset.k;go('detail');break;
   case 'rent-one':S.rent.items=[S.detail];S.rent.agree=false;go('checkout');break;
@@ -1579,7 +1641,7 @@ document.addEventListener('click',async e=>{
   case 'ship':S.rent.ship=v;render(true);break;
   case 'rpay':S.rent.pay=v;render(true);break;
   case 'ragree':S.rent.agree=!S.rent.agree;render(true);break;
-  case 'rent-pay':vibrate();persistRentalOrder();navDir='fwd';S.stack=['rdone'];render();break;
+  case 'rent-pay':vibrate();persistRentalOrder();navDir='fwd';S.stack=['rent','rdone'];history.replaceState({stack:S.stack.slice()},'');render();break;
   case 'say':say(v);break;
  }
 });
@@ -1593,7 +1655,9 @@ document.addEventListener('input',e=>{const m=e.target.dataset&&e.target.dataset
  else if(m==='addr2'||m==='memo'){S.pk[m]=val;if(m==='addr2'){const btn=document.querySelector('.cta .btn'),ok=S.pk.date&&S.pk.addr&&val.trim();if(btn)btn.disabled=!ok}}
 });
 
-/* 시작: 0.8초 스플래시 후 홈 표시 */
+/* 시작: 0.8초 스플래시 후 홈 표시 + 브라우저 히스토리 가드 */
+history.replaceState({guard:true},'');
+history.pushState({stack:['home']},'');
 render();
 hydrateFromSupabase();
 setTimeout(()=>{
