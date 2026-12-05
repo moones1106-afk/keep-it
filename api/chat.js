@@ -1,11 +1,11 @@
 import { metric } from '@vercel/functions';
-import { ChatSchema, fallbackChat, runStructuredAI } from '../lib/ai.js';
+import { AIError, ChatSchema, runStructuredAI } from '../lib/ai.js';
 import { getCatalogMap, toCatalogPromptSummary } from '../lib/catalog.js';
 import { loadCatalogFromSupabase } from '../lib/supabase.js';
 
 export async function POST(request) {
   const startedAt = performance.now();
-  let outcome = 'fallback';
+  let outcome = 'error';
 
   try {
     const body = await request.json().catch(() => ({}));
@@ -15,10 +15,12 @@ export async function POST(request) {
       .map((m) => ({ role: m.role, content: m.content.trim().slice(0, 1000) }))
       .filter((m) => m.content.length > 0)
       .slice(-12);
+    // The conversation sent to Claude must open and close with a user turn.
+    while (messages.length && messages[0].role !== 'user') messages.shift();
 
-    if (messages.length === 0) {
+    if (messages.length === 0 || messages[messages.length - 1].role !== 'user') {
       outcome = 'bad_request';
-      return Response.json({ error: '메시지를 입력해 주세요.' }, { status: 400 });
+      return Response.json({ error: '메시지를 입력해 주세요.', retryable: false }, { status: 400 });
     }
 
     const catalog = await loadCatalogFromSupabase();
@@ -26,43 +28,58 @@ export async function POST(request) {
     const catalogSummary = toCatalogPromptSummary(catalog);
     const assistantTurns = messages.filter((m) => m.role === 'assistant').length;
 
-    const systemPrompt = `당신은 KEEP IT(키빗)의 친근한 AI 대여 상담사입니다.
-사용자의 상황(어디로, 누구와, 며칠, 예산 등)에 맞춰 아래 대여 가능 목록(catalog) 안에서만 물건을 추천하세요.
+    const mustRecommend = assistantTurns >= 3;
+    const month = Number(
+      new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date())
+    );
+    const season = month === 12 || month <= 2 ? '겨울' : month <= 5 ? '봄' : month <= 8 ? '여름' : '가을';
+    const systemPrompt = `당신은 KEEP IT(키빗)의 대여 상담사입니다. 캠핑·여행을 많이 다녀 본 친한 선배처럼, 사용자의 상황을 제대로 파악한 뒤 아래 대여 가능 목록(catalog) 안에서 꼭 필요한 물건만 골라 줍니다.
 
 대여 가능 목록(catalog):
 ${JSON.stringify(catalogSummary)}
 
-규칙:
-1. 말투는 짧고 친근한 존댓말(해요체)로 reply는 최대 2문장 이내로 작성하세요.
-2. 되묻기(ask) 제한:
-   ${
-     assistantTurns >= 1
-       ? '- 이미 한 번 이상 대화를 나눴으므로 절대로 다시 되묻지 말고(ask=null), 바로 추천(recommendations)하거나 목록에 없으면 안내하세요.'
-       : '- 인원/장소/기간 중 추천에 꼭 필요한 정보가 빠졌을 때만 최대 1번 ask에 질문을 넣고 recommendations는 빈 배열([])로 두세요. 충분한 정보가 있으면 바로 추천하세요.'
-   }
-3. recommendations의 id는 반드시 위 catalog에 존재하는 id만 사용하세요. 각 항목의 reason은 짧은 한국어 한 줄(20자 내외)로 쓰세요.
-4. 목록에 어울리는 물건이 전혀 없다면 reply로 "원하시는 물품이 아직 보관함에 없어요. 대여 요청을 남겨주시면 입고 알림을 보내드릴게요!"라고 안내하고 recommendations는 빈 배열, bundle은 null로 두세요.
-5. 추천이 1개 이상이면 bundle={ days: 예상 대여일수(1~30 정수), total: 0 }으로 설정하세요(총액은 서버가 재계산합니다).
-6. quick_replies는 사용자가 다음으로 누를 만한 짧은 한국어 버튼 2~4개를 배열로 제공하세요.`;
+[1단계: 상황 파악]
+추천 전에 아래 정보를 대화에서 확인하세요. 이미 사용자가 말한 내용은 다시 묻지 마세요.
+- 필수: ① 어디서 무엇을 하는지(산/계곡/바다/오토캠핑/해외여행 등) ② 인원 구성(어른·아이 수, 아이 나이) ③ 기간(몇 박)
+- 있으면 좋음: 시기·날씨(지금은 ${month}월 ${season}), 캠핑·여행 경험, 이미 가진 장비, 차량 이동 여부, 예산
+질문 방식:
+- 한 번에 질문은 하나만, 가장 중요한 것부터 물어 ask에 넣으세요. 이때 recommendations는 [], bundle은 null입니다.
+- 질문 앞 reply에는 사용자가 말한 상황에 대한 짧은 공감이나, 그 질문이 왜 중요한지 한 마디를 쓰세요. 예: "아이와 겨울 산이면 밤 기온이 중요해요."
+- quick_replies는 그 질문의 예상 답 2~4개로 주세요. 예: 인원 질문이면 ["어른 2·아이 2", "어른 4명", "혼자예요"]
+- ${
+      mustRecommend
+        ? '지금까지 충분히 물었으므로 이번에는 반드시 추천하세요(ask=null). 모르는 정보는 무난한 가정을 하고 reply에서 그 가정을 밝히세요.'
+        : '필수 정보 3가지가 모두 확인되면 더 묻지 말고 바로 추천하세요. 필수 정보가 빠졌으면 추천하지 말고 질문하세요.'
+    }
+
+[2단계: 추천]
+- 사용자 상황에서 실제로 필요한 물건만 고르세요. 상황에 안 맞는 물건은 빼고, 많이 담는 것보다 정확한 것이 중요해요.
+- 인원에 맞게 판단하세요. 예: 4인 가족이면 4인용 텐트, 겨울·산이면 보온 장비를 우선합니다.
+- 이미 가진 장비는 추천하지 마세요.
+- reason은 사용자 상황을 직접 짚는 20자 내외 한 줄로 쓰세요. 예: "아이 둘과 4인이 넉넉해요", "영하권 산속 밤에 필수"
+- reply는 2~3문장: 왜 이렇게 골랐는지 핵심 한 가지, 상황상 꼭 챙길 팁 한 가지(예: 겨울 산은 핫팩·여벌 옷).
+- 꼭 필요한데 catalog에 없는 물건이 있으면 reply에서 솔직하게 "OO은 아직 키빗에 없어서 따로 챙기셔야 해요"라고 알려 주세요.
+- bundle={ days: 대여일수(1박2일이면 2), total: 0 } (총액은 서버가 계산해요).
+- 추천 뒤 quick_replies는 조합을 조정하는 버튼 2~4개로 주세요. 예: ["더 저렴하게", "아이 용품도 볼래요", "하루 더 빌릴래요"]
+
+[3단계: 조정]
+- 추천 뒤 사용자가 조건을 바꾸면(예산, 인원, 추가 물건) 이전 추천을 기억하고 바뀐 부분을 설명하며 다시 추천하세요.
+
+[공통 규칙]
+- 해요체로 친근하게 쓰고, 한 번의 reply는 3문장 이내로 쓰세요. 이모지와 과장 표현은 쓰지 마세요.
+- recommendations의 id는 catalog에 있는 id만 쓰세요. 가격을 지어내지 마세요.
+- 대여와 관계없는 질문에는 짧게 답하고 상담으로 자연스럽게 돌아오세요.
+- 원하는 물건이 catalog에 전혀 없으면 "원하시는 물품이 아직 보관함에 없어요. 대여 요청을 남겨주시면 입고 알림을 보내드릴게요!"라고 안내하고 recommendations는 [], bundle은 null로 두세요.`;
 
     const aiRes = await runStructuredAI({
       schema: ChatSchema,
       system: systemPrompt,
       userMessages: messages,
-      timeoutMs: 7500,
+      effort: 'low',
     });
 
-    let result;
-    let source = 'fallback';
-    if (aiRes?.data) {
-      result = aiRes.data;
-      source = 'ai';
-      outcome = 'success';
-    } else {
-      result = fallbackChat(messages, catalog);
-      source = 'fallback';
-      outcome = 'fallback';
-    }
+    const result = aiRes.data;
+    outcome = 'success';
 
     // Strict server-side validation: keep only catalog IDs & deduplicate
     const seen = new Set();
@@ -89,17 +106,24 @@ ${JSON.stringify(catalogSummary)}
       ask: validRecs.length > 0 ? null : result.ask || null,
       recommendations: validRecs,
       bundle,
-      quick_replies:
-        quickReplies.length >= 2
-          ? quickReplies
-          : ['더 저렴하게', '쿨러도 필요해요', '여행 캐리어 볼래요'],
-      _meta: { source },
+      quick_replies: quickReplies,
+      _meta: { source: 'ai', model: aiRes.model, ms: aiRes.ms },
     });
   } catch (err) {
-    console.error('[api/chat] error:', err?.message || err);
-    outcome = 'error_fallback';
-    const catalog = await loadCatalogFromSupabase();
-    return Response.json({ ...fallbackChat([], catalog), _meta: { source: 'fallback' } });
+    const code = err instanceof AIError ? err.code : 'error';
+    outcome = code;
+    console.error('[api/chat] failed:', code, err?.message || err);
+    return Response.json(
+      {
+        error:
+          code === 'timeout'
+            ? '30초 안에 답을 만들지 못했어요. 다시 시도해 주세요.'
+            : '답변을 만드는 중 문제가 생겼어요. 다시 시도해 주세요.',
+        code,
+        retryable: true,
+      },
+      { status: code === 'timeout' ? 504 : 503 }
+    );
   } finally {
     metric('ai.chat', 1, { outcome });
     metric('ai.chat.duration_ms', Math.round(performance.now() - startedAt), { outcome });

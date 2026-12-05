@@ -1,17 +1,17 @@
 import { metric } from '@vercel/functions';
-import { AnalyzeSchema, fallbackAnalyze, runStructuredAI } from '../lib/ai.js';
+import { AIError, AnalyzeSchema, runStructuredAI } from '../lib/ai.js';
 
 const SYSTEM_PROMPT = `당신은 중고 물품 감정사이자 공유 대여 가격 분석가입니다.
-사용자가 올린 물품 사진을 보고 KEEP IT(키빗) 보관·대여 분석 결과를 JSON으로만 반환하세요.
+사용자가 올린 물품 사진을 보고 KEEP IT(키빗) 보관·대여 분석 결과를 정해진 형식으로 반환하세요.
 
 규칙:
 1. 사진에 실제로 보이는 것만 근거로 판단하세요. 브랜드가 불확실하면 model_guess는 일반 명칭(예: "릴렉스 체어", "하드 캐리어")으로 쓰세요.
 2. status 판정:
    - 보관 불가 품목이면 status="blocked", blocked={type, reason}을 채우세요.
      불가 유형(type)은 반드시 "음식물"(식품·음료·사료), "위험물"(가스·인화성 물질·단독 배터리), "귀중품"(현금·귀금속·고가 시계) 중 하나입니다.
-   - confidence가 0.7 미만이거나, 사진이 흐리거나 여러 물건이 겹쳐 정확히 식별하기 어려우면 status="retry", retake_reason을 한국어로 구체적으로 채우세요.
+   - confidence(0~1)가 0.7 미만이거나, 사진이 흐리거나 여러 물건이 겹쳐 정확히 식별하기 어려우면 status="retry", retake_reason을 한국어로 구체적으로 채우세요.
    - 그 외 정상 분석 가능하면 status="ok", blocked=null, retake_reason=null.
-3. category는 반드시 ['캠핑','여행','계절·의류','취미·스포츠','전자기기','기타'] 중 하나, size는 ['소형','중형','대형'] 중 하나만 선택하세요.
+3. category는 ['캠핑','여행','계절·의류','취미·스포츠','전자기기','기타'] 중 하나, size는 ['소형','중형','대형'] 중 하나, quantity는 1~9 사이 정수입니다.
 4. 가격과 수익:
    - 금액은 원 단위 정수, day_rate는 100원 단위로 반올림하세요.
    - 1일 대여료(day_rate)는 보통 신품가(new_price)의 5~12% 범위에서 상태와 수요를 반영해 산정하세요.
@@ -21,28 +21,54 @@ const SYSTEM_PROMPT = `당신은 중고 물품 감정사이자 공유 대여 가
 5. listing 및 earning.reasons:
    - title과 body는 친근한 존댓말(해요체)로 작성하고 과장 표현은 쓰지 마세요.
    - body는 2~3문장으로 작성하며 "키빗 검수 후 세척"한다는 내용을 자연스럽게 포함하세요.
-   - 사용자에게 보이는 listing과 earning.reasons에는 "A등급/B등급/C등급" 같은 등급 판정 문구를 절대 쓰지 마세요(최종 등급은 입고 후 담당자가 확인합니다).`;
+   - 사용자에게 보이는 listing과 earning.reasons에는 "A등급/B등급/C등급" 같은 등급 판정 문구를 절대 쓰지 마세요(최종 등급은 입고 후 담당자가 확인합니다).
+6. item.tags는 사진 속 물건에 실제로 해당하는 짧은 한국어 태그 3~5개입니다.
+   - 첫 번째는 용도(예: "캠핑", "여행", "육아", "운동"), 나머지는 물건 종류·인원·특징(예: "팝업 텐트", "2~3인", "설치 간편")으로 쓰세요.
+   - 태그 하나는 8자 이내로 쓰고, 물건과 관계없는 분류(예: 텐트에 "전자기기", "의류")는 절대 넣지 마세요.`;
+
+const clamp = (n, lo, hi) => Math.min(hi, Math.max(lo, Number.isFinite(Number(n)) ? Number(n) : lo));
+const won = (n) => Math.max(0, Math.round(Number(n) || 0));
 
 function normalizeResult(raw) {
   const out = structuredClone(raw);
-  out.earning.day_rate = Math.max(0, Math.round((out.earning.day_rate || 0) / 100) * 100);
+  out.confidence = clamp(out.confidence, 0, 1);
+  out.item.quantity = Math.round(clamp(out.item.quantity, 1, 9));
+  out.item.tags = (out.item.tags || [])
+    .map((t) => String(t).trim().replace(/^#/, ''))
+    .filter((t, i, a) => t && t.length <= 10 && a.indexOf(t) === i)
+    .slice(0, 5);
+  for (const k of ['new_price', 'used_min', 'used_max']) out.price[k] = won(out.price[k]);
+  out.earning.day_rate = Math.round(won(out.earning.day_rate) / 100) * 100;
+  out.earning.days_per_month = clamp(out.earning.days_per_month, 0, 30);
+  out.earning.monthly_min = won(out.earning.monthly_min);
+  out.earning.monthly_max = won(out.earning.monthly_max);
   if (out.status === 'ok' && out.confidence < 0.7) {
     out.status = 'retry';
     out.retake_reason =
       out.retake_reason || '사진이 흐리거나 물건이 겹쳐 보여서 정확히 알아보기 어려워요.';
   }
   const expectedMonthly = Math.round(out.earning.day_rate * out.earning.days_per_month * 0.7);
-  if (!out.earning.monthly_min || !out.earning.monthly_max) {
+  if (
+    !out.earning.monthly_min ||
+    !out.earning.monthly_max ||
+    out.earning.monthly_min > out.earning.monthly_max
+  ) {
     out.earning.monthly_min = Math.round((expectedMonthly * 0.75) / 1000) * 1000;
     out.earning.monthly_max = Math.round((expectedMonthly * 1.25) / 1000) * 1000;
   }
   return out;
 }
 
+const FAIL_MESSAGE = {
+  timeout: '30초 안에 분석을 끝내지 못했어요. 다시 시도해 주세요.',
+  refusal: '이 사진은 분석할 수 없어요. 다른 사진으로 다시 시도해 주세요.',
+  not_configured: 'AI 분석이 아직 준비되지 않았어요. 잠시 후 다시 시도해 주세요.',
+};
+
 export async function POST(request) {
   const startedAt = performance.now();
-  let outcome = 'fallback';
-  let status = 'ok';
+  let outcome = 'error';
+  let status = 'none';
 
   try {
     const body = await request.json().catch(() => ({}));
@@ -54,7 +80,7 @@ export async function POST(request) {
 
     if (images.length === 0) {
       outcome = 'bad_request';
-      return Response.json({ error: '분석할 사진이 필요해요.' }, { status: 400 });
+      return Response.json({ error: '분석할 사진이 필요해요.', retryable: false }, { status: 400 });
     }
 
     const aiRes = await runStructuredAI({
@@ -63,80 +89,51 @@ export async function POST(request) {
       userMessages: [
         {
           role: 'user',
-          content: `지역: ${region}\n시기: ${season}\n첨부된 물품 사진(${images.length}장)을 분석해 KEEP IT 보관·대여 감정 결과를 JSON으로 작성해 주세요.`,
+          content: `지역: ${region}\n시기: ${season}\n첨부된 물품 사진(${images.length}장)을 분석해 KEEP IT 보관·대여 감정 결과를 작성해 주세요.`,
         },
       ],
       images,
-      timeoutMs: 15000,
+      effort: 'low',
     });
 
-    if (aiRes?.data) {
-      const normalized = normalizeResult(aiRes.data);
-      outcome = 'success';
-      status = normalized.status;
-      console.log(
-        '[api/analyze]',
-        JSON.stringify({
-          source: 'ai',
-          status: normalized.status,
-          confidence: normalized.confidence,
-          item: normalized.item?.name,
-          category: normalized.item?.category,
-          imgBytes: images[0]?.length || 0,
-          ms: Math.round(performance.now() - startedAt),
-        })
-      );
-      return Response.json({
-        status: normalized.status,
-        item: normalized.item,
-        demand: normalized.demand,
-        earning: normalized.earning,
-        listing: normalized.listing,
-        blocked: normalized.blocked,
-        retake_reason: normalized.retake_reason,
-        _inspection_draft: {
-          ai_grade_draft: normalized.condition?.grade || null,
-          ai_condition_note: normalized.condition?.note || null,
-          ai_confidence: normalized.confidence ?? null,
-          price_estimate: normalized.price || null,
-        },
-        _meta: { source: 'ai' },
-      });
-    }
-
-    const fb = fallbackAnalyze();
-    outcome = 'fallback';
-    status = fb.status;
+    const normalized = normalizeResult(aiRes.data);
+    outcome = 'success';
+    status = normalized.status;
     console.log(
       '[api/analyze]',
       JSON.stringify({
-        source: 'fallback',
+        status: normalized.status,
+        confidence: normalized.confidence,
+        item: normalized.item?.name,
+        category: normalized.item?.category,
         imgBytes: images[0]?.length || 0,
         ms: Math.round(performance.now() - startedAt),
       })
     );
     return Response.json({
-      status: fb.status,
-      item: fb.item,
-      demand: fb.demand,
-      earning: fb.earning,
-      listing: fb.listing,
-      blocked: fb.blocked,
-      retake_reason: fb.retake_reason,
+      status: normalized.status,
+      item: normalized.item,
+      demand: normalized.demand,
+      earning: normalized.earning,
+      listing: normalized.listing,
+      blocked: normalized.blocked,
+      retake_reason: normalized.retake_reason,
       _inspection_draft: {
-        ai_grade_draft: fb.condition?.grade || null,
-        ai_condition_note: fb.condition?.note || null,
-        ai_confidence: fb.confidence ?? null,
-        price_estimate: fb.price || null,
+        ai_grade_draft: normalized.condition?.grade || null,
+        ai_condition_note: normalized.condition?.note || null,
+        ai_confidence: normalized.confidence ?? null,
+        price_estimate: normalized.price || null,
       },
-      _meta: { source: 'fallback' },
+      _meta: { source: 'ai', model: aiRes.model, ms: aiRes.ms },
     });
   } catch (err) {
-    console.error('[api/analyze] error:', err?.message || err);
-    const fb = fallbackAnalyze();
-    outcome = 'error_fallback';
-    status = fb.status;
-    return Response.json({ ...fb, _meta: { source: 'fallback' } });
+    const code = err instanceof AIError ? err.code : 'error';
+    outcome = code;
+    console.error('[api/analyze] failed:', code, err?.message || err);
+    return Response.json(
+      { error: FAIL_MESSAGE[code] || '분석 중 문제가 생겼어요. 다시 시도해 주세요.', code, retryable: true },
+      { status: code === 'timeout' ? 504 : 503 }
+    );
   } finally {
     metric('ai.analyze', 1, { outcome, status });
     metric('ai.analyze.duration_ms', Math.round(performance.now() - startedAt), { outcome });

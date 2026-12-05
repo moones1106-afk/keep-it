@@ -10,6 +10,7 @@
     "check": "node --check api/analyze.js api/chat.js api/bootstrap.js api/storage.js api/rentals.js lib/ai.js lib/supabase.js lib/catalog.js"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@supabase/supabase-js": "2.120.0",
     "@vercel/functions": "3.12.1",
     "ai": "7.1.1",
