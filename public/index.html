@@ -687,18 +687,18 @@ function drawSpark(){
  $('#spark').innerHTML=`<polygon points="0,${H} ${pts.join(' ')} ${W},${H}" fill="#d9ede2"/><polyline points="${pts.join(' ')}" fill="none" stroke="#172b27" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
 }
 
-/* 이미지 압축 (긴 변 1280px, JPEG 80% — 명세서 §5.2) */
+/* 이미지 압축 (긴 변 768px, JPEG 75% — 빠른 Vision 분석용) */
 function compressImage(file){
  return new Promise((resolve,reject)=>{
   const url=URL.createObjectURL(file);
   const img=new Image();
   img.onload=()=>{
    URL.revokeObjectURL(url);
-   const max=1280;let w=img.width,h=img.height;
+   const max=768;let w=img.width,h=img.height;
    if(Math.max(w,h)>max){if(w>=h){h=Math.round(h*max/w);w=max}else{w=Math.round(w*max/h);h=max}}
    const cv=document.createElement('canvas');cv.width=w;cv.height=h;
    cv.getContext('2d').drawImage(img,0,0,w,h);
-   resolve(cv.toDataURL('image/jpeg',.8));
+   resolve(cv.toDataURL('image/jpeg',.75));
   };
   img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('이미지 로드 실패'))};
   img.src=url;
@@ -767,7 +767,7 @@ async function analyze(){
 
  const minWait=new Promise(r=>setTimeout(r,2000));
  const ctrl=new AbortController();
- const killer=setTimeout(()=>ctrl.abort(),8000);
+ const killer=setTimeout(()=>ctrl.abort(),16000);
  try{
   const imgPayload=S.photoDataUrl||(await examplePhotoDataUrl());
   const req=fetch('/api/analyze',{

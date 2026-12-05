@@ -66,7 +66,7 @@ export async function POST(request) {
         },
       ],
       images,
-      timeoutMs: 7500,
+      timeoutMs: 15000,
     });
 
     if (aiRes?.data) {
