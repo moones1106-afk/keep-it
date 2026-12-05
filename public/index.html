@@ -534,6 +534,19 @@ textarea.inp{height:124px;padding:12px 14px;resize:none;line-height:1.6;font-siz
 .alert b{display:block;font-size:15px;color:#8A3B12;margin-bottom:4px}
 .alert p{margin:0 0 10px;font-size:13px;color:#6B5A4F;line-height:1.5}
 .alert .row button{flex:1;height:40px;border-radius:12px;background:#fff;border:1px solid #ECD6C4;font-weight:700;font-size:13px}
+.info-b{width:22px;height:22px;display:inline-grid;place-items:center;color:var(--mut);border-radius:50%}
+.pop-dim{position:absolute;inset:0;z-index:45;background:rgba(15,23,20,.45);display:grid;place-items:center;padding:24px;animation:fd .18s ease}
+.pop{width:100%;max-width:300px;background:#fff;border-radius:18px;padding:20px 18px 16px;position:relative;animation:pop .2s cubic-bezier(.22,1,.36,1)}
+.pop h4{margin:0 0 12px;font-size:16px;font-weight:700}
+.pop .ax{position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
+.pop .ax:active{background:var(--ivory)}
+.pop dl{margin:0;display:grid;gap:10px}
+.pop dl>div{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:baseline;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pop dl>div:last-child{border-bottom:0;padding-bottom:0}
+.pop dt{font-weight:700;font-size:14px}
+.pop dd{margin:0;font-size:13px;line-height:1.5}
+.pop dd small{display:block;color:var(--mut);font-size:12px}
+.pop p{margin:12px 0 0;font-size:12px;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .ai-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .ai-tags-l{font-size:12px;font-weight:600;color:var(--mut);margin-right:2px}
@@ -824,6 +837,7 @@ const P={
 const ADDR=[['서울 성동구 왕십리로 83-21','성수동1가 · 우편번호 04769'],['서울 성동구 왕십리로 50','성수동1가 · 우편번호 04768'],['서울 성동구 성수이로 113','성수동2가 · 우편번호 04782']];
 const STORAGE={'소형':8000,'중형':12000,'대형':18000};
 const SHARE=.7;
+const SIZE_RULE=[['소형','가로+세로+높이 합 100cm 이하','한 손으로 들 수 있는 크기'],['중형','가로+세로+높이 합 160cm 이하','혼자 두 손으로 들 수 있는 크기'],['대형','합 160cm 초과 또는 25kg 이상','혼자 옮기기 어려운 크기']];
 
 const DEFAULT_AI={
  status:'ok',
@@ -1004,14 +1018,10 @@ SCR.apply=()=>{
   <div class="opt-list">
    <div class="opt-row">
     <div class="row" style="justify-content:space-between">
-     <span class="ol">물품 크기 ${S.aiFilled?'<span class="tag">추천</span>':''}</span>
+     <span class="ol">물품 크기 <button class="info-b" data-a="size-info" aria-label="크기 기준 보기">${I(IC.info,'sm')}</button>${S.aiFilled?'<span class="tag">추천</span>':''}</span>
      <span style="font-size:12px;color:var(--mut)">월 ${won(fee())}</span>
     </div>
     <div class="seg">${['소형','중형','대형'].map(s=>`<button class="${it.size===s?'on':''}" data-a="set" data-f="size" data-v="${s}">${s}</button>`).join('')}</div>
-   </div>
-   <div class="opt-row inline">
-    <span class="ol">수량</span>
-    <div class="step"><button data-a="qty" data-d="-1" aria-label="빼기">${I(IC.minus,'sm')}</button><b>${it.qty}개</b><button data-a="qty" data-d="1" aria-label="더하기">${I(IC.plus,'sm')}</button></div>
    </div>
    <div class="opt-row">
     <div class="row" style="justify-content:space-between">
@@ -1680,6 +1690,11 @@ document.addEventListener('click',async e=>{
   case 'ragree':S.rent.agree=!S.rent.agree;render(true);break;
   case 'rent-pay':vibrate();persistRentalOrder();navDir='fwd';S.stack=['rent','rdone'];history.replaceState({stack:S.stack.slice()},'');render();break;
   case 'say':say(v);break;
+  case 'size-info':
+   if(!sheetHistoryPushed){sheetHistoryPushed=true;history.pushState({stack:S.stack.slice(),sheet:true},'')}
+   $('#layer').innerHTML=`<div class="pop-dim" data-a="pop-close"><div class="pop" role="dialog" aria-label="물품 크기 기준"><button class="ax" data-a="pop-close" aria-label="닫기">${I(IC.x,'sm')}</button><h4>물품 크기 기준</h4><dl>${SIZE_RULE.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}<small>${r[2]}</small></dd></div>`).join('')}</dl><p>접거나 포장했을 때, 맡기는 물건 전체를 합친 크기예요.</p></div></div>`;
+   break;
+  case 'pop-close':if(e.target===b||b.classList.contains('ax'))closeSheet();break;
   case 'item':S.selItem=b.dataset.id;go('item');break;
   case 'item-lend':{const s=selItem();if(!s)break;s.lend=!s.lend;saveOv(s);toast(s.lend?'대여를 시작해요. 검수 후 게시돼요':(s.rented?`${s.rented} 반납 후 대여를 멈춰요`:'대여를 멈췄어요'));render(true);break}
   case 'item-ret':S.ret.date=null;go('ret');break;
