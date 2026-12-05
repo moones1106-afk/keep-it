@@ -18,9 +18,10 @@ const SYSTEM_PROMPT = `당신은 중고 물품 감정사이자 공유 대여 가
    - 월 대여일수(days_per_month)는 수요 높음 6~10일, 보통 3~6일, 낮음 0~3일로 잡으세요.
    - 의류와 침구는 위생 특성상 대여 수요를 낮게 잡으세요.
    - monthly_min, monthly_max는 (day_rate * days_per_month * 0.7)의 약 ±25% 범위 원 단위 정수로 계산하세요.
-5. listing:
+5. listing 및 earning.reasons:
    - title과 body는 친근한 존댓말(해요체)로 작성하고 과장 표현은 쓰지 마세요.
-   - body는 2~3문장으로 작성하며 "키빗 검수 후 세척"한다는 내용을 자연스럽게 포함하세요.`;
+   - body는 2~3문장으로 작성하며 "키빗 검수 후 세척"한다는 내용을 자연스럽게 포함하세요.
+   - 사용자에게 보이는 listing과 earning.reasons에는 "A등급/B등급/C등급" 같은 등급 판정 문구를 절대 쓰지 마세요(최종 등급은 입고 후 담당자가 확인합니다).`;
 
 function normalizeResult(raw) {
   const out = structuredClone(raw);
@@ -85,7 +86,22 @@ export async function POST(request) {
           ms: Math.round(performance.now() - startedAt),
         })
       );
-      return Response.json({ ...normalized, _meta: { source: 'ai' } });
+      return Response.json({
+        status: normalized.status,
+        item: normalized.item,
+        demand: normalized.demand,
+        earning: normalized.earning,
+        listing: normalized.listing,
+        blocked: normalized.blocked,
+        retake_reason: normalized.retake_reason,
+        _inspection_draft: {
+          ai_grade_draft: normalized.condition?.grade || null,
+          ai_condition_note: normalized.condition?.note || null,
+          ai_confidence: normalized.confidence ?? null,
+          price_estimate: normalized.price || null,
+        },
+        _meta: { source: 'ai' },
+      });
     }
 
     const fb = fallbackAnalyze();
@@ -99,7 +115,22 @@ export async function POST(request) {
         ms: Math.round(performance.now() - startedAt),
       })
     );
-    return Response.json({ ...fb, _meta: { source: 'fallback' } });
+    return Response.json({
+      status: fb.status,
+      item: fb.item,
+      demand: fb.demand,
+      earning: fb.earning,
+      listing: fb.listing,
+      blocked: fb.blocked,
+      retake_reason: fb.retake_reason,
+      _inspection_draft: {
+        ai_grade_draft: fb.condition?.grade || null,
+        ai_condition_note: fb.condition?.note || null,
+        ai_confidence: fb.confidence ?? null,
+        price_estimate: fb.price || null,
+      },
+      _meta: { source: 'fallback' },
+    });
   } catch (err) {
     console.error('[api/analyze] error:', err?.message || err);
     const fb = fallbackAnalyze();

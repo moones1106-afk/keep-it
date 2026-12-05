@@ -68,6 +68,18 @@ export async function POST(request) {
       listing_title: body.listing_title ? String(body.listing_title).slice(0, 160) : null,
       listing_body: body.listing_body ? String(body.listing_body).slice(0, 1000) : null,
       ai_analysis: body.ai_analysis && typeof body.ai_analysis === 'object' ? body.ai_analysis : null,
+      inspection_status: '검수 대기',
+      ai_grade_draft:
+        body.ai_analysis?._inspection_draft?.ai_grade_draft ||
+        body.ai_analysis?.condition?.grade ||
+        null,
+      ai_confidence:
+        typeof body.ai_analysis?._inspection_draft?.ai_confidence === 'number'
+          ? body.ai_analysis._inspection_draft.ai_confidence
+          : typeof body.ai_analysis?.confidence === 'number'
+            ? body.ai_analysis.confidence
+            : null,
+      confirmed_grade: null,
       pickup_date: String(body.pickup_date).slice(0, 10),
       pickup_slot: String(body.pickup_slot || '오전').slice(0, 20),
       pickup_addr: String(body.pickup_addr).slice(0, 200),
