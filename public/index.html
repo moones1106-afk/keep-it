@@ -352,38 +352,26 @@ textarea.inp{height:124px;padding:12px 14px;resize:none;line-height:1.6;font-siz
   background:#fff;
   border:1px solid var(--line);
   border-radius:16px;
-  padding:15px 15px 13px;
+  padding:14px 16px;
   box-shadow:var(--sh);
-  display:grid;
-  gap:11px;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
-.fee-hd{display:flex;align-items:center;gap:11px}
 .fee-ico{
-  width:40px;
-  height:40px;
+  width:42px;
+  height:42px;
   border-radius:12px;
   display:grid;
   place-items:center;
   flex:none;
 }
-.fee-ico.sp{background:var(--sage);color:var(--green)}
-.fee-ico.sh{background:var(--goldbg);color:#8A6424}
-.fee-hd>div{flex:1}
+.fee-ico.space{background:var(--sage);color:var(--green)}
+.fee-ico.share{background:var(--goldbg);color:#8A6424}
+.fee-txt{flex:1}
 .fee-eb{display:block;font-size:9.5px;font-weight:800;letter-spacing:.9px;color:var(--mut)}
-.fee-hd b{display:block;font-size:15px;font-weight:800;color:var(--ch);letter-spacing:-.3px}
-.fee-hd small{display:block;font-size:12px;color:var(--mut);margin-top:1px}
-.fee-go{font-size:12px;font-weight:700;color:var(--green);display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
-.fee-rows{
-  background:var(--ivory);
-  border-radius:11px;
-  padding:9px 11px;
-  display:grid;
-  gap:6px;
-  font-size:12px;
-}
-.fee-rows>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.fee-rows span{color:var(--mut);flex:none}
-.fee-rows strong{color:var(--ch);font-weight:700;text-align:right}
+.fee-txt b{display:block;font-size:15px;font-weight:800;color:var(--ch);letter-spacing:-.3px;margin-top:1px}
+.fee-go{font-size:12.5px;font-weight:700;color:var(--green);display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
 .ptbl{display:grid;gap:10px}
 .ptbl>div{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:13px}
 .ptbl>div:last-child{padding-bottom:0;border-bottom:0}
@@ -1019,9 +1007,9 @@ const PR={
  protRate:.005,protMin:500,basicCap:500000        // 추가 보장 월 가액의 0.5%(최소 500원) · 기본 보장 50만원 한도
 };
 const PLANS={
- safe:{n:'안심',sh:.6,risk:'내 부담 0원',d:'파손·분실 시 한도 없이 키빗이 전액 보상해요'},
- basic:{n:'기본',sh:.7,risk:'일부 자기부담',d:'키빗이 함께 보상하고 일부 자기부담이 있어요'},
- profit:{n:'수익',sh:.8,risk:'5만원 초과분',d:'빌리는 분 보증금(5만원)으로 먼저 보상해요'}
+ safe:{n:'안심',sh:.6,risk:'내 부담 0원',d:'5만원 넘는 수리비도 키빗이 100% 부담해요'},
+ basic:{n:'기본',sh:.7,risk:'초과분의 30%',d:'5만원 넘는 수리비 중 키빗 70% · 내 부담 30%'},
+ profit:{n:'수익',sh:.8,risk:'5만원 초과분',d:'보증금 5만원까지만 보상 · 그 이상은 본인 부담'}
 };
 const r100=n=>Math.round(n/100)*100;
 const r10=n=>Math.round(n/10)*10;
@@ -1183,28 +1171,14 @@ SCR.home=()=>{
   <div class="sh"><b>키빗 요금 안내</b><button data-a="pricing" data-v="store">전체 요금표 ${I(IC.chev,'xs')}</button></div>
   <div class="fee-cards">
    <button class="fee-card" data-a="pricing" data-v="store">
-    <div class="fee-hd">
-     <i class="fee-ico sp">${I(IC.box)}</i>
-     <div><span class="fee-eb">KEEP IT SPACE</span><b>맡기고 빌려줄 때</b><small>보관료는 대여 수익에서 먼저 차감돼요</small></div>
-     <span class="fee-go">상세·요금 ${I(IC.chev,'xs')}</span>
-    </div>
-    <div class="fee-rows">
-     <div><span>월 보관료</span><strong>소형 8천 · 중형 1.2만 · 대형 2.5만</strong></div>
-     <div><span>대여 수익</span><strong>3일 대여료의 60~80% 내 몫</strong></div>
-     <div><span>방문 수거</span><strong>편도 3,000원~ (대형 직접 입고 무료)</strong></div>
-    </div>
+    <i class="fee-ico space">${I(IC.box)}</i>
+    <div class="fee-txt"><span class="fee-eb">KEEP IT SPACE</span><b>맡기고 빌려줄 때</b></div>
+    <span class="fee-go">상세·요금 ${I(IC.chev,'xs')}</span>
    </button>
    <button class="fee-card" data-a="pricing" data-v="rent">
-    <div class="fee-hd">
-     <i class="fee-ico sh">${I(IC.srch)}</i>
-     <div><span class="fee-eb">KEEP IT SHARE</span><b>필요한 물건 빌릴 때</b><small>렌탈샵보다 가볍게, 쓴 날만큼만 빌려요</small></div>
-     <span class="fee-go">상세·요금 ${I(IC.chev,'xs')}</span>
-    </div>
-    <div class="fee-rows">
-     <div><span>3일 대여료</span><strong>최소 22,000원~ (신품가 2~4% 상한)</strong></div>
-     <div><span>장기 할인</span><strong>4일째부터 일 요금 최대 70% 할인</strong></div>
-     <div><span>수령·보증금</span><strong>보관소 수령 무료 · 보증금 5만원(환불)</strong></div>
-    </div>
+    <i class="fee-ico share">${I(IC.srch)}</i>
+    <div class="fee-txt"><span class="fee-eb">KEEP IT SHARE</span><b>필요한 물건 빌릴 때</b></div>
+    <span class="fee-go">상세·요금 ${I(IC.chev,'xs')}</span>
    </button>
   </div>
  </div>
@@ -1218,15 +1192,15 @@ SCR.pricing=()=>{
    <div><div><b>중형</b><small>세 변 합 160cm 이하 · 혼자 두 손으로 드는 크기</small></div><div class="pr"><b>월 12,000원</b><small>택배 수거 6,000원</small></div></div>
    <div><div><b>대형</b><small>합 160cm 초과 또는 25kg 이상</small></div><div class="pr"><b>월 25,000원</b><small>용달 20,400원 · 직접 입고 무료</small></div></div>
   </div></div></div>
-  <div class="sec"><div class="sh"><b>① 수익 배분 플랜</b><span>3일 대여 1건 기준</span></div><div class="card"><div class="ptbl">
-   <div><div><b>안심 플랜</b><small>파손·분실 내 부담 0원 · 전액 보장 기본 포함</small></div><div class="pr"><b class="plus">내 몫 60%</b></div></div>
-   <div><div><b>기본 플랜</b><small>키빗이 함께 보상 · 일부 자기부담</small></div><div class="pr"><b class="plus">내 몫 70%</b></div></div>
-   <div><div><b>수익 플랜</b><small>빌리는 분 보증금(5만원) 우선 보상 · 초과분 본인 부담</small></div><div class="pr"><b class="plus">내 몫 80%</b></div></div>
-  </div><div class="note">3일 대여료는 검수 확정 가액의 8% × 수요 계수로 산정되며, 가액이 낮아도 최소 20,000원이 보장돼요.</div></div></div>
-  <div class="sec"><div class="sh"><b>② 파손·분실 보상 한도</b><span>기본·수익 플랜 선택</span></div><div class="card"><div class="ptbl">
-   <div><div><b>50만원 한도 기본 보장</b><small>중고 시세 기준 최대 50만원까지 보상</small></div><div class="pr"><b>추가 비용 0원</b></div></div>
-   <div><div><b>한도 없이 전액 보장</b><small>50만원 넘는 고가 물건도 검수 확정가 100% 보상</small></div><div class="pr"><b>월 가액의 0.5%</b><small>최소 500원</small></div></div>
-  </div><div class="note">안심 플랜(내 몫 60%)에는 한도 없는 전액 보장이 이미 포함돼 있어 별도 보장료가 없어요.</div></div></div>
+  <div class="sec"><div class="sh"><b>① 수익 배분 플랜</b><span>5만원 이하 수리는 보증금으로 해결</span></div><div class="card"><div class="ptbl">
+   <div><div><b>안심 플랜</b><small>수리비가 5만원을 넘어도 키빗이 100% 다 내줘요 (내 부담 0원)</small></div><div class="pr"><b class="plus">내 몫 60%</b></div></div>
+   <div><div><b>기본 플랜</b><small>5만원을 넘는 수리비는 키빗이 70% 지원하고, 나는 30%만 부담해요</small></div><div class="pr"><b class="plus">내 몫 70%</b></div></div>
+   <div><div><b>수익 플랜</b><small>수익을 가장 많이 받는 대신, 빌린 분 보증금(5만원)까지만 보상받고 그 이상 수리비는 내가 부담해요</small></div><div class="pr"><b class="plus">내 몫 80%</b></div></div>
+  </div><div class="note">예시) 수리비 15만원 발생 시 → 빌린 분 보증금 5만원 차감 후 남은 10만원 기준, <b>안심 0원 · 기본 3만원 · 수익 10만원</b>을 부담해요. (3일 대여료 최소 20,000원 보장)</div></div></div>
+  <div class="sec"><div class="sh"><b>② 파손·분실 보상 한도</b><span>분실·전손 시 최대 보상액</span></div><div class="card"><div class="ptbl">
+   <div><div><b>50만원 한도 기본 보장</b><small>물건이 비싸도 중고 시세 기준 최대 50만원까지만 보상해요 (50만원 이하 물건에 적합)</small></div><div class="pr"><b>추가 비용 0원</b></div></div>
+   <div><div><b>한도 없이 전액 보장</b><small>50만원 상한 없이 입고 때 정해둔 내 물건 중고 시세 100%를 다 보상해요</small></div><div class="pr"><b>월 물건값의 0.5%</b><small>최소 500원</small></div></div>
+  </div><div class="note">예시) 중고가 80만원짜리 노트북·카메라 분실 시 → 기본 보장은 <b>50만원</b>까지만, 전액 보장은 월 4,000원에 <b>80만원 전액</b>을 보상해요. (안심 플랜은 전액 보장 기본 포함)</div></div></div>
   <div class="sec" style="margin-bottom:20px"><div class="sh"><b>월 정산 · 보관만 이용</b></div><div class="card"><div class="sum">
    <div><span>대여 허용 시 오늘 결제</span><b>방문 수거비만 (직접 입고 0원)</b></div>
    <div><span>수익 정산일</span><b>매달 10일 계좌 입금</b></div>
@@ -1370,14 +1344,14 @@ SCR.apply=()=>{
     </div>`;
  /* 수익 배분 플랜 · 파손·분실 보상 한도 (기본 선택 없음, 두 버튼 같은 크기) */
  const planBlock=S.lend?`<div class="fl2-row" style="margin-top:4px"><b>① 수익 배분 플랜</b><button class="rev-q" data-a="comp">보상 기준 자세히 ${I(IC.chev,'xs')}</button></div>
-  <p class="fl2-sub">빌려줄 때마다 대여료에서 내가 가져갈 비율을 골라요</p>
-  <div class="plans">${Object.entries(PLANS).map(([k,p])=>`<button class="plan ${S.plan===k?'on':''}" data-a="plan" data-v="${k}" aria-pressed="${S.plan===k}"><b>${p.n}</b><em>내 몫 ${Math.round(p.sh*100)}%</em><small>파손 시<br>${p.risk}</small></button>`).join('')}</div>
+  <p class="fl2-sub">5만원 이하 수리는 보증금으로 해결돼요 · 그 이상일 때 기준을 골라요</p>
+  <div class="plans">${Object.entries(PLANS).map(([k,p])=>`<button class="plan ${S.plan===k?'on':''}" data-a="plan" data-v="${k}" aria-pressed="${S.plan===k}"><b>${p.n}</b><em>내 몫 ${Math.round(p.sh*100)}%</em><small>5만원 초과 수리<br>${p.risk}</small></button>`).join('')}</div>
   ${S.plan==='safe'?`<div class="pinc">${I(IC.shield,'sm')} 안심 플랜은 한도 없는 파손·분실 전액 보장이 기본 포함돼 있어요</div>`
   :`<div class="fl2-row"><b>② 파손·분실 보상 한도</b></div>
-   <p class="fl2-sub">사고 시 키빗이 보상해 줄 최대 금액이에요${vMid()?` · 예상 가액 약 ${man(vMid())}`:''}</p>
+   <p class="fl2-sub">분실·전손 시 돌려받을 최대 금액이에요${vMid()?` · 예상 물건값 약 ${man(vMid())}`:''}</p>
    <div class="pchoice">
-    <button class="${S.prot==='plus'?'on':''}" data-a="prot" data-v="plus" aria-pressed="${S.prot==='plus'}"><b>한도 없이 전액 보장</b><span>월 ${vMid()?won(protFee(vMid())):'물건값의 0.5% (최소 500원)'}</span><small>50만원 넘는 물건도 검수 확정가 100% 보상</small></button>
-    <button class="${S.prot==='basic'?'on':''}" data-a="prot" data-v="basic" aria-pressed="${S.prot==='basic'}"><b>50만원 한도 기본 보장</b><span>추가 비용 0원</span><small>중고 시세 기준 최대 50만원까지 보상</small></button>
+    <button class="${S.prot==='plus'?'on':''}" data-a="prot" data-v="plus" aria-pressed="${S.prot==='plus'}"><b>한도 없이 전액 보장</b><span>월 ${vMid()?won(protFee(vMid())):'물건값의 0.5% (최소 500원)'}</span><small>50만원 넘는 물건도 내 물건값 100% 보상</small></button>
+    <button class="${S.prot==='basic'?'on':''}" data-a="prot" data-v="basic" aria-pressed="${S.prot==='basic'}"><b>50만원 한도 기본 보장</b><span>추가 비용 0원</span><small>물건이 비싸도 최대 50만원까지만 보상</small></button>
    </div>`}
   <div style="height:12px"></div>`:'';
 
@@ -2106,8 +2080,8 @@ function compSheet(){
   <div><i>${I(IC.shield,'sm')}</i><span><b>파손·분실이 확인되면 키빗이 먼저 보상해요</b><br><small style="color:var(--mut)">검수 확정 가액 기준 · 빌리는 분 보증금 ${won(PR.deposit)}으로 먼저 정산</small></span></div>
   <div><i>${I(IC.wallet,'sm')}</i><span><b>① 수익 배분 플랜에 따라 내 부담이 달라져요</b></span></div>
  </div>
- <div class="card" style="padding:4px 14px"><dl class="kv">${Object.entries(PLANS).map(([k,p])=>`<dt>${p.n}${curPlan===k?' <em style="font-style:normal;color:var(--green);font-size:11px">내 플랜</em>':''}</dt><dd>${p.risk}</dd>`).join('')}</dl></div>
- <p style="margin:12px 0 4px;font-size:12.5px;color:var(--mut);line-height:1.55">② 보상 한도: 기본·수익 플랜은 <b>50만원 한도 기본 보장</b>(무료)이 적용돼요. <b>한도 없이 전액 보장</b>(월 물건값의 0.5%, 최소 500원)을 고르면 50만원 넘는 물건도 검수 확정가 100%를 보상해요. 안심 플랜은 전액 보장이 기본 포함돼 있어요.</p>
+ <div class="card" style="padding:4px 14px"><dl class="kv">${Object.entries(PLANS).map(([k,p])=>`<dt>${p.n}${curPlan===k?' <em style="font-style:normal;color:var(--green);font-size:11px">내 플랜</em>':''}</dt><dd>${p.d}</dd>`).join('')}</dl></div>
+ <p style="margin:12px 0 4px;font-size:12.5px;color:var(--mut);line-height:1.55">② 보상 한도: 분실·전손 시 <b>50만원 한도 기본 보장</b>(무료)은 최대 50만원까지만 보상해요. <b>한도 없이 전액 보장</b>(월 물건값의 0.5%, 최소 500원)을 고르면 80만원짜리 물건도 80만원 전액을 보상해요. 안심 플랜은 전액 보장이 기본 포함돼 있어요.</p>
  <button class="btn" style="margin-top:12px" data-a="close-sheet">확인</button>`)}
 
 /* 이벤트 */
