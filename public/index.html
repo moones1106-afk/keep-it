@@ -152,10 +152,10 @@ input,textarea,select{
 @media(prefers-reduced-motion:reduce){.scr,.scr-out{animation:none!important}}
 
 /* 모든 버튼·카드 눌림 효과 (scale 0.97, 100ms) */
-button,.card,.it,.prod,.rec,.opt,.agree,.aiban,.search,.lk,.ar,.pslot.empty{
+button,.card,.it,.prod,.rec,.opt,.agree,.aiban,.lk,.ar,.pslot.empty{
   transition:transform 100ms ease,background-color 150ms ease,border-color 150ms ease;
 }
-button:not(:disabled):active,.it:active,.prod:active,.rec:active,.opt:active,.agree:active,.aiban:active,.search:active,.lk:active,.ar:active,.pslot.empty:active,button.card:active{
+button:not(:disabled):active,.it:active,.prod:active,.rec:active,.opt:active,.agree:active,.aiban:active,.lk:active,.ar:active,.pslot.empty:active,button.card:active{
   transform:scale(.97);
 }
 
@@ -586,7 +586,7 @@ textarea.inp{height:124px;padding:12px 14px;resize:none;line-height:1.6;font-siz
   color:var(--mut);
 }
 .mode-pills button.on{background:var(--green);color:#fff;border-color:var(--green)}
-.rev-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh)}
+.rev-card{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--sh)}
 .rev-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
 .rev-head .rev-l{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ch)}
 .rev-head .rev-q{font-size:12px;color:var(--mut);display:inline-flex;align-items:center;gap:2px}
@@ -628,10 +628,10 @@ textarea.inp{height:124px;padding:12px 14px;resize:none;line-height:1.6;font-siz
 .plan small{font-size:10.5px;color:var(--mut);line-height:1.35}
 .plan.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#F4FAF6}
 .pchoice{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.pchoice button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 10px;text-align:left;display:grid;gap:2px}
-.pchoice b{font-size:13px;font-weight:700;color:var(--ch)}
-.pchoice span{font-size:12.5px;font-weight:700;color:var(--green)}
-.pchoice small{font-size:10.5px;color:var(--mut);line-height:1.35}
+.pchoice button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 10px;min-height:56px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.pchoice .prow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pchoice b{font-size:12.5px;font-weight:700;color:var(--ch);letter-spacing:-.3px}
+.pchoice span{font-size:12px;font-weight:700;color:var(--green)}
 .pchoice button.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#F4FAF6}
 .pinc{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--green);background:var(--sage);border-radius:10px;padding:9px 11px}
 .linkrow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-size:13.5px;font-weight:700;color:var(--ch);padding:13px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
@@ -781,7 +781,15 @@ button.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
 .spark{width:100%;height:96px;display:block}
 
 /* 빌리기 */
-.search{display:flex;align-items:center;gap:8px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--line);padding:0 14px;color:var(--mut);width:100%;font-size:14px;box-shadow:var(--sh)}
+.search{display:flex;align-items:center;gap:8px;height:46px;border-radius:14px;background:#fff;border:1px solid var(--line);padding:0 10px 0 14px;color:var(--mut);width:100%;box-shadow:var(--sh)}
+.search:focus-within{border-color:var(--green)}
+.search input{flex:1;height:100%;border:0;background:none;outline:0;font-size:14px;color:var(--ch)}
+.search input::placeholder{color:var(--mut)}
+.search .q-clr{width:22px;height:22px;border-radius:50%;background:#E5E9E5;color:#55635D;display:grid;place-items:center;flex:none}
+.search .q-clr.hide{display:none}
+.rent-empty{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 16px;text-align:center;margin-bottom:24px}
+.rent-empty b{display:block;font-size:14.5px;color:var(--ch);margin-bottom:4px}
+.rent-empty p{margin:0;font-size:12.5px;color:var(--mut)}
 .aiban{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);color:var(--ch);border-radius:20px;padding:16px;width:100%;text-align:left;box-shadow:var(--sh)}
 .aiban .spk{width:44px;height:44px;border-radius:12px;background:var(--sage);color:var(--green);display:grid;place-items:center;flex:none}
 .aiban b{display:block;font-size:15px}
@@ -1007,9 +1015,9 @@ const PR={
  protRate:.005,protMin:500,basicCap:500000        // 추가 보장 월 가액의 0.5%(최소 500원) · 기본 보장 50만원 한도
 };
 const PLANS={
- safe:{n:'안심',sh:.6,risk:'내 부담 0원',d:'5만원 넘는 수리비도 키빗이 100% 부담해요'},
- basic:{n:'기본',sh:.7,risk:'초과분의 30%',d:'5만원 넘는 수리비 중 키빗 70% · 내 부담 30%'},
- profit:{n:'수익',sh:.8,risk:'5만원 초과분',d:'보증금 5만원까지만 보상 · 그 이상은 본인 부담'}
+ safe:{n:'안심',sh:.6,sub:'파손 시 수리비',risk:'키빗 100% 지원',d:'5만원 넘는 수리비도 키빗이 100% 부담해요'},
+ basic:{n:'기본',sh:.7,sub:'파손 시 수리비',risk:'키빗 70% 지원',d:'5만원 넘는 수리비 중 키빗 70% · 내 부담 30%'},
+ profit:{n:'수익',sh:.8,sub:'파손 시 보증금',risk:'5만원까지 보상',d:'보증금 5만원까지만 보상 · 그 이상은 본인 부담'}
 };
 const r100=n=>Math.round(n/100)*100;
 const r10=n=>Math.round(n/10)*10;
@@ -1098,7 +1106,7 @@ const S={
  selItem:null,ret:{date:null,m:'ship',addr:'서울 성동구 왕십리로 83-21, 101동 1203호'},
  cal:{},
  rent:{items:[],s:null,e:null,recv:'parcel',retn:'door',addr:'서울 성동구 왕십리로 83-21, 101동 1203호',pay:'kakao',agree:false},
- filter:'전체',detail:'tent',pricingTab:'store',
+ filter:'전체',rentQ:'',detail:'tent',pricingTab:'store',
  chat:{log:[],history:[],turn:0,quick:[],busy:false}
 };
 const cur=()=>S.stack[S.stack.length-1];
@@ -1107,8 +1115,8 @@ const vRange=()=>{if(!S.aiFilled)return null;const p=S.ai.price||{};const lo=Mat
 const vMid=()=>{const r=vRange();return r?Math.round((r[0]+r[1])/2/1000)*1000:0};
 const dLvl=()=>PR.dem[S.ai.demand?.level]?S.ai.demand.level:'보통';
 const fee=()=>PR.storage[S.item.size]||PR.storage['중형'];
-const needProt=()=>S.lend&&S.plan!=='safe';
-const prot=()=>needProt()&&S.prot==='plus'&&vMid()?protFee(vMid()):0;
+const needProt=()=>!S.lend||S.plan!=='safe';
+const prot=()=>needProt()&&S.prot==='plus'?protFee(vMid()):0;
 const npNow=()=>S.aiFilled?Math.max(0,Math.round(+S.ai.price?.new_price||0)):0;   // AI 추정 신품가
 const perRange=()=>{const r=vRange();return r?[perRent(r[0],dLvl(),S.plan,npNow(),S.item.cat),perRent(r[1],dLvl(),S.plan,npNow(),S.item.cat)]:null};
 const perMid=()=>vMid()?perRent(vMid(),dLvl(),S.plan,npNow(),S.item.cat):0;
@@ -1121,7 +1129,7 @@ const isPre=s=>s.st==='수거 예정';
 const itVal=s=>s.val||(s.vr?Math.round((s.vr[0]+s.vr[1])/2/1000)*1000:0);
 const itPer=s=>itVal(s)?perRent(itVal(s),s.dem||'보통',s.plan||'basic',s.np,s.cat):(s.per||0);
 const itPerRange=s=>s.vr&&!s.val?[perRent(s.vr[0],s.dem||'보통',s.plan||'basic',s.np,s.cat),perRent(s.vr[1],s.dem||'보통',s.plan||'basic',s.np,s.cat)]:[itPer(s),itPer(s)];
-const itProt=s=>s.lend&&(s.plan||'basic')!=='safe'&&s.prot==='plus'&&itVal(s)?protFee(itVal(s)):0;
+const itProt=s=>(!s.lend||(s.plan||'basic')!=='safe')&&s.prot==='plus'?protFee(itVal(s)):0;
 const itFee=s=>s.fee||PR.storage[s.size]||PR.storage['중형'];
 const itCost=s=>itFee(s)+itProt(s);
 const itInc=s=>s.lend&&!isPre(s)?itPer(s)*(s.cnt||0):0;
@@ -1168,7 +1176,7 @@ SCR.home=()=>{
  <div class="sec"><div class="sh"><b>나의 키빗</b><button data-a="go" data-to="box">전체 보기 ${I(IC.chev,'xs')}</button></div><div>${mine.map(itemRow).join('')}</div></div>
  <div class="sec"><div class="sh"><b>지금 많이 찾는 물건</b></div><div class="hs">${[['chair','캠핑 체어',23],['tent','텐트',19],['bag','여행 캐리어',14],['cam','미러리스 카메라',11]].map(d=>`<div class="dem">${art(d[0])}<b>${d[1]}</b><small>${d[2]}명이 찾는 중</small></div>`).join('')}</div></div>
  <div class="sec" style="margin-bottom:28px">
-  <div class="sh"><b>키빗 요금 안내</b><button data-a="pricing" data-v="store">전체 요금표 ${I(IC.chev,'xs')}</button></div>
+  <div class="sh"><b>키빗 요금 안내</b></div>
   <div class="fee-cards">
    <button class="fee-card" data-a="pricing" data-v="store">
     <i class="fee-ico space">${I(IC.box)}</i>
@@ -1197,8 +1205,8 @@ SCR.pricing=()=>{
    <div><div><b>기본 플랜</b><small>5만원을 넘는 수리비는 키빗이 70% 지원하고, 나는 30%만 부담해요</small></div><div class="pr"><b class="plus">내 몫 70%</b></div></div>
    <div><div><b>수익 플랜</b><small>수익을 가장 많이 받는 대신, 빌린 분 보증금(5만원)까지만 보상받고 그 이상 수리비는 내가 부담해요</small></div><div class="pr"><b class="plus">내 몫 80%</b></div></div>
   </div><div class="note">예시) 수리비 15만원 발생 시 → 빌린 분 보증금 5만원 차감 후 남은 10만원 기준, <b>안심 0원 · 기본 3만원 · 수익 10만원</b>을 부담해요. (3일 대여료 최소 20,000원 보장)</div></div></div>
-  <div class="sec"><div class="sh"><b>② 파손·분실 보상 한도</b><span>분실·전손 시 최대 보상액</span></div><div class="card"><div class="ptbl">
-   <div><div><b>50만원 한도 기본 보장</b><small>물건이 비싸도 중고 시세 기준 최대 50만원까지만 보상해요 (50만원 이하 물건에 적합)</small></div><div class="pr"><b>추가 비용 0원</b></div></div>
+  <div class="sec"><div class="sh"><b>② 파손·분실 보상 한도</b><span>보관만 · 대여 모두 선택 가능</span></div><div class="card"><div class="ptbl">
+   <div><div><b>50만원 한도 기본 보장</b><small>물건이 비싸도 중고 시세 기준 최대 50만원까지만 보상해요 (50만원 이하 물건에 적합)</small></div><div class="pr"><b>무료</b></div></div>
    <div><div><b>한도 없이 전액 보장</b><small>50만원 상한 없이 입고 때 정해둔 내 물건 중고 시세 100%를 다 보상해요</small></div><div class="pr"><b>월 물건값의 0.5%</b><small>최소 500원</small></div></div>
   </div><div class="note">예시) 중고가 80만원짜리 노트북·카메라 분실 시 → 기본 보장은 <b>50만원</b>까지만, 전액 보장은 월 4,000원에 <b>80만원 전액</b>을 보상해요. (안심 플랜은 전액 보장 기본 포함)</div></div></div>
   <div class="sec" style="margin-bottom:20px"><div class="sh"><b>월 정산 · 보관만 이용</b></div><div class="card"><div class="sum">
@@ -1269,7 +1277,7 @@ SCR.item=()=>{
   :`<div class="card"><div class="sh" style="margin-bottom:6px"><b style="font-size:14px">검수 결과</b><span>검수 전</span></div><p style="margin:0;font-size:13px;color:#47524D;line-height:1.55">입고하면 담당자가 사진과 실물을 비교해 상태 등급과 가액을 확정해요.${s.lend&&pa?` 지금 예상은 1건 <b class="plus">+${rng(pa,pb)}</b>이에요.`:''}</p></div>`;
  const money=s.lend
   ?`<div class="sum"><div><span>빌려줄 때마다 · 3일</span><b class="plus">+${rng(pa,pb)}</b></div><div><span>이번 달 대여 ${s.cnt||0}건</span><b class="plus">+${won(itInc(s))}</b></div><div><span>월 보관료${itProt(s)?' · 추가 보장':''}</span><b>${won(cost)}</b></div></div>${be?`<div class="note">월 ${be.n}건 빌려 나가면 보관료를 내고도 <b class="plus">+${won(be.gain)}</b> 남아요</div>`:''}`
-  :`<div class="sum"><div><span>월 보관료</span><b>${won(itFee(s))}</b></div></div><div class="note">${esc(note)}</div>`;
+  :`<div class="sum"><div><span>월 보관료${itProt(s)?' · 전액 보장':''}</span><b>${won(cost)}</b></div></div><div class="note">${esc(note)}</div>`;
  const logs=[...(s.insp||[]).map(x=>({d:x.d,b:x.t,t:x.x})),...(s.hist||[]).map(h=>({d:h.s,b:`대여 ${fmtS(dk(h.s))}~${fmtS(dk(h.e))}`,t:h.x,now:h.x==='대여 중'}))].sort((a,b)=>b.d-a.d);
  const logCard=logs.length?`<div class="sec"><div class="sh"><b>검수 기록 · 대여 이력</b><span>사진은 입고·반납 때 남겨요</span></div><div class="card"><ul class="tl">${logs.map(l=>`<li class="${l.now?'on':''}"><i></i><div><b>${esc(l.b)}</b><small>${fmtS(dk(l.d))} · ${esc(l.t)}</small></div></li>`).join('')}</ul></div></div>`:'';
  return `<div class="scr">${top('보관 물품')}
@@ -1319,8 +1327,8 @@ SCR.apply=()=>{
  const revBlock=!S.lend
   ?`<div class="rev-card">
      <div class="rev-head" style="margin-bottom:6px">
-      <div class="rev-l"><span>월 보관료</span></div>
-      <div class="rev-val">${won(fee())}</div>
+      <div class="rev-l"><span>월 보관료${prot()?' + 보장료':''}</span></div>
+      <div class="rev-val">${won(fee()+prot())}</div>
      </div>
      <ul class="rev-notes" style="margin-top:0">
       <li>· 대여 없이 안전하게 보관만 해요</li>
@@ -1328,7 +1336,7 @@ SCR.apply=()=>{
      </ul>
     </div>`
   :!S.aiFilled||!pr
-  ?`<div class="rev-card rev-empty">${S.phase==='scan'?'빌려줄 때마다 얼마 남는지 계산하고 있어요':'사진을 올리면 빌려줄 때마다 얼마 남는지 계산해 드려요'}</div>`
+  ?''
   :`<div class="rev-card">
      <div class="rev-head">
       <div class="rev-l"><span>빌려줄 때마다</span><button class="rev-q" data-a="go" data-to="proof">계산 근거 ${I(IC.chev,'xs')}</button></div>
@@ -1342,18 +1350,19 @@ SCR.apply=()=>{
      <div class="dem-l"><span class="tag ${lvl==='높음'?'g':lvl==='낮음'?'ed':''}">수요 ${lvl}</span><span>${esc(dem.reason||'')}</span></div>
      <ul class="rev-notes">${vRange()&&minHit(vRange()[0],lvl,npNow(),S.item.cat)?`<li>· 가액이 낮아도 3일 대여료는 최소 ${won(PR.minRent)}으로 받아요</li>`:''}${vRange()&&capHit(vRange()[1],lvl,npNow(),S.item.cat)?`<li>· 렌탈샵보다 싸게 빌려주도록 가격 상한을 둬요</li>`:''}<li>· 가액과 수익은 입고 검수 후 확정돼요</li></ul>
     </div>`;
- /* 수익 배분 플랜 · 파손·분실 보상 한도 (기본 선택 없음, 두 버튼 같은 크기) */
- const planBlock=S.lend?`<div class="fl2-row" style="margin-top:4px"><b>① 수익 배분 플랜</b><button class="rev-q" data-a="comp">보상 기준 자세히 ${I(IC.chev,'xs')}</button></div>
-  <p class="fl2-sub">5만원 이하 수리는 보증금으로 해결돼요 · 그 이상일 때 기준을 골라요</p>
-  <div class="plans">${Object.entries(PLANS).map(([k,p])=>`<button class="plan ${S.plan===k?'on':''}" data-a="plan" data-v="${k}" aria-pressed="${S.plan===k}"><b>${p.n}</b><em>내 몫 ${Math.round(p.sh*100)}%</em><small>5만원 초과 수리<br>${p.risk}</small></button>`).join('')}</div>
-  ${S.plan==='safe'?`<div class="pinc">${I(IC.shield,'sm')} 안심 플랜은 한도 없는 파손·분실 전액 보장이 기본 포함돼 있어요</div>`
-  :`<div class="fl2-row"><b>② 파손·분실 보상 한도</b></div>
-   <p class="fl2-sub">분실·전손 시 돌려받을 최대 금액이에요${vMid()?` · 예상 물건값 약 ${man(vMid())}`:''}</p>
-   <div class="pchoice">
-    <button class="${S.prot==='plus'?'on':''}" data-a="prot" data-v="plus" aria-pressed="${S.prot==='plus'}"><b>한도 없이 전액 보장</b><span>월 ${vMid()?won(protFee(vMid())):'물건값의 0.5% (최소 500원)'}</span><small>50만원 넘는 물건도 내 물건값 100% 보상</small></button>
-    <button class="${S.prot==='basic'?'on':''}" data-a="prot" data-v="basic" aria-pressed="${S.prot==='basic'}"><b>50만원 한도 기본 보장</b><span>추가 비용 0원</span><small>물건이 비싸도 최대 50만원까지만 보상</small></button>
-   </div>`}
-  <div style="height:12px"></div>`:'';
+ /* 수익 배분 플랜 · 파손·분실 보상 한도 (보관만 하기 포함, 기본 선택 없음) */
+ const protChoiceHTML=`<div class="fl2-row"><b>${S.lend?'② ':''}파손·분실 보상 한도</b>${S.lend?'':`<button class="rev-q" data-a="comp">보상 기준 자세히 ${I(IC.chev,'xs')}</button>`}</div>
+  <p class="fl2-sub">분실·전손 시 돌려받을 최대 금액이에요${vMid()?` · 예상 물건값 약 ${man(vMid())}`:''}</p>
+  <div class="pchoice">
+   <button class="${S.prot==='plus'?'on':''}" data-a="prot" data-v="plus" aria-pressed="${S.prot==='plus'}"><span class="prow"><b>한도 없이 전액 보장</b><em class="tag">추천</em></span></button>
+   <button class="${S.prot==='basic'?'on':''}" data-a="prot" data-v="basic" aria-pressed="${S.prot==='basic'}"><b>50만원 한도 기본 보장</b><span>무료</span></button>
+  </div>`;
+ const planBlock=S.lend
+  ?`<div class="fl2-row" style="margin-top:4px"><b>① 수익 배분 플랜</b><button class="rev-q" data-a="comp">보상 기준 자세히 ${I(IC.chev,'xs')}</button></div>
+   <p class="fl2-sub">빌린 분 보증금(5만원)으로 먼저 수리하고, 부족한 금액을 지원해요</p>
+   <div class="plans">${Object.entries(PLANS).map(([k,p])=>`<button class="plan ${S.plan===k?'on':''}" data-a="plan" data-v="${k}" aria-pressed="${S.plan===k}"><b>${p.n}</b><em>내 몫 ${Math.round(p.sh*100)}%</em><small>${p.sub}<br>${p.risk}</small></button>`).join('')}</div>
+   ${S.plan==='safe'?`<div class="pinc">${I(IC.shield,'sm')} 안심 플랜은 한도 없는 파손·분실 전액 보장이 기본 포함돼 있어요</div>`:protChoiceHTML}`
+  :protChoiceHTML;
 
  const footerHint=needProt()&&!S.prot&&it.name.trim()?`${I(IC.info,'xs')} 파손·분실 보상 한도를 골라 주세요`:S.aiFilled?`${I(IC.info,'xs')} AI로 작성된 내용은 입고 검수 후 최종 확정돼요`:'';
  const needManualAnalyze=S.photos.length>0&&S.photos.length<3&&S.phase!=='scan'&&S.analyzedCount!==S.photos.length;
@@ -1458,9 +1467,9 @@ SCR.pickup=()=>{
  ${cta('다음: 신청 내용 확인',ok,'','go-confirm')}</div>`};
 
 SCR.confirm=()=>{
- const p=S.pk,pf=pickFee(),self=pkSelf(),payNow=S.lend?pf:fee()+pf;
- const pl=PLANS[S.plan]||PLANS.basic,pr=perRange(),be=beNow(),pt=prot();
- const protTxt=S.plan==='safe'?'전액 보장 포함':S.prot==='plus'?`한도 없이 전액 · 월 ${won(pt)}`:'기본 보장 · 50만원 한도';
+ const p=S.pk,pf=pickFee(),self=pkSelf(),pt=prot(),payNow=S.lend?pf:fee()+pt+pf;
+ const pl=PLANS[S.plan]||PLANS.basic,pr=perRange(),be=beNow();
+ const protTxt=S.lend&&S.plan==='safe'?'전액 보장 포함':S.prot==='plus'?`한도 없이 전액 · 월 ${won(pt)}`:'기본 보장 · 50만원 한도 (무료)';
  const thumbUrl=S.photos[0]?.previewUrl||'';
  return `<div class="scr">${top('신청 확인')}
  ${stepsHTML(APPLY_STEPS,2)}
@@ -1470,7 +1479,7 @@ SCR.confirm=()=>{
  <div class="sec"><div class="sh"><b>${S.lend?'매달 이렇게 정산돼요':'결제 금액'}</b></div><div class="card">
  ${S.lend?`<div class="sum"><div><span>수익 배분 플랜</span><b>${pl.n} · 내 몫 ${Math.round(pl.sh*100)}%</b></div><div><span>파손·분실 보상 한도</span><b>${protTxt}</b></div><div><span>빌려줄 때마다 · 3일</span><b class="plus">${pr?'+'+rng(pr[0],pr[1]):'검수 후 확정'}</b></div><div><span>월 보관료 (${S.item.size})${pt?' + 보장료':''}</span><b>${won(fee()+pt)}</b></div>${be?`<div class="t"><span>월 ${be.n}건 빌려 나가면</span><span>+${won(be.gain)}</span></div>`:''}</div>
   <div class="note">대여 수익에서 보관료가 먼저 빠지고, 남은 금액은 매달 10일에 입금돼요. ${self?'직접 맡기기라 수거비는 없어요.':`방문 수거비 ${won(pf)}만 오늘 결제돼요.`}</div>`
- :`<div class="sum"><div><span>첫 달 보관료</span><b>${won(fee())}</b></div><div><span>${self?'직접 맡기기':'방문 수거비'}</span><b>${self?'무료':won(pf)}</b></div><div class="t"><span>오늘 결제</span><span>${won(payNow)}</span></div></div>`}</div></div>
+ :`<div class="sum"><div><span>파손·분실 보상 한도</span><b>${protTxt}</b></div><div><span>첫 달 보관료 (${S.item.size})${pt?' + 보장료':''}</span><b>${won(fee()+pt)}</b></div><div><span>${self?'직접 맡기기':'방문 수거비'}</span><b>${self?'무료':won(pf)}</b></div><div class="t"><span>오늘 결제</span><span>${won(payNow)}</span></div></div>`}</div></div>
  <div class="sec"><button class="linkrow" data-a="comp">${I(IC.shield,'sm')} 파손·분실 보상 기준<span>자세히 ${I(IC.chev,'xs')}</span></button></div>
  <div class="sec"><div class="sh"><b>${S.lend?'수익 받을 곳 · 차액 결제 카드':'결제 수단'}</b></div><div class="pm">
   ${S.lend?`<button class="on" data-a="noop"><i style="background:#FFE600;color:#191600">${I(IC.bank,'sm')}</i><span>카카오뱅크 3333-**-1234<small>수익은 매달 10일에 입금돼요</small></span></button>`:''}
@@ -1487,13 +1496,26 @@ SCR.box=()=>{const T=monthTot(),renting=S.stored.some(s=>s.lend&&s.rented&&!s.re
  <div class="sec" style="margin-top:0"><div class="st2"><div class="card"><small>이번 달 대여 수익 · ${T.cnt}건</small><b class="plus">${won(T.inc)}</b></div><div class="card"><small>이번 달 보관료</small><b>${won(T.cost)}</b></div></div></div>
  <div class="sec" style="margin-bottom:24px"><div class="sh"><b>보관 중 ${S.stored.length}개</b><span>대여 1건 수익 기준</span></div><div>${S.stored.map(itemRow).join('')}</div></div></div>`};
 
+const RENT_KW={tent:'그늘막 숙박 원터치',sleep:'이불 담요 보온 침구',chair:'의자 캠핑의자 피크닉',lamp:'조명 전등 라이트 무드등',cool:'아이스박스 보냉 냉장',cam:'사진기 디카 촬영 카메라',bag:'트렁크 여행가방 수하물'};
+function rentListHTML(){
+ const q=S.rentQ.trim().toLowerCase();
+ const match=([k,p])=>{
+  if(S.filter!=='전체'&&p.c!==S.filter)return false;
+  if(!q)return true;
+  const hay=`${p.n} ${p.c} ${p.why||''} ${p.d||''} ${p.inc||''} ${RENT_KW[k]||''}`.toLowerCase();
+  return q.split(/\s+/).every(w=>hay.includes(w));
+ };
+ const list=Object.entries(P).filter(match);
+ if(!list.length)return `<div class="rent-empty"><b>'${esc(S.rentQ.trim())}' 검색 결과가 없어요</b><p>${S.filter!=='전체'?'전체 카테고리에서 찾거나 AI 대여 상담에 물어보세요.':'다른 검색어를 입력하거나 AI 대여 상담에 물어보세요.'}</p><div class="row" style="justify-content:center;margin-top:12px">${S.filter!=='전체'?`<button class="btn ghost" style="height:40px;font-size:13px;width:auto;padding:0 14px" data-a="filter" data-v="전체">전체 카테고리 보기</button>`:''}<button class="btn" style="height:40px;font-size:13px;width:auto;padding:0 16px" data-a="go" data-to="chat">AI 대여 상담하기</button></div></div>`;
+ return `<div class="prods" style="margin-bottom:24px">${list.map(([k,p])=>`<button class="prod" data-a="detail" data-k="${k}">${art(p.a)}<div class="i"><b>${esc(p.n)}</b><div class="pr">${won(p.s3+(p.sz==='대형'?0:shipOf(p)*2))}<small> /3일</small></div><div class="meta">${I(IC.star,'xs fill')} ${p.r} · ${p.sz==='대형'?'보관소 수령':'택배 왕복 포함'}</div></div></button>`).join('')}</div>`;
+}
 SCR.rent=()=>{
- const cats=['전체','캠핑','여행','전자기기'];const list=Object.entries(P).filter(([k,p])=>S.filter==='전체'||p.c===S.filter);
+ const cats=['전체','캠핑','여행','전자기기'];
  return `<div class="scr">${top('빌리기',false)}
- <div class="sec" style="margin-top:4px"><button class="search" data-a="go" data-to="chat">${I(IC.srch,'sm')} 어떤 물건이 필요하세요?</button></div>
- <div class="sec" style="margin-top:12px"><button class="aiban" data-a="go" data-to="chat"><span class="spk">${I(IC.srch)}</span><span><b>어디 가세요? 상황만 말해 주세요</b><small>필요한 물건을 골라 한 번에 빌려드려요</small></span></button></div>
+ <div class="sec" style="margin-top:4px"><div class="search">${I(IC.srch,'sm')}<input id="rent-q" data-m="rentq" value="${esc(S.rentQ)}" placeholder="어떤 물건이 필요하세요?" aria-label="물건 검색" autocomplete="off"><button class="q-clr ${S.rentQ?'':'hide'}" data-a="clr-q" aria-label="검색어 지우기" type="button">${I(IC.x,'xs')}</button></div></div>
+ <div class="sec" style="margin-top:12px"><button class="aiban" data-a="go" data-to="chat"><span class="spk">${I(IC.spark)}</span><span><b>어디 가세요? 상황만 말해 주세요</b><small>필요한 물건을 골라 한 번에 빌려드려요</small></span></button></div>
  <div class="sec"><div class="chips" style="margin-bottom:12px">${cats.map(c=>`<button class="chip ${S.filter===c?'on':''}" data-a="filter" data-v="${c}">${c}</button>`).join('')}</div>
- <div class="prods" style="margin-bottom:24px">${list.map(([k,p])=>`<button class="prod" data-a="detail" data-k="${k}">${art(p.a)}<div class="i"><b>${esc(p.n)}</b><div class="pr">${won(p.s3+(p.sz==='대형'?0:shipOf(p)*2))}<small> /3일</small></div><div class="meta">${I(IC.star,'xs fill')} ${p.r} · ${p.sz==='대형'?'보관소 수령':'택배 왕복 포함'}</div></div></button>`).join('')}</div></div></div>`};
+ <div id="rent-list">${rentListHTML()}</div></div></div>`};
 
 SCR.chat=()=>{
  const busySkel=`<div class="msg a" style="width:72%"><div class="sk sk-line md" style="margin-bottom:7px"></div><div class="sk sk-line sm"></div></div>
@@ -2148,6 +2170,7 @@ document.addEventListener('click',async e=>{
    }
    navDir='fwd';S.stack=['home','sdone'];history.replaceState({stack:S.stack.slice()},'');render();break;
   case 'filter':S.filter=v;render(true);break;
+  case 'clr-q':{S.rentQ='';const inp=$('#rent-q'),clr=document.querySelector('.q-clr'),rl=$('#rent-list');if(inp){inp.value='';inp.focus()}if(clr)clr.classList.add('hide');if(rl)rl.innerHTML=rentListHTML();break}
   case 'detail':S.detail=b.dataset.k;go('detail');break;
   case 'rent-one':S.rent.items=[S.detail];S.rent.agree=false;go('checkout');break;
   case 'rent-set':S.rent.items=b.dataset.k.split(',');S.rent.agree=false;go('checkout');break;
@@ -2199,6 +2222,12 @@ document.addEventListener('input',e=>{const m=e.target.dataset&&e.target.dataset
   if(btn&&cur()==='apply')btn.disabled=!canApply();
  }
  else if(m==='pb')S.post.b=val;
+ else if(m==='rentq'){
+  S.rentQ=val;
+  const clr=document.querySelector('.q-clr'),rl=$('#rent-list');
+  if(clr)clr.classList.toggle('hide',!val);
+  if(rl)rl.innerHTML=rentListHTML();
+ }
  else if(m==='addr2'||m==='memo'){S.pk[m]=val;if(m==='addr2'){const btn=document.querySelector('.cta .btn'),ok=S.pk.date&&S.pk.addr&&val.trim();if(btn)btn.disabled=!ok}}
 });
 
