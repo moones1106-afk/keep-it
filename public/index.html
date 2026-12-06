@@ -51,6 +51,8 @@ body{
   color:var(--ch);
   font:14px/1.5 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
   font-variant-numeric:tabular-nums;
+  word-break:keep-all;
+  overflow-wrap:break-word;
   -webkit-font-smoothing:antialiased;
   display:grid;
   place-items:center;
@@ -372,13 +374,71 @@ textarea.inp{height:124px;padding:12px 14px;resize:none;line-height:1.6;font-siz
 .fee-eb{display:block;font-size:9.5px;font-weight:800;letter-spacing:.9px;color:var(--mut)}
 .fee-txt b{display:block;font-size:15px;font-weight:800;color:var(--ch);letter-spacing:-.3px;margin-top:1px}
 .fee-go{font-size:12.5px;font-weight:700;color:var(--green);display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
-.ptbl{display:grid;gap:10px}
-.ptbl>div{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:13px}
-.ptbl>div:last-child{padding-bottom:0;border-bottom:0}
-.ptbl b{display:block;font-size:13.5px;color:var(--ch)}
-.ptbl small{display:block;font-size:11.5px;color:var(--mut);margin-top:2px;line-height:1.4}
-.ptbl .pr{text-align:right;white-space:nowrap}
-.ptbl .pr b{color:var(--green);font-weight:800}
+.tier3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tier3>div{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px 8px 11px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+}
+.tier3>div.hi{border-color:var(--green);background:#F5FAF7}
+.t-badge{font-size:11px;font-weight:700;color:var(--mut);background:var(--ivory);padding:2px 8px;border-radius:99px}
+.tier3>div.hi .t-badge{background:var(--sage);color:var(--green)}
+.t-price{font-size:16px;font-weight:800;color:var(--green);letter-spacing:-.5px;line-height:1.2;margin-top:2px}
+.t-price small{font-size:11px;font-weight:600;color:var(--mut)}
+.t-sub{font-size:11px;color:var(--mut);line-height:1.3}
+.t-pill{margin-top:3px;font-size:10.5px;font-weight:700;color:#47524D;background:var(--ivory);border-radius:6px;padding:3px 6px;width:100%}
+.tier3>div.hi .t-pill{background:#E6F2EC;color:var(--green)}
+.pfoot{margin:8px 2px 0;font-size:11.5px;color:var(--mut)}
+.pgrid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pgrid2>div{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.pgrid2>div.hi{border-color:var(--green);background:#F5FAF7}
+.pg-hd{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ch)}
+.pg-val{font-size:18px;font-weight:800;color:var(--green);letter-spacing:-.5px;line-height:1.25;margin-top:2px}
+.pg-val small{font-size:11.5px;font-weight:600;color:var(--mut)}
+.pg-sub{font-size:11.5px;color:var(--mut);line-height:1.4}
+.plan-cards{display:grid;gap:8px}
+.plan-c{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:13px 14px;
+  display:grid;
+  gap:4px;
+}
+.plan-c.hi{border-color:var(--green);background:#F5FAF7}
+.plan-ctop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.plan-ctop b{font-size:14px;color:var(--ch);display:inline-flex;align-items:center;gap:5px}
+.plan-ctop strong{font-size:14.5px;font-weight:800;color:#2E7D5B}
+.plan-c small{font-size:12px;color:#55635D;line-height:1.45}
+.ex-box{
+  margin-top:9px;
+  background:var(--soft);
+  border-radius:12px;
+  padding:11px 12px;
+  display:grid;
+  gap:7px;
+  font-size:12px;
+  color:#47524D;
+}
+.ex-box>span{font-weight:700;color:var(--green);font-size:11.5px}
+.ex-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ex-chips div{background:#fff;border:1px solid #DCE8E1;border-radius:9px;padding:6px 4px;text-align:center}
+.ex-chips small{display:block;font-size:10.5px;color:var(--mut)}
+.ex-chips b{display:block;font-size:12.5px;color:var(--green);margin-top:1px}
 
 /* 보관 신청 — 3컷 슬롯형 사진 업로드 */
 .fl-cnt{font-size:12px;font-weight:600;color:var(--mut);margin-left:3px}
@@ -1194,45 +1254,73 @@ SCR.home=()=>{
 
 SCR.pricing=()=>{
  const isRent=S.pricingTab==='rent';
- const storeBody=`<div class="copy" style="padding-top:12px"><h2>맡기면 공간이 생기고,<br>빌려 나가면 수익이 남아요</h2><p>보관료는 매달 대여 수익에서 먼저 빠지고, 남은 금액이 입금돼요.</p></div>
-  <div class="sec" style="margin-top:0"><div class="sh"><b>크기별 월 보관료 · 수거비</b><span>편도 실비</span></div><div class="card"><div class="ptbl">
-   <div><div><b>소형</b><small>세 변 합 100cm 이하 · 한 손으로 들 수 있는 크기</small></div><div class="pr"><b>월 8,000원</b><small>택배 수거 3,000원</small></div></div>
-   <div><div><b>중형</b><small>세 변 합 160cm 이하 · 혼자 두 손으로 드는 크기</small></div><div class="pr"><b>월 12,000원</b><small>택배 수거 6,000원</small></div></div>
-   <div><div><b>대형</b><small>합 160cm 초과 또는 25kg 이상</small></div><div class="pr"><b>월 25,000원</b><small>용달 20,400원 · 직접 입고 무료</small></div></div>
-  </div></div></div>
-  <div class="sec"><div class="sh"><b>① 수익 배분 플랜</b><span>5만원 이하 수리는 보증금으로 해결</span></div><div class="card"><div class="ptbl">
-   <div><div><b>안심 플랜</b><small>수리비가 5만원을 넘어도 키빗이 100% 다 내줘요 (내 부담 0원)</small></div><div class="pr"><b class="plus">내 몫 60%</b></div></div>
-   <div><div><b>기본 플랜</b><small>5만원을 넘는 수리비는 키빗이 70% 지원하고, 나는 30%만 부담해요</small></div><div class="pr"><b class="plus">내 몫 70%</b></div></div>
-   <div><div><b>수익 플랜</b><small>수익을 가장 많이 받는 대신, 빌린 분 보증금(5만원)까지만 보상받고 그 이상 수리비는 내가 부담해요</small></div><div class="pr"><b class="plus">내 몫 80%</b></div></div>
-  </div><div class="note">예시) 수리비 15만원 발생 시 → 빌린 분 보증금 5만원 차감 후 남은 10만원 기준, <b>안심 0원 · 기본 3만원 · 수익 10만원</b>을 부담해요. (3일 대여료 최소 20,000원 보장)</div></div></div>
-  <div class="sec"><div class="sh"><b>② 파손·분실 보상 한도</b><span>보관만 · 대여 모두 선택 가능</span></div><div class="card"><div class="ptbl">
-   <div><div><b>50만원 한도 기본 보장</b><small>물건이 비싸도 중고 시세 기준 최대 50만원까지만 보상해요 (50만원 이하 물건에 적합)</small></div><div class="pr"><b>무료</b></div></div>
-   <div><div><b>한도 없이 전액 보장</b><small>50만원 상한 없이 입고 때 정해둔 내 물건 중고 시세 100%를 다 보상해요</small></div><div class="pr"><b>월 물건값의 0.5%</b><small>최소 500원</small></div></div>
-  </div><div class="note">예시) 중고가 80만원짜리 노트북·카메라 분실 시 → 기본 보장은 <b>50만원</b>까지만, 전액 보장은 월 4,000원에 <b>80만원 전액</b>을 보상해요. (안심 플랜은 전액 보장 기본 포함)</div></div></div>
-  <div class="sec" style="margin-bottom:20px"><div class="sh"><b>월 정산 · 보관만 이용</b></div><div class="card"><div class="sum">
-   <div><span>대여 허용 시 오늘 결제</span><b>방문 수거비만 (직접 입고 0원)</b></div>
+ const storeBody=`<div class="copy" style="padding-top:14px"><h2>맡기면 공간이 생기고,<br>빌려주고 수익을 만들어요</h2><p>보관료는 대여 수익에서 먼저 차감되고, 남은 수익이 입금돼요.</p></div>
+  <div class="sec" style="margin-top:0">
+   <div class="sh"><b>크기별 월 보관료</b><span>세 변 합 기준</span></div>
+   <div class="tier3">
+    <div><span class="t-badge">소형</span><b class="t-price">8,000<small>원</small></b><span class="t-sub">100cm 이하</span><span class="t-pill">수거 3,000원</span></div>
+    <div class="hi"><span class="t-badge">중형</span><b class="t-price">12,000<small>원</small></b><span class="t-sub">160cm 이하</span><span class="t-pill">수거 6,000원</span></div>
+    <div><span class="t-badge">대형</span><b class="t-price">25,000<small>원</small></b><span class="t-sub">160cm 초과</span><span class="t-pill">직접 입고 0원</span></div>
+   </div>
+   <p class="pfoot">대형 물품은 용달 수거(20,400원) 또는 보관소 무료 입고 중 선택해요.</p>
+  </div>
+  <div class="sec">
+   <div class="sh"><b>① 수익 배분 플랜</b><span>3일 대여 기준</span></div>
+   <div class="plan-cards">
+    <div class="plan-c"><div class="plan-ctop"><b>안심 플랜</b><strong>내 몫 60%</strong></div><small>파손 시 5만원 넘는 수리비도 키빗이 100% 부담해요</small></div>
+    <div class="plan-c hi"><div class="plan-ctop"><b>기본 플랜 <span class="tag">인기</span></b><strong>내 몫 70%</strong></div><small>파손 시 5만원 넘는 수리비의 70%를 키빗이 지원해요</small></div>
+    <div class="plan-c"><div class="plan-ctop"><b>수익 플랜</b><strong>내 몫 80%</strong></div><small>수익을 가장 많이 받고, 파손은 보증금 5만원까지 보상해요</small></div>
+   </div>
+   <div class="ex-box">
+    <span>예시 · 수리비 15만원 발생 시 (보증금 5만원 차감 후 내 부담)</span>
+    <div class="ex-chips">
+     <div><small>안심</small><b>0원</b></div>
+     <div><small>기본</small><b>3만원</b></div>
+     <div><small>수익</small><b>10만원</b></div>
+    </div>
+   </div>
+  </div>
+  <div class="sec">
+   <div class="sh"><b>② 파손·분실 보상 한도</b><span>보관만 · 대여 공통</span></div>
+   <div class="pgrid2">
+    <div class="hi"><div class="pg-hd">전액 보장 <span class="tag">추천</span></div><b class="pg-val">월 0.5%</b><span class="pg-sub">최소 500원 · 한도 없이 물건값 100% 보상</span></div>
+    <div><div class="pg-hd">기본 보장</div><b class="pg-val">무료</b><span class="pg-sub">중고 시세 기준 최대 50만원 한도</span></div>
+   </div>
+   <div class="ex-box"><span>예시 · 80만원 노트북·카메라 분실 시</span><div>기본 보장은 <b>50만원</b>, 전액 보장은 <b>80만원 전액</b> 보상해요. (안심 플랜은 전액 기본 포함)</div></div>
+  </div>
+  <div class="sec" style="margin-bottom:20px"><div class="sh"><b>정산 · 보관만 이용</b></div><div class="card"><div class="sum">
+   <div><span>대여 허용 시 오늘 결제</span><b>수거비만 (직접 입고 0원)</b></div>
    <div><span>수익 정산일</span><b>매달 10일 계좌 입금</b></div>
-   <div><span>보관만 이용 시</span><b>첫 달 보관료 + 수거비 결제</b></div>
+   <div><span>보관만 이용 시</span><b>첫 달 보관료 + 수거비</b></div>
   </div></div></div>
   ${cta('내 물건 맡겨보기',true,'','go-apply')}`;
- const rentBody=`<div class="copy" style="padding-top:12px"><h2>렌탈샵보다 가볍게,<br>오래 빌릴수록 더 저렴해요</h2><p>모든 물건은 입고·반납 검수와 케어를 거쳐 깨끗하게 전달돼요.</p></div>
-  <div class="sec" style="margin-top:0"><div class="sh"><b>기본 대여료 기준</b><span>수수료 10% 포함</span></div><div class="card"><div class="ptbl">
-   <div><div><b>최소 대여료 (3일 기준)</b><small>검수·케어·포장 비용을 포함한 물건당 최소 요금</small></div><div class="pr"><b>22,000원</b></div></div>
-   <div><div><b>렌탈샵 대비 가격 상한</b><small>일반 품목 신품가 4% · 전자기기 2% · 캠핑 최대 6만원</small></div><div class="pr"><b>상한 자동 적용</b></div></div>
-  </div></div></div>
-  <div class="sec"><div class="sh"><b>기간별 장기 할인</b><span>4일째부터 자동 할인</span></div><div class="card"><div class="ptbl">
-   <div><div><b>1~3일 대여</b><small>1일 대여는 성수 보관소 방문 수령 전용</small></div><div class="pr"><b>기본 요금</b></div></div>
-   <div><div><b>4~7일째 추가 요금</b><small>하루당 3일 요금의 15%만 추가</small></div><div class="pr"><b class="plus">7일 = 1.6배</b></div></div>
-   <div><div><b>8일째부터 추가 요금</b><small>하루당 3일 요금의 10%만 추가</small></div><div class="pr"><b class="plus">14일 = 2.3배</b></div></div>
-  </div></div></div>
-  <div class="sec"><div class="sh"><b>수령 · 반납 배송비</b><span>선택 가능</span></div><div class="card"><div class="ptbl">
-   <div><div><b>택배 수령 · 문 앞 반납</b><small>이용일 하루 전 도착 · 반납일 문 앞 수거</small></div><div class="pr"><b>편도 3천~6천원</b><small>소형 3,000 · 중형 6,000</small></div></div>
-   <div><div><b>성수 보관소 직접 수령·반납</b><small>방문 시 왕복 택배비 즉시 할인 · 대형 물품 전용</small></div><div class="pr"><b class="plus">배송비 0원</b></div></div>
-  </div></div></div>
+ const rentBody=`<div class="copy" style="padding-top:14px"><h2>렌탈샵보다 가볍게,<br>오래 빌릴수록 더 저렴해요</h2><p>모든 물건은 입고·반납 검수와 케어를 거쳐 전달돼요.</p></div>
+  <div class="sec" style="margin-top:0">
+   <div class="sh"><b>기본 대여료 기준</b><span>수수료 10% 포함</span></div>
+   <div class="pgrid2">
+    <div class="hi"><div class="pg-hd">3일 최소 대여료</div><b class="pg-val">22,000<small>원</small></b><span class="pg-sub">검수·케어·포장 비용 포함</span></div>
+    <div><div class="pg-hd">렌탈샵 대비 상한</div><b class="pg-val">2~4%</b><span class="pg-sub">전자 2% · 일반 4% · 캠핑 6만</span></div>
+   </div>
+  </div>
+  <div class="sec">
+   <div class="sh"><b>기간별 장기 할인</b><span>4일째부터 자동 적용</span></div>
+   <div class="tier3">
+    <div><span class="t-badge">1~3일</span><b class="t-price">기본</b><span class="t-sub">최소 22,000원</span><span class="t-pill">1일은 방문 전용</span></div>
+    <div class="hi"><span class="t-badge">4~7일</span><b class="t-price">1.6<small>배</small></b><span class="t-sub">7일 기준</span><span class="t-pill">하루 15% 추가</span></div>
+    <div class="hi"><span class="t-badge">8일+</span><b class="t-price">2.3<small>배</small></b><span class="t-sub">14일 기준</span><span class="t-pill">하루 10% 추가</span></div>
+   </div>
+  </div>
+  <div class="sec">
+   <div class="sh"><b>수령 · 반납 방법</b><span>선택 가능</span></div>
+   <div class="pgrid2">
+    <div><div class="pg-hd">택배 · 문 앞 반납</div><b class="pg-val">3~6천원</b><span class="pg-sub">편도 실비 · 이용 전날 도착</span></div>
+    <div class="hi"><div class="pg-hd">성수 보관소 방문</div><b class="pg-val">배송비 0원</b><span class="pg-sub">왕복 할인 · 1일·대형 전용</span></div>
+   </div>
+  </div>
   <div class="sec" style="margin-bottom:20px"><div class="sh"><b>보증금 안내</b></div><div class="card"><div class="sum">
    <div><span>주문 1건당 보증금</span><b>50,000원</b></div>
-   <div><span>보증금 환불</span><b>반납 검수 후 1~2일 내 전액 환불</b></div>
-  </div><div class="note">여러 물건을 한 번에 빌려도 보증금은 주문 1건당 50,000원만 결제돼요.</div></div></div>
+   <div><span>보증금 환불</span><b>반납 검수 후 1~2일 내 전액</b></div>
+  </div><div class="note">여러 물건을 함께 빌려도 보증금은 주문당 50,000원만 결제돼요.</div></div></div>
   ${cta('빌릴 수 있는 물건 보기',true,'','tab-rent')}`;
  return `<div class="scr">${top('요금·이용 안내')}
   <div class="sec" style="margin-top:6px"><div class="seg">
