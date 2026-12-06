@@ -543,6 +543,7 @@ textarea.inp{height:124px;padding:12px 14px;resize:none;line-height:1.6;font-siz
 .pguide span i{width:16px;height:16px;border-radius:50%;background:#E8ECEA;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800}
 .pguide span.on{color:var(--green);border-color:#BFD8CB}
 .pguide span.on i{background:var(--green);color:#fff}
+.pguide .now-btn{margin-left:auto;border:0;background:none;color:var(--green);font-size:11.5px;font-weight:700;text-decoration:underline;padding:4px 2px;cursor:pointer}
 .pguide small{flex-basis:100%;font-size:11.5px;color:var(--mut)}
 
 /* 대여 플랜 · 보장 선택 */
@@ -1186,7 +1187,7 @@ SCR.apply=()=>{
   ${S.photos.map((p,i)=>`<div class="pthumb"><img src="${esc(p.previewUrl)}" alt="" draggable="false">${i===0?'<span class="rep">대표사진</span>':''}<button class="pdel" data-a="rm-photo" data-i="${i}" aria-label="사진 삭제">${I(IC.x,'xs')}</button></div>`).join('')}
   ${S.photos.length===0?`<button class="ex-pill" data-a="example">예시 사진으로 해보기</button>`:''}
  </div>
- ${S.photos.length<3?`<div class="pguide">${['정면','옆·뒷면','흠집·라벨'].map((t,i)=>`<span class="${S.photos.length>i?'on':''}"><i>${i+1}</i>${t}</span>`).join('')}<small>3장을 한 번에 고르면 한 번만 분석해요</small></div>`:''}
+ ${S.photos.length<3?`<div class="pguide">${['정면','옆·뒷면','흠집·라벨'].map((t,i)=>`<span class="${S.photos.length>i?'on':''}"><i>${i+1}</i>${t}</span>`).join('')}${S.photos.length>0&&S.phase!=='scan'&&!S.aiFilled?`<button class="now-btn" data-a="analyze-now">${S.photos.length}장으로 바로 분석</button>`:''}<small>${S.photos.length===0?'정면 → 옆·뒷면 → 흠집·라벨 순서로 3장을 찍으면 한 번에 분석해요':`다음은 ${['정면','옆·뒷면','흠집·라벨'][S.photos.length]} 사진이에요 · 카메라를 눌러 이어서 찍어 주세요`}</small></div>`:''}
  ${notice}
  <div class="sec">
   <div class="fl">물품명</div>
@@ -1660,7 +1661,8 @@ $('#file').addEventListener('change',async e=>{
   try{dataUrl=await compressImage(f)}catch{dataUrl=null}
   S.photos.push({previewUrl,dataUrl});
  }
- analyze();
+ // 3장이 모이면 한 번에 분석 (1~2장일 땐 다음 사진 안내만)
+ if(S.photos.length>=3)analyze();else render(true);
 });
 
 /* AI-B 챗봇 (/api/chat, 30초 제한 · 실패 시 다시 시도) */
@@ -1972,6 +1974,7 @@ document.addEventListener('click',async e=>{
    break;
   }
   case 'retry-analyze':analyze();break;
+  case 'analyze-now':if(S.photos.length)analyze();break;
   case 'chat-retry':{
    const last=S.chat.history.pop();
    S.chat.log=S.chat.log.filter(h=>!h.includes('class="msg err"'));
