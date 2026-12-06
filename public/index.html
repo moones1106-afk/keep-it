@@ -966,14 +966,101 @@ button.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
 .menu button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:15px 16px;border-bottom:1px solid var(--line);font-size:14px;text-align:left}
 .menu button:last-child{border-bottom:0}
 .menu small{color:var(--mut);display:inline-flex;align-items:center;gap:4px}
+/* ===== 당근 스타일 리스킨 ===== */
+:root{--ivory:#fff;--line:#EEF0EE;--bg2:#F4F6F5}
+body{background:#E9EEEA}
+.scr{background:#fff}
+.phone{border-color:#111;background:#fff}
+.top{border-bottom:1px solid var(--line)}
+.top b{font-size:17px;font-weight:700}
+.eb,.fee-eb{display:none!important}
+.copy h2{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.card{border:0;background:var(--bg2);border-radius:16px}
+.btn{border-radius:12px!important;font-weight:700;letter-spacing:-.2px}
+.tag{border-radius:4px;font-weight:600;font-size:11px}
+.dtop{display:flex;justify-content:space-between;align-items:center;height:calc(54px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) 8px 0 18px;position:sticky;top:0;background:#fff;z-index:5}
+.loc{font-size:19px;font-weight:800;letter-spacing:-.5px;color:var(--ch);display:inline-flex;align-items:center;gap:4px}
+.dtr{display:flex}
+.bellb{position:relative}.bellb::after{content:"";position:absolute;top:10px;right:11px;width:6px;height:6px;border-radius:50%;background:#FF6F0F}
+.hello{margin:4px 16px 0;padding:20px 18px;border-radius:20px;background:var(--sage);display:flex;align-items:center;gap:6px;position:relative;overflow:hidden}
+.hello p{margin:0 0 4px;font-size:14px;color:var(--green2);line-height:1.45}
+.hello p b{font-size:19px;color:var(--green);letter-spacing:-.5px;font-weight:800}
+.hello small{display:block;color:var(--mut);font-size:12.5px;margin-bottom:12px}
+.hello .kibit{flex:none;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-3deg)}}
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--green);color:#fff;font-weight:700;font-size:13.5px;padding:9px 15px;border-radius:999px}
+.loc.logo{gap:6px;font-size:18px;letter-spacing:.6px;color:var(--green)}
+.loc.logo .kibit{width:32px;height:32px;margin-top:2px}
+.kfab{position:sticky;bottom:16px;margin:-96px 14px 16px auto;align-self:flex-end;display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;z-index:5}
+.kfab-b{width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgba(23,43,39,.18);animation:float 3s ease-in-out infinite}
+.kfab-b .kibit{width:50px;height:50px}
+.kfab-tip{background:#fff;color:var(--ch);font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:14px 14px 4px 14px;box-shadow:0 4px 12px rgba(23,43,39,.12);white-space:nowrap}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.nav .nav-add i{width:30px;height:30px;border-radius:10px;background:var(--green);color:#fff;display:grid;place-items:center;margin-bottom:1px}
+.nav .nav-add i .ico{width:18px;height:18px}
+.afab{position:sticky;bottom:16px;margin:-62px 16px 16px auto;align-self:flex-end;display:flex;align-items:center;gap:6px;background:var(--green);color:#fff;font-size:14.5px;font-weight:800;padding:13px 20px 13px 16px;border:0;border-radius:999px;box-shadow:0 6px 18px rgba(23,43,39,.28);z-index:5;animation:float 3s ease-in-out infinite}
+.afab .ico{stroke-width:2.4}
+.plink{font-size:12.5px;font-weight:700;color:var(--green2);text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:4px 0}
+.money{margin:12px 16px 0;width:calc(100% - 32px);display:flex;align-items:center;gap:8px;padding:14px 16px;border-radius:14px;background:var(--goldbg);text-align:left}
+.money span{flex:1;font-size:13.5px;color:#7a5a22;font-weight:600}
+.money b{font-size:17px;font-weight:800;color:var(--green)}
+.dsec{padding:20px 16px 4px}
+.dh2{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.dh2 b{font-size:17.5px;font-weight:800;letter-spacing:-.4px;color:var(--ch)}
+.dh2 button{font-size:13px;color:var(--mut)}
+.gap{height:8px;background:var(--bg2);margin-top:14px}
+.it{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:14px 0!important;border-bottom:1px solid var(--line)!important;margin:0!important}
+.it:last-child{border-bottom:0!important}
+.it .art,.drow .art{border-radius:12px;overflow:hidden}
+.hs{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:8px -16px 0;padding:0 16px}
+.hs::-webkit-scrollbar{display:none}
+.dem{flex:none;width:112px;text-align:left;background:none;border:0;padding:0}
+.dem .art{width:112px;height:112px;border-radius:14px;overflow:hidden;margin-bottom:7px}
+.dem b{display:block;font-size:14px;font-weight:600}
+.dem small{color:#FF6F0F;font-size:12px;font-weight:600}
+.lrow{display:flex;align-items:center;gap:12px;width:100%;padding:13px 0;text-align:left;border-bottom:1px solid var(--line)}
+.lrow:last-child{border:0}
+.lrow>span:nth-child(2){flex:1}
+.lrow b{display:block;font-size:15px;font-weight:600}
+.lrow small{color:var(--mut);font-size:12.5px}
+.emo{width:42px;height:42px;border-radius:50%;background:var(--bg2);display:grid;place-items:center;font-size:20px}
+.fab{position:sticky;bottom:16px;margin:-80px 16px 16px auto;align-self:flex-end;display:inline-flex;align-items:center;gap:6px;background:var(--green);color:#fff;font-weight:700;font-size:15.5px;padding:14px 20px 14px 16px;border-radius:999px;box-shadow:0 6px 16px rgba(23,43,39,.28);z-index:4}
+.fab span{font-size:20px;line-height:1;font-weight:400}
+.drows{margin:0 -20px}
+.drow{display:flex;gap:14px;width:100%;padding:16px 20px;text-align:left;border-bottom:1px solid var(--line);align-items:flex-start}
+.drow .art{width:108px;height:108px;flex:none;background:var(--bg2)}
+.drow .i{flex:1;display:flex;flex-direction:column;min-height:108px}
+.drow b{font-size:15.5px;font-weight:500;line-height:1.35}
+.drow small{color:var(--mut);font-size:12.5px;margin-top:2px}
+.drow .pr{font-size:16px;font-weight:800;margin-top:4px}
+.drow .pr em{font-style:normal;font-weight:500;font-size:12.5px;color:var(--mut)}
+.drow .cnt{margin-top:auto;align-self:flex-end;display:flex;gap:8px;font-size:12.5px;color:var(--mut)}
+.search{border-radius:12px!important;background:var(--bg2)!important;border:0!important}
+.aiban{border:0!important;background:var(--goldbg)!important;border-radius:16px!important}
+.chip{border-radius:999px!important}
+.chip.on{background:var(--green)!important;color:#fff!important;border-color:var(--green)!important}
+.nav{border-top:1px solid var(--line)!important;background:#fff!important;grid-template-columns:repeat(4,1fr)!important;box-shadow:none!important}
+.nav button{font-size:11px!important;font-weight:500;color:#8B938F}
+.nav button.on{color:var(--ch)!important;font-weight:700}
+.okk{display:grid;place-items:center;margin-bottom:8px}.okk .kibit{animation:bob 2.2s ease-in-out infinite}
+.done h2{font-weight:800;letter-spacing:-.6px}
+.prof{background:#fff!important;color:var(--ch)!important}
+.prof h2{color:var(--ch)!important}
+.splash{background:var(--sage)!important;color:var(--green)!important}
+.splash-mark{background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;animation:bob 1.6s ease-in-out infinite}
+.msg.a{border-radius:4px 18px 18px 18px!important}
+.msg.u{border-radius:18px 4px 18px 18px!important}
+.chips.hscroll{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin:8px -16px 4px;padding:0 16px;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;cursor:grab}
+.chips.hscroll::-webkit-scrollbar{display:none}
+.chips.hscroll .chip{flex:none}
 </style>
 </head>
 <body>
 <div class="phone" id="phone">
   <div class="splash" id="splash" aria-hidden="true">
-    <div class="splash-mark">K</div>
+    <div class="splash-mark"><svg width="80" height="80" viewBox="0 0 100 100"><path d="M18 38 L50 24 L82 38 L82 76 Q82 84 74 84 L26 84 Q18 84 18 76Z" fill="#D9EDE2" stroke="#172B27" stroke-width="3.5"/><path d="M18 38 L50 52 L82 38" fill="none" stroke="#172B27" stroke-width="3.5"/><circle cx="33" cy="63" r="3.6" fill="#172B27"/><circle cx="67" cy="63" r="3.6" fill="#172B27"/><path d="M45 69 q5 5 10 0" stroke="#172B27" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
     <div class="splash-word">KEEP IT</div>
-    <div class="splash-sub">소유는 그대로, 공간은 자유롭게</div>
+    <div class="splash-sub">집은 넓게, 물건은 그대로</div>
   </div>
   <div class="view" id="view"></div>
   <nav class="nav" id="nav"></nav>
@@ -1010,6 +1097,7 @@ const IC={
  star:'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
  minus:'<path d="M5 12h14"/>',
  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+ pkgplus:'<path d="M16 16h6"/><path d="M19 13v6"/><path d="M21 10V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l2-1.14"/><path d="m7.5 4.27 9 5.15"/><path d="M3.29 7 12 12l8.71-5"/><path d="M12 22V12"/>',
  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
  bank:'<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
  card:'<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
@@ -1023,16 +1111,32 @@ const starsHTML=n=>`<span class="stars">${[1,2,3,4,5].map(i=>I(IC.star,i<=n?'xs 
 
 /* 실제 상품 사진 (Unsplash, 정사각 600x600) */
 const PHOTO={
+ lodge:'https://images.unsplash.com/photo-1714326029322-fcc1464df757?auto=format&fit=crop&w=600&h=600&q=80',
  tent:'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=600&h=600&q=80',
+ power:'https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&h=600&q=80',
  sleep:'https://images.unsplash.com/photo-1558477280-1bfed08ea5db?auto=format&fit=crop&w=600&h=600&q=80',
  chair:'https://images.unsplash.com/photo-1557756731-a94d1274f2ac?auto=format&fit=crop&w=600&h=600&q=80',
- lamp:'https://images.unsplash.com/photo-1555488205-d5e67846cf40?auto=format&fit=crop&w=600&h=600&q=80',
+ tarp:'https://images.unsplash.com/photo-1645674364847-80dfeae3ef82?auto=format&fit=crop&w=600&h=600&q=80',
  cool:'https://images.unsplash.com/photo-1550720295-a59523cb8872?auto=format&fit=crop&w=600&h=600&q=80',
+ lamp:'https://images.unsplash.com/photo-1555488205-d5e67846cf40?auto=format&fit=crop&w=600&h=600&q=80',
  cam:'https://images.unsplash.com/photo-1538531048068-aef582996426?auto=format&fit=crop&w=600&h=600&q=80',
+ lens:'https://images.unsplash.com/photo-1582996582165-a0fa38015e45?auto=format&fit=crop&w=600&h=600&q=80',
+ pocket:'https://images.unsplash.com/photo-1484506399805-c273b8e91dce?auto=format&fit=crop&w=600&h=600&q=80',
+ drone:'https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?auto=format&fit=crop&w=600&h=600&q=80',
+ beam:'https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=600&h=600&q=80',
+ speaker:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&h=600&q=80',
  bag:'https://images.unsplash.com/photo-1568571959361-3bffbad07499?auto=format&fit=crop&w=600&h=600&q=80',
+ cabin:'https://images.unsplash.com/photo-1670888664952-efff442ec0d2?auto=format&fit=crop&w=600&h=600&q=80',
+ stroller:'https://images.unsplash.com/photo-1714392512700-4cab9e51710b?auto=format&fit=crop&w=600&h=600&q=80',
+ golf:'https://images.unsplash.com/photo-1530028828-25e8270793c5?auto=format&fit=crop&w=600&h=600&q=80',
+ brompton:'https://images.unsplash.com/photo-1772109065037-e2343d2cbce9?auto=format&fit=crop&w=600&h=600&q=80',
+ board:'https://images.unsplash.com/photo-1522056615691-da7b8106c665?auto=format&fit=crop&w=600&h=600&q=80',
+ skiwear:'https://images.unsplash.com/photo-1646297226339-febd1eaee532?auto=format&fit=crop&w=600&h=600&q=80',
+ trek:'https://images.unsplash.com/photo-1565076633790-b0deb5d527c7?auto=format&fit=crop&w=600&h=600&q=80',
  coat:'https://images.unsplash.com/photo-1706765779494-2705542ebe74?auto=format&fit=crop&w=600&h=600&q=80',
  bike:'https://images.unsplash.com/photo-1772109065037-e2343d2cbce9?auto=format&fit=crop&w=600&h=600&q=80'
 };
+const KIBIT=(w=88)=>`<svg class="kibit" width="${w}" height="${w}" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="92" rx="30" ry="5" fill="#172B27" opacity=".12"/><path d="M18 38 L50 24 L82 38 L82 76 Q82 84 74 84 L26 84 Q18 84 18 76Z" fill="#D9EDE2" stroke="#172B27" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 38 L50 52 L82 38" fill="none" stroke="#172B27" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 52 L50 84" stroke="#172B27" stroke-width="3.5"/><path d="M34 31 L66 45" stroke="#E6B977" stroke-width="6" stroke-linecap="round"/><circle cx="33" cy="63" r="3.6" fill="#172B27"/><circle cx="67" cy="63" r="3.6" fill="#172B27"/><path d="M28 70 q3 2 6 0" stroke="#F1A7A0" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M66 70 q3 2 6 0" stroke="#F1A7A0" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M45 69 q5 5 10 0" stroke="#172B27" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`;
 const art=(k,cls='',imgUrl='')=>`<div class="art ${cls}"><img src="${esc(imgUrl||PHOTO[k]||PHOTO.chair)}" alt="" loading="lazy" draggable="false"></div>`;
 const catToArt=c=>({'캠핑':'chair','여행':'bag','계절·의류':'coat','취미·스포츠':'bike','전자기기':'cam'}[c]||'chair');
 
@@ -1102,28 +1206,66 @@ const protFee=v=>Math.max(PR.protMin,r10(v*PR.protRate));
 const beInfo=(per,cost)=>{if(!per)return null;const be=cost/per,n=Math.max(1,Math.ceil(be-1e-9));return {be:Math.round(be*10)/10,n,gain:n*per-cost}};
 const rng=(a,b)=>a===b?won(a):`${Math.round(a).toLocaleString('ko-KR')}~${won(b)}`;
 const josa=(w,a,b)=>{const s=String(w).trim(),c=s.charCodeAt(s.length-1);let has=false;if(c>=0xAC00&&c<=0xD7A3)has=(c-0xAC00)%28>0;else if(/[0-9]$/.test(s))has='013678'.includes(s.slice(-1));return s+(has?a:b)};
-const STORE={n:'키빗 성수 보관소',addr:'서울 성동구 성수동2가 · 성수역 3번 출구 도보 5분',hours:'평일 10–20시 · 토 10–15시 · 일요일 휴무'};
+const STORE={n:'키빗 보관소',addr:'지하철역 출구에서 도보 5분',hours:'평일 10–20시 · 토 10–15시 · 일요일 휴무'};
 const storeHTML=(t='')=>`<div class="store"><i>${I(IC.store,'sm')}</i><div><b>${STORE.n}</b>${STORE.addr}<br>${STORE.hours}${t?`<br>${t}`:''}</div></div>`;
 
 /* 카탈로그 데이터 (Supabase에서 최신화) — 가격은 가액·수요로 계산 */
 /* v: 확정 가액(중고 시세) · n: 신품가 (cam은 A6400 렌즈킷 98만~106만원 기준) */
-const CAT={tent:{v:300000,n:450000,dem:'높음',sz:'중형'},sleep:{v:200000,n:300000,dem:'보통',sz:'중형'},chair:{v:160000,n:240000,dem:'보통',sz:'중형'},lamp:{v:60000,n:90000,dem:'보통',sz:'소형'},cool:{v:100000,n:150000,dem:'낮음',sz:'중형'},cam:{v:700000,n:1000000,dem:'높음',sz:'소형'},bag:{v:120000,n:200000,dem:'보통',sz:'중형'}};
+const CAT={
+ lodge:{v:780000,n:1180000,dem:'높음',sz:'대형'},
+ cam:{v:1950000,n:2690000,dem:'높음',sz:'소형'},
+ bag:{v:820000,n:1320000,dem:'높음',sz:'중형'},
+ lens:{v:2100000,n:2980000,dem:'높음',sz:'소형'},
+ power:{v:780000,n:1190000,dem:'높음',sz:'중형'},
+ stroller:{v:460000,n:740000,dem:'높음',sz:'중형'},
+ golf:{v:1350000,n:2200000,dem:'높음',sz:'대형'},
+ beam:{v:890000,n:1390000,dem:'높음',sz:'소형'},
+ tent:{v:380000,n:580000,dem:'높음',sz:'중형'},
+ drone:{v:980000,n:1390000,dem:'높음',sz:'소형'},
+ cabin:{v:920000,n:1550000,dem:'높음',sz:'중형'},
+ brompton:{v:1550000,n:2450000,dem:'높음',sz:'대형'},
+ pocket:{v:680000,n:920000,dem:'높음',sz:'소형'},
+ board:{v:560000,n:890000,dem:'높음',sz:'대형'},
+ skiwear:{v:380000,n:620000,dem:'높음',sz:'소형'},
+ sleep:{v:380000,n:560000,dem:'높음',sz:'중형'},
+ chair:{v:360000,n:540000,dem:'높음',sz:'중형'},
+ speaker:{v:540000,n:840000,dem:'보통',sz:'중형'},
+ tarp:{v:340000,n:520000,dem:'보통',sz:'중형'},
+ cool:{v:340000,n:490000,dem:'보통',sz:'중형'},
+ lamp:{v:190000,n:280000,dem:'보통',sz:'소형'},
+ trek:{v:420000,n:680000,dem:'보통',sz:'소형'}
+};
 const priced=(id,base)=>{const m=CAT[id];
  const b3=m?rent3(m.v,m.dem,m.n,base.c):Math.max(PR.minRent,r100((Number(base.p)||0)*3/(1+PR.renterFee)));
  const q={...base,b3,dep:PR.deposit,sz:m?.sz||base.sz||'중형'};
  q.p=r100(b3/3*(1+PR.renterFee));q.s3=showFor(q,3);return q};
 const shipOf=p=>PR.ship[p.sz]||PR.ship['중형'];
 const P_RAW={
- tent:{a:'tent',n:'3~4인 원터치 텐트',c:'캠핑',p:25000,dep:50000,why:'처음이어도 5분이면 설치돼요',d:'펼치기만 하면 서는 원터치 텐트라 첫 캠핑에 부담이 적어요. 3~4인 가족이 자기 넉넉하고, 플라이와 그라운드시트까지 함께 보내드려요.',st:'A등급 · 2회 사용, 오염 없음',ow:'민',r:4.9,rc:31,inc:'텐트 본체, 플라이, 그라운드시트, 팩·스트링'},
- sleep:{a:'sleep',n:'동계 침낭 2개',c:'캠핑',p:12000,dep:30000,why:'산은 밤에 영하로 떨어질 수 있어요',d:'영하 5도까지 버티는 동계 침낭 2개예요. 산속은 밤 기온이 많이 떨어지니 봄·가을에도 챙기면 든든해요. 사용 후 전문 세탁해서 보내드려요.',st:'A등급 · 전문 세탁 완료',ow:'서',r:4.8,rc:18,inc:'침낭 2개, 압축 색 2개'},
- chair:{a:'chair',n:'캠핑 체어 4개 세트',c:'캠핑',p:10000,dep:20000,why:'4인 가족이 함께 앉기 좋아요',d:'접으면 우산처럼 작아지는 릴렉스 체어 4개 세트예요. 등받이가 높아 오래 앉아도 편해요.',st:'B등급 · 팔걸이 사용감 약간',ow:'준',r:4.7,rc:42,inc:'체어 4개, 수납 가방 4개'},
- lamp:{a:'lamp',n:'LED 캠핑 랜턴 2개',c:'캠핑',p:5000,dep:10000,why:'텐트 안과 테이블에 하나씩',d:'충전식 LED 랜턴 2개라 텐트 안과 테이블에 하나씩 두기 좋아요. 한 번 충전으로 하룻밤 넉넉해요.',st:'A등급 · 작동 확인 완료',ow:'하',r:4.9,rc:27,inc:'랜턴 2개, 충전 케이블'},
- cool:{a:'cool',n:'하드 쿨러 45L',c:'캠핑',p:6000,dep:15000,why:'1박 2일 식재료가 넉넉히 들어가요',d:'4인 가족 1박 2일 식재료와 음료가 넉넉히 들어가는 45L 하드 쿨러예요. 얼음이 이틀 정도 유지돼요.',st:'B등급 · 외관 생활 기스',ow:'윤',r:4.6,rc:12,inc:'쿨러 본체'},
- cam:{a:'cam',n:'소니 미러리스 카메라',c:'전자기기',p:15000,dep:150000,why:'가족 사진을 남기기 좋아요',d:'가볍게 들고 다니기 좋은 입문용 미러리스예요. 번들 렌즈와 배터리 2개, 충전기까지 함께 보내드려요.',st:'A등급 · 외관 흠집 거의 없음',ow:'지',r:4.9,rc:54,inc:'본체, 번들 렌즈, 배터리 2개, 충전기'},
- bag:{a:'bag',n:'28인치 여행 캐리어',c:'여행',p:9000,dep:30000,why:'일주일 이상 여행에 넉넉해요',d:'일주일 이상 장기 여행에 넉넉한 28인치 하드 캐리어예요. TSA 잠금장치가 있고 바퀴 소음이 적어요.',st:'A등급 · 내외부 클리닝 완료',ow:'현',r:4.8,rc:39,inc:'캐리어 본체'}
+ lodge:{a:'lodge',n:'스노우피크 랜드네스트 거실형 텐트',c:'캠핑',p:15700,dep:50000,why:'4인 가족이 비 오는 날에도 넉넉히 쉬어요',d:'전실 공간이 넓어 테이블과 의자를 안에 두고 쓸 수 있는 사계절 거실형 텐트예요. 이너텐트와 전용 매트까지 세트로 검수·클리닝해 준비해 드려요.',st:'A등급 · 입고 검수·클리닝 완료',ow:'도',r:4.9,rc:28,lk:34,inc:'텐트 본체, 이너텐트, 루프시트, 전용 매트, 팩·폴대'},
+ cam:{a:'cam',n:'소니 A7C II 풀프레임 미러리스 줌킷',c:'전자기기',p:17900,dep:50000,why:'여행·가족 스냅을 영화처럼 남겨요',d:'컴팩트한 바디에 풀프레임 화질을 담은 최신 미러리스예요. 표준 줌렌즈와 여분 배터리 2개, 128GB 메모리를 함께 챙겨드리며 작동·배터리 점검과 외관 클리닝 후 보내줘요.',st:'A등급 · 작동·배터리 점검 및 외관 클리닝 완료',ow:'지',r:4.9,rc:64,lk:48,inc:'A7C II 본체, 28-60mm 줌렌즈, 배터리 2개, 충전기, SD카드 128GB'},
+ bag:{a:'bag',n:'리모와 에센셜 28인치 대형 캐리어',c:'여행',p:17600,dep:50000,why:'유럽·미주 1주 이상 여행에 넉넉해요',d:'가볍고 튼튼한 폴리카보네이트 소재의 28인치 대형 캐리어예요. 멀티휠 바퀴가 부드럽고 TSA 잠금장치가 있으며, 입고 검수와 내외부 클리닝 후 보내줘요.',st:'A등급 · 내외부 클리닝 완료',ow:'현',r:4.9,rc:47,lk:41,inc:'28인치 캐리어 본체, 전용 더스트백, 네임택'},
+ lens:{a:'lens',n:'소니 G마스터 70-200mm 망원렌즈',c:'전자기기',p:19900,dep:50000,why:'콘서트·공연·졸업식 원거리 촬영 최강',d:'먼 거리에서도 선명하게 담아내는 F2.8 고정 조리개 망원렌즈예요. 콘서트·야구장·졸업식 촬영에 인기 많고, 출고 전 렌즈·AF 작동 점검과 외관 클리닝을 마쳐 보내줘요.',st:'A등급 · 광학·AF 점검 및 외관 클리닝 완료',ow:'유',r:5.0,rc:39,lk:52,inc:'70-200mm GM2 렌즈, 전용 후드, 삼각대 마운트, 하드 케이스'},
+ power:{a:'power',n:'에코플로우 델타2 파워뱅크 1024Wh',c:'캠핑',p:15900,dep:50000,why:'차박·동계캠핑 전기매트와 가전을 마음껏',d:'전기매트·드라이기·커피포트까지 넉넉히 돌리는 1024Wh 대용량 파워뱅크예요. 1시간 만에 80% 고속 충전되며 출고 전 완충과 배터리 상태 점검을 마쳐 보내줘요.',st:'A등급 · 배터리 완충·출력 점검 완료',ow:'성',r:4.9,rc:33,lk:29,inc:'델타2 본체, AC 고속 충전 케이블, 시거잭 케이블'},
+ stroller:{a:'stroller',n:'부가부 버터플라이 기내반입 휴대용 유모차',c:'여행',p:9900,dep:50000,why:'1초 폴딩으로 비행기 기내 선반에 쏙',d:'아이와 해외·제주 여행 갈 때 가장 편한 초경량 기내반입 유모차예요. 한 손으로 1초 만에 접히고, 시트와 캐노피는 전문 살균·스팀 케어를 마쳐 보내줘요.',st:'A등급 · 시트 전문 살균·스팀 케어 완료',ow:'은',r:4.9,rc:41,lk:37,inc:'유모차 본체, 레인커버, 범퍼바, 전용 트래블 백'},
+ golf:{a:'golf',n:'타이틀리스트 남성 풀세트 골프백',c:'취미·스포츠',p:29300,dep:50000,why:'라운딩·해외 골프여행을 한 번에 준비해요',d:'TSR 드라이버부터 아이언 세트, 보키 웨지, 스카티카메론 퍼터까지 갖춘 풀세트예요. 가끔 나가는 라운딩이나 손님 접대용으로 좋고, 그립·헤드 검수 후 보관소에서 바로 수령해요.',st:'A등급 · 그립·헤드 검수 및 클리닝 완료',ow:'태',r:4.8,rc:22,lk:25,inc:'드라이버, 우드, 유틸리티, 아이언 6종, 웨지 2종, 퍼터, 캐디백'},
+ beam:{a:'beam',n:'LG 시네빔 큐브 4K 미니 빔프로젝터',c:'전자기기',p:9300,dep:50000,why:'캠핑장·파티룸이 바로 4K 영화관이 돼요',d:'한 손에 잡히는 크기에 4K UHD 해상도와 OTT 앱이 기본 내장된 미니 빔프로젝터예요. 자동 초점·화면 보정을 지원하고 작동·렌즈 점검과 외관 클리닝 후 보내줘요.',st:'A등급 · 광원·작동 점검 및 외관 클리닝 완료',ow:'수',r:4.9,rc:35,lk:31,inc:'시네빔 본체, 리모컨, 전원 어댑터, 미니 삼각대'},
+ tent:{a:'tent',n:'노스페이스 3~4인 원터치 돔 텐트',c:'캠핑',p:7700,dep:50000,why:'처음이어도 5분이면 뚝딱 설치돼요',d:'펼치기만 하면 서는 프리미엄 원터치 돔 텐트라 첫 캠핑에 부담이 적어요. 3~4인 가족이 자기 넉넉하고, 플라이와 그라운드시트까지 입고 검수·클리닝해 보내줘요.',st:'A등급 · 2회 사용, 오염 없음',ow:'민',r:4.9,rc:31,lk:27,inc:'텐트 본체, 플라이, 그라운드시트, 팩·스트링'},
+ drone:{a:'drone',n:'DJI 미니 4 프로 드론 플라이모어 세트',c:'전자기기',p:9300,dep:50000,why:'제주·강원 여행을 4K 항공 영상으로 남겨요',d:'249g 초경량에 전방위 장애물 감지 기능이 들어가 초보자도 안심하고 띄울 수 있어요. 화면 내장 RC2 조종기와 배터리 3개 구성이며, 출고 전 프로펠러·배터리 점검 후 보내줘요.',st:'A등급 · 비행·배터리 점검 및 외관 클리닝 완료',ow:'훈',r:4.9,rc:29,lk:33,inc:'미니 4 프로 기체, RC2 조종기, 배터리 3개, 충전 허브, 숄더백'},
+ cabin:{a:'cabin',n:'리모와 오리지널 기내용 21인치 캐리어',c:'여행',p:20700,dep:50000,why:'출장·단기 해외여행에 딱 맞는 알루미늄 캐리어',d:'시그니처 그루브 디자인의 21인치 기내 반입 알루미늄 캐리어예요. 2박~4박 일본·동남아 여행이나 해외 출장에 잘 어울리며, 입고 검수와 내외부 클리닝 후 보내줘요.',st:'A등급 · 외관·휠 점검 및 클리닝 완료',ow:'재',r:4.8,rc:24,lk:28,inc:'21인치 알루미늄 캐리어 본체, 전용 더스트백'},
+ brompton:{a:'brompton',n:'브롬톤 C라인 6단 접이식 미니벨로',c:'취미·스포츠',p:32700,dep:50000,why:'차 트렁크·기차에 싣고 떠나는 프리미엄 라이딩',d:'10초 만에 작게 접혀 차량이나 KTX에도 간편히 실리는 브롬톤 6단 모델이에요. 한강 피크닉이나 제주 환상자전거길 여행에 딱 맞고, 브레이크·타이어 점검 후 보관소에서 수령해요.',st:'A등급 · 변속기·브레이크 점검 완료',ow:'진',r:4.9,rc:19,lk:36,inc:'브롬톤 본체, 전방 전용 백, 헬멧, 자물쇠, 미니 펌프'},
+ pocket:{a:'pocket',n:'DJI 오즈모 포켓3 크리에이터 콤보',c:'전자기기',p:7300,dep:50000,why:'흔들림 없는 여행 브이로그 원탑 카메라',d:'1인치 센서와 3축 짐벌이 들어가 밤에도 선명하고 흔들림 없이 찍혀요. 무선 마이크와 배터리 핸들까지 풀세트로 작동·배터리 점검과 외관 클리닝 후 보내줘요.',st:'A등급 · 짐벌·마이크 점검 및 외관 클리닝 완료',ow:'소',r:5.0,rc:58,lk:44,inc:'포켓3 본체, 무선 마이크2, 배터리 핸들, 미니 삼각대, 광각 렌즈'},
+ board:{a:'board',n:'버튼 스노우보드 데크 & 바인딩 세트',c:'취미·스포츠',p:11900,dep:50000,why:'스키장 렌탈샵 줄 서지 않고 상급 데크로',d:'초·중급자 모두 부드럽게 턴할 수 있는 버튼 커스텀 올라운드 데크와 바인딩 세트예요. 엣지·왁싱 컨디션을 점검해 보관소에서 바로 수령하실 수 있게 준비해요.',st:'A등급 · 왁싱·바인딩 점검 완료',ow:'혁',r:4.8,rc:26,lk:22,inc:'데크(154cm), 바인딩, 전용 보드 가방'},
+ skiwear:{a:'skiwear',n:'데상트 방수 스키·보드복 상하의 세트',c:'계절·의류',p:8300,dep:50000,why:'1년에 한두 번 가는 스키장, 비싼 보드복 빌려 입어요',d:'방수·방풍 성능이 뛰어난 프리미엄 스키·보드복 상하의 세트예요. 매 대여 후 전문 세탁·살균·발수 케어를 마쳐 뽀송한 상태로 보내줘요.',st:'A등급 · 전문 세탁·살균·발수 케어 완료',ow:'아',r:4.9,rc:34,lk:26,inc:'방수 자켓, 스노우 팬츠, 고글 파우치 (사이즈 M/L 선택)'},
+ sleep:{a:'sleep',n:'몽벨 구스다운 동계 침낭 2개 세트',c:'캠핑',p:7500,dep:50000,why:'영하권 산속 밤에도 춥지 않아요',d:'영하 10도까지 버티는 800필파워 구스다운 동계 침낭 2개예요. 봄·가을 산속 캠핑에도 든든하며, 사용 후 전문 세탁·살균 케어를 마쳐 보내줘요.',st:'A등급 · 전문 세탁·살균 케어 완료',ow:'서',r:4.8,rc:18,lk:19,inc:'구스 침낭 2개, 압축 색 2개, 보관망'},
+ chair:{a:'chair',n:'헬리녹스 체어원 4개 세트',c:'캠핑',p:7300,dep:50000,why:'가볍고 탄탄해 4인 가족·친구 캠핑에 딱',d:'초경량 알루미늄 프레임으로 수납 부피가 작고 착좌감이 뛰어난 헬리녹스 체어 4개 세트예요. 입고 검수와 클리닝을 마쳐 보내줘요.',st:'A등급 · 프레임·원단 점검 완료',ow:'준',r:4.8,rc:42,lk:23,inc:'헬리녹스 체어 4개, 전용 수납 파우치 4개'},
+ speaker:{a:'speaker',n:'마샬 워번 III 블루투스 스피커',c:'전자기기',p:7300,dep:50000,why:'홈파티·펜션·웨딩 포토존 분위기를 채워요',d:'풍부한 저음과 클래식한 디자인으로 공간 분위기를 살려주는 마샬 최상위 홈 스피커예요. 출고 전 사운드·블루투스 작동 점검과 외관 클리닝을 마쳐 보내줘요.',st:'A등급 · 음향·블루투스 점검 및 외관 클리닝 완료',ow:'예',r:4.9,rc:21,lk:18,inc:'워번 III 본체, 전원 케이블, 전용 이동 케이스'},
+ tarp:{a:'tarp',n:'스노우피크 헥사 타프 & 폴대 풀세트',c:'캠핑',p:7300,dep:50000,why:'햇볕·비 막아주는 넓은 캠핑 거실 그늘막',d:'차광 코팅이 뛰어나 한여름에도 시원한 그늘을 만들어 주는 헥사 타프 풀세트예요. 280cm 메인 폴대와 단조 팩, 망치까지 모두 담아 검수·클리닝해 보내줘요.',st:'A등급 · 방수 코팅·스트링 점검 완료',ow:'우',r:4.8,rc:19,lk:15,inc:'헥사 타프 스킨, 메인 폴대 2개, 단조 팩 8개, 망치, 스트링'},
+ cool:{a:'cool',n:'예티 툰드라 45 하드 쿨러',c:'캠핑',p:7300,dep:50000,why:'2박 3일 내내 얼음이 녹지 않는 보냉력',d:'4인 가족 식재료와 음료가 넉넉히 들어가는 프리미엄 45L 하드 쿨러예요. 두꺼운 단열벽으로 2박 3일 캠핑 내내 신선하게 유지되며 내외부 클리닝 후 보내줘요.',st:'A등급 · 내외부 클리닝 완료',ow:'윤',r:4.7,rc:16,lk:14,inc:'쿨러 본체, 내부 바스켓 트레이'},
+ lamp:{a:'lamp',n:'크레모아 3페이스 대용량 랜턴 2개',c:'캠핑',p:7300,dep:50000,why:'텐트 안과 테이블 위를 낮처럼 밝게',d:'3면 발광으로 사이트 전체를 환하게 비추는 대용량 충전식 LED 랜턴 2개 세트예요. 보조배터리 기능도 지원하며 완충·작동 점검 후 보내줘요.',st:'A등급 · 배터리 완충·작동 점검 완료',ow:'하',r:4.9,rc:27,lk:17,inc:'랜턴 2개, 전용 하드 파우치, 충전 케이블, 카라비너'},
+ trek:{a:'trek',n:'아크테릭스 설산 동계 등산 & 아이젠 세트',c:'계절·의류',p:9100,dep:50000,why:'겨울 한라산·덕유산 눈꽃산행 필수 장비',d:'고어텍스 하드쉘 자켓과 체인 아이젠, 방수 스패츠, 등산 스틱을 한 번에 챙길 수 있는 설산 산행 세트예요. 의류는 전문 세탁·살균·발수 케어 후 보내줘요.',st:'A등급 · 전문 세탁·살균 및 아이젠 점검 완료',ow:'건',r:4.8,rc:15,lk:16,inc:'고어텍스 자켓, 12발 체인 아이젠, 스패츠, 카본 등산 스틱 2개'}
 };
 const P={};for(const [k,x] of Object.entries(P_RAW))P[k]=priced(k,x);
-const ADDR=[['서울 성동구 왕십리로 83-21','성수동1가 · 우편번호 04769'],['서울 성동구 왕십리로 50','성수동1가 · 우편번호 04768'],['서울 성동구 성수이로 113','성수동2가 · 우편번호 04782']];
+const ADDR=[['서울 마포구 월드컵북로 21','우편번호 03967'],['서울 마포구 양화로 45','우편번호 04036'],['서울 마포구 독막로 88','우편번호 04048']];
 const SIZE_RULE=[['소형','가로+세로+높이 합 100cm 이하','한 손으로 들 수 있는 크기'],['중형','가로+세로+높이 합 160cm 이하','혼자 두 손으로 들 수 있는 크기'],['대형','합 160cm 초과 또는 25kg 이상','혼자 옮기기 어려운 크기']];
 
 const DEFAULT_AI={
@@ -1131,7 +1273,7 @@ const DEFAULT_AI={
  demand:{level:'높음',reason:'봄·가을 주말 캠핑 수요가 많은 품목이에요'},
  price:{new_price:180000,used_min:80000,used_max:120000},
  earning:{day_rate:8000,days_per_month:6,monthly_min:25000,monthly_max:42000},
- listing:{title:'캠핑 체어 2개 세트 빌려드려요',body:'등받이가 높아 오래 앉아도 편한 릴렉스 체어 2개예요. 접으면 작아져서 차에 싣기 좋고, 키빗에서 상태를 꼼꼼히 검수·클리닝해 보내드려요. 주말 캠핑이나 피크닉에 딱 맞아요.'},
+ listing:{title:'캠핑 체어 2개 세트 빌려줘요',body:'등받이가 높아 오래 앉아도 편한 릴렉스 체어 2개예요. 접으면 작아져서 차에 싣기 좋고, 키빗에서 상태를 꼼꼼히 검수·클리닝해 보내줘요. 주말 캠핑이나 피크닉에 딱 맞아요.'},
  blocked:null,retake_reason:null,unitDayRate:4000,baseQty:2,source:'fallback'
 };
 
@@ -1143,7 +1285,7 @@ const S={
  resultStatus:'ok',
  aiFilled:false,
  analyzedCount:0,
- scanMsg:'어떤 물건인지 살펴보고 있어요...',
+ scanMsg:'사진 보고 있어요…',
  scanPct:22,
  ai:structuredClone(DEFAULT_AI),
  item:{name:'',cat:'캠핑',tags:[],size:'중형',qty:1},
@@ -1153,19 +1295,22 @@ const S={
  sAgree:false,sPay:'card',submitted:false,
  /* 시연용 보관 물품 — 날짜는 오늘 기준 상대값(d), 금액은 가격 기준으로 계산 */
  stored:[
-  {id:'s1',a:'bag',n:'24인치 캐리어',st:'수거 예정',lend:true,size:'중형',plan:'basic',prot:'basic',dem:'보통',vr:[140000,200000],np:300000,cnt:0,insp:[],hist:[]},
-  {id:'s2',a:'coat',n:'겨울 패딩 박스',st:'보관 중',lend:false,size:'중형',grade:'A',dem:'보통',cnt:0,why:'오염·찢김 없이 깨끗한 상태로 입고됐어요',insp:[{d:-41,t:'입고 검수',x:'패딩 3벌 · 오염·찢김 없음 · 사진 6장'}],hist:[]},
-  {id:'s3',a:'chair',n:'캠핑 체어 세트',st:'보관 중',lend:true,size:'중형',plan:'basic',prot:'basic',dem:'보통',grade:'B',val:160000,vr:[140000,180000],np:240000,why:'팔걸이에 사용감이 조금 있어 시세 중간값으로 확정했어요',rented:key(addD(TODAY,4)),cnt:2,
-   insp:[{d:-30,t:'입고 검수',x:'체어 4개·수납 가방 4개 · 팔걸이 사용감 기록 · 사진 8장'}],
+  {id:'s1',a:'bag',n:'리모와 에센셜 28인치 캐리어',st:'수거 예정',lend:true,size:'중형',plan:'basic',prot:'plus',dem:'높음',vr:[760000,860000],np:1320000,cat:'여행',cnt:0,insp:[],hist:[]},
+  {id:'s2',a:'coat',n:'구스다운 패딩·코트 박스',st:'보관 중',lend:false,size:'중형',grade:'A',dem:'보통',cat:'계절·의류',cnt:0,why:'오염·찢김 없이 깨끗한 상태로 입고됐어요',insp:[{d:-41,t:'입고 검수',x:'패딩·코트 3벌 · 오염·찢김 없음 · 사진 6장'}],hist:[]},
+  {id:'s3',a:'chair',n:'헬리녹스 체어원 4개 세트',st:'보관 중',lend:true,size:'중형',plan:'basic',prot:'basic',dem:'높음',grade:'A',val:360000,vr:[320000,380000],np:540000,cat:'캠핑',why:'프레임·원단 상태가 매우 깔끔해 시세 상단으로 확정했어요',rented:key(addD(TODAY,4)),cnt:2,
+   insp:[{d:-30,t:'입고 검수',x:'체어 4개·파우치 4개 · 프레임 이상 없음 · 사진 8장'}],
    hist:[{s:-22,e:-19,x:'반납 검수 이상 없음'},{s:-8,e:-5,x:'반납 검수 이상 없음'},{s:-1,e:4,x:'대여 중'}]},
-  {id:'s4',a:'bike',n:'접이식 자전거',st:'보관 중',lend:true,size:'대형',plan:'profit',prot:'plus',dem:'보통',grade:'A',val:400000,vr:[320000,400000],np:600000,why:'변속기·브레이크가 정상이고 프레임 흠집이 거의 없어 시세 상단으로 확정했어요',cnt:2,
+  {id:'s4',a:'brompton',n:'브롬톤 C라인 접이식 미니벨로',st:'보관 중',lend:true,size:'대형',plan:'profit',prot:'plus',dem:'높음',grade:'A',val:1550000,vr:[1400000,1600000],np:2450000,cat:'취미·스포츠',why:'변속기·브레이크가 정상이고 프레임 흠집이 거의 없어 시세 상단으로 확정했어요',cnt:2,
    chg:{from:'중형',to:'대형',why:'접었을 때 세 변의 합이 172cm로 측정됐어요'},
    insp:[{d:-26,t:'입고 검수',x:'변속기·브레이크 정상 · 실측 세 변 합 172cm · 사진 7장'}],
-   hist:[{s:-18,e:-15,x:'반납 검수 이상 없음'},{s:-10,e:-7,x:'반납 검수 이상 없음'}]}
+   hist:[{s:-18,e:-15,x:'반납 검수 이상 없음'},{s:-10,e:-7,x:'반납 검수 이상 없음'}]},
+  {id:'s5',a:'drone',n:'DJI 미니 4 프로 드론 세트',st:'보관 중',lend:true,size:'소형',plan:'safe',prot:null,dem:'높음',grade:'A',val:980000,vr:[920000,1020000],np:1390000,cat:'전자기기',why:'기체·조종기·배터리 3개 모두 정상 작동 확인했어요',cnt:1,
+   insp:[{d:-19,t:'입고 검수',x:'비행·짐벌·배터리 3개 점검 완료 · 사진 7장'}],
+   hist:[{s:-12,e:-9,x:'반납 검수 이상 없음'}]}
  ],
- selItem:null,ret:{date:null,m:'ship',addr:'서울 성동구 왕십리로 83-21, 101동 1203호'},
+ selItem:null,ret:{date:null,m:'ship',addr:'서울 마포구 월드컵북로 21, 101동 1203호'},
  cal:{},
- rent:{items:[],s:null,e:null,recv:'parcel',retn:'door',addr:'서울 성동구 왕십리로 83-21, 101동 1203호',pay:'kakao',agree:false},
+ rent:{items:[],s:null,e:null,recv:'parcel',retn:'door',addr:'서울 마포구 월드컵북로 21, 101동 1203호',pay:'kakao',agree:false},
  filter:'전체',rentQ:'',detail:'tent',pricingTab:'store',
  chat:{log:[],history:[],turn:0,quick:[],busy:false}
 };
@@ -1222,36 +1367,20 @@ function cal(id,mode,min,sel){
 /* 화면 */
 const SCR={};
 SCR.home=()=>{
- const mine=S.stored.slice(0,3),T=monthTot();
- const strip=T.net>=0
-  ?`<div><small>이번 달 내 순수익 · 보관료 차감 후</small><b class="plus" data-cu="home-net" data-val="${T.net}" data-pre="+" data-suf="원">+${won(T.net)}</b></div><div style="text-align:right"><small>대여 ${T.cnt}건 +${won(T.inc)}</small><small>보관료 −${won(T.cost)}</small></div>`
-  :`<div><small>이번 달 대여 수익 · ${T.cnt}건</small><b class="plus" data-cu="home-net" data-val="${T.inc}" data-pre="+" data-suf="원">+${won(T.inc)}</b></div><div style="text-align:right"><small>보관료 ${won(T.cost)}</small><small>대여 수익에서 먼저 빠져요</small></div>`;
+ const T=monthTot();
+ const hot=[['cam','풀프레임 미러리스',31],['lodge','거실형 패밀리 텐트',26],['bag','리모와 28인치',24],['lens','콘서트 망원렌즈',21],['power','캠핑 파워뱅크',18],['stroller','기내용 유모차',16],['golf','풀세트 골프백',14],['beam','4K 시네빔',12]];
+ const cats=['전체','캠핑','전자기기','여행','취미·스포츠','계절·의류'];
  return `<div class="scr">
- <div class="hero"><div class="hrow"><div class="logo"><i>K</i><span>KEEP IT<small>소유는 그대로, 공간은 자유롭게</small></span></div><button class="bell" data-a="bell" aria-label="알림">${I(IC.bell)}</button></div>
- <h2>오늘도 공간을<br>가볍게 만들어 볼까요?</h2></div>
- <div class="promo"><h3>맡기면 공간이 생기고,<br>빌려 가면 수익까지.</h3>
- <div class="pa"><img src="${PHOTO.bag}" alt="" draggable="false"><img src="${PHOTO.chair}" alt="" draggable="false"></div>
- <button class="btn" data-a="go" data-to="apply">${I(IC.cam)} 내 물건 맡겨보기</button></div>
- <div class="sec"><div class="card earnstrip">${strip}</div></div>
- <div class="sec"><div class="sh"><b>나의 키빗</b><button data-a="go" data-to="box">전체 보기 ${I(IC.chev,'xs')}</button></div><div>${mine.map(itemRow).join('')}</div></div>
- <div class="sec"><div class="sh"><b>지금 많이 찾는 물건</b></div><div class="hs">${[['chair','캠핑 체어',23],['tent','텐트',19],['bag','여행 캐리어',14],['cam','미러리스 카메라',11]].map(d=>`<div class="dem">${art(d[0])}<b>${d[1]}</b><small>${d[2]}명이 찾는 중</small></div>`).join('')}</div></div>
- <div class="sec" style="margin-bottom:28px">
-  <div class="sh"><b>키빗 요금 안내</b></div>
-  <div class="fee-cards">
-   <button class="fee-card" data-a="pricing" data-v="store">
-    <i class="fee-ico space">${I(IC.box)}</i>
-    <div class="fee-txt"><span class="fee-eb">KEEP IT SPACE</span><b>맡기고 빌려줄 때</b></div>
-    <span class="fee-go">상세·요금 ${I(IC.chev,'xs')}</span>
-   </button>
-   <button class="fee-card" data-a="pricing" data-v="rent">
-    <i class="fee-ico share">${I(IC.srch)}</i>
-    <div class="fee-txt"><span class="fee-eb">KEEP IT SHARE</span><b>필요한 물건 빌릴 때</b></div>
-    <span class="fee-go">상세·요금 ${I(IC.chev,'xs')}</span>
-   </button>
-  </div>
+ <div class="dtop"><b class="loc logo">${KIBIT(32)}KEEP IT</b><div class="dtr"><button class="icb bellb" data-a="bell" aria-label="알림">${I(IC.bell)}</button></div></div>
+ <div class="sec" style="margin-top:4px"><div class="search">${I(IC.srch,'sm')}<input id="rent-q" data-m="rentq" value="${esc(S.rentQ)}" placeholder="미러리스, 리모와, 텐트, 골프백…" aria-label="물건 검색" autocomplete="off"><button class="q-clr ${S.rentQ?'':'hide'}" data-a="clr-q" aria-label="검색어 지우기" type="button">${I(IC.x,'xs')}</button></div></div>
+ <div class="dsec"><div class="dh2"><b>요즘 많이 빌려요 🔥</b></div><div class="hs">${hot.map(d=>`<button class="dem" data-a="detail" data-k="${d[0]}">${art(d[0])}<b>${d[1]}</b><small>${d[2]}명이 찾는 중</small></button>`).join('')}</div></div>
+ <div class="gap"></div>
+ <div class="dsec" style="padding-bottom:96px"><div class="dh2"><b>빌릴 수 있는 물건</b></div>
+  <div class="chips hscroll">${cats.map(c=>`<button class="chip ${S.filter===c?'on':''}" data-a="filter" data-v="${c}">${c}</button>`).join('')}</div>
+  <div id="rent-list">${rentListHTML()}</div>
  </div>
+ <button class="kfab" data-a="go" data-to="chat" aria-label="물건 골라주는 키빗이에게 물어보기"><span class="kfab-tip">뭐 빌릴지 물어보세요</span><span class="kfab-b">${KIBIT(50)}</span></button>
  </div>`};
-
 SCR.pricing=()=>{
  const isRent=S.pricingTab==='rent';
  const storeBody=`<div class="copy" style="padding-top:14px"><h2>맡기면 공간이 생기고,<br>빌려주고 수익을 만들어요</h2><p>보관료는 대여 수익에서 먼저 차감되고, 남은 수익이 입금돼요.</p></div>
@@ -1259,7 +1388,7 @@ SCR.pricing=()=>{
    <div class="sh"><b>크기별 월 보관료</b><span>세 변 합 기준</span></div>
    <div class="tier3">
     <div><span class="t-badge">소형</span><b class="t-price">8,000<small>원</small></b><span class="t-sub">100cm 이하</span><span class="t-pill">수거 3,000원</span></div>
-    <div class="hi"><span class="t-badge">중형</span><b class="t-price">12,000<small>원</small></b><span class="t-sub">160cm 이하</span><span class="t-pill">수거 6,000원</span></div>
+    <div><span class="t-badge">중형</span><b class="t-price">12,000<small>원</small></b><span class="t-sub">160cm 이하</span><span class="t-pill">수거 6,000원</span></div>
     <div><span class="t-badge">대형</span><b class="t-price">25,000<small>원</small></b><span class="t-sub">160cm 초과</span><span class="t-pill">직접 입고 0원</span></div>
    </div>
    <p class="pfoot">대형 물품은 용달 수거(20,400원) 또는 보관소 무료 입고 중 선택해요.</p>
@@ -1298,7 +1427,7 @@ SCR.pricing=()=>{
   <div class="sec" style="margin-top:0">
    <div class="sh"><b>기본 대여료 기준</b><span>수수료 10% 포함</span></div>
    <div class="pgrid2">
-    <div class="hi"><div class="pg-hd">3일 최소 대여료</div><b class="pg-val">22,000<small>원</small></b><span class="pg-sub">검수·케어·포장 비용 포함</span></div>
+    <div><div class="pg-hd">3일 최소 대여료</div><b class="pg-val">22,000<small>원</small></b><span class="pg-sub">검수·케어·포장 비용 포함</span></div>
     <div><div class="pg-hd">렌탈샵 대비 상한</div><b class="pg-val">2~4%</b><span class="pg-sub">전자 2% · 일반 4% · 캠핑 6만</span></div>
    </div>
   </div>
@@ -1306,15 +1435,15 @@ SCR.pricing=()=>{
    <div class="sh"><b>기간별 장기 할인</b><span>4일째부터 자동 적용</span></div>
    <div class="tier3">
     <div><span class="t-badge">1~3일</span><b class="t-price">기본</b><span class="t-sub">최소 22,000원</span><span class="t-pill">1일은 방문 전용</span></div>
-    <div class="hi"><span class="t-badge">4~7일</span><b class="t-price">1.6<small>배</small></b><span class="t-sub">7일 기준</span><span class="t-pill">하루 15% 추가</span></div>
-    <div class="hi"><span class="t-badge">8일+</span><b class="t-price">2.3<small>배</small></b><span class="t-sub">14일 기준</span><span class="t-pill">하루 10% 추가</span></div>
+    <div><span class="t-badge">4~7일</span><b class="t-price">1.6<small>배</small></b><span class="t-sub">7일 기준</span><span class="t-pill">하루 15% 추가</span></div>
+    <div><span class="t-badge">8일+</span><b class="t-price">2.3<small>배</small></b><span class="t-sub">14일 기준</span><span class="t-pill">하루 10% 추가</span></div>
    </div>
   </div>
   <div class="sec">
    <div class="sh"><b>수령 · 반납 방법</b><span>선택 가능</span></div>
    <div class="pgrid2">
     <div><div class="pg-hd">택배 · 문 앞 반납</div><b class="pg-val">3~6천원</b><span class="pg-sub">편도 실비 · 이용 전날 도착</span></div>
-    <div class="hi"><div class="pg-hd">성수 보관소 방문</div><b class="pg-val">배송비 0원</b><span class="pg-sub">왕복 할인 · 1일·대형 전용</span></div>
+    <div><div class="pg-hd">보관소 방문</div><b class="pg-val">배송비 0원</b><span class="pg-sub">왕복 할인 · 1일·대형 전용</span></div>
    </div>
   </div>
   <div class="sec" style="margin-bottom:20px"><div class="sh"><b>보증금 안내</b></div><div class="card"><div class="sum">
@@ -1355,10 +1484,10 @@ SCR.item=()=>{
  const s=selItem();if(!s)return SCR.box();
  const pre=isPre(s),stg=stageOf(s),checked=stg>=3&&s.grade;
  const [pa,pb]=itPerRange(s),per=itPer(s),cost=itCost(s),be=beInfo(per,cost);
- const note=s.ret?(s.retM==='self'?`${fmt(s.ret)}부터 ${STORE.n}에서 찾아가실 수 있어요. 보관료는 그날까지만 계산돼요.`:`${fmt(s.ret)}에 문 앞으로 보내드려요. 보관료는 받는 날까지만 계산돼요.`)
+ const note=s.ret?(s.retM==='self'?`${fmt(s.ret)}부터 ${STORE.n}에서 찾아가실 수 있어요. 보관료는 그날까지만 계산돼요.`:`${fmt(s.ret)}에 문 앞으로 보내줘요. 보관료는 받는 날까지만 계산돼요.`)
   :s.lend&&s.rented?`지금 빌려 간 분이 있어요. ${fmt(s.rented)} 반납 검수가 끝나면 변경 내용이 적용돼요.`
   :pre?'기사님이 방문해 수거하면 검수 후 보관이 시작돼요.'
-  :s.lend?'검수를 마친 물건이라 대여 요청이 오면 바로 빌려드려요.':'대여 없이 안전하게 보관하고 있어요.';
+  :s.lend?'검수를 마친 물건이라 대여 요청이 오면 바로 빌려줘요.':'대여 없이 안전하게 보관하고 있어요.';
  const chgCard=s.chg?`<div class="sec"><div class="alert"><b>검수 결과 크기가 ${esc(s.chg.to)}으로 확인됐어요</b><p>${esc(s.chg.why)}. 확인해 주시면 보관료가 월 ${won(PR.storage[s.chg.from])}에서 ${won(PR.storage[s.chg.to])}으로 바뀌어요.</p><div class="row"><button data-a="item-chg-ok">변경 확인</button><button data-a="item-ret">돌려받기</button></div></div></div>`:'';
  const result=checked
   ?`<div class="card"><div class="sh" style="margin-bottom:8px"><b style="font-size:14px">검수 결과</b><span>담당자 확정</span></div><div class="sum"><div><span>상태 등급</span><b>${esc(s.grade)}등급</b></div>${itVal(s)&&s.lend?`<div><span>확정 가액</span><b>${man(itVal(s))}</b></div><div><span>빌려줄 때마다</span><b class="plus">+${won(per)}</b></div>`:''}</div>${s.why?`<div class="note">${esc(s.why)}</div>`:''}</div>`
@@ -1387,7 +1516,7 @@ SCR.ret=()=>{
  const min=retMin(s),self=r.m==='self',shipF=PR.ship[s.size]||PR.ship['중형'];
  const why=s.lend&&s.rented?`<div class="note" style="margin:0 0 10px">지금 대여 중이라 ${fmt(s.rented)} 반납 검수가 끝난 뒤, ${fmt(key(min))}부터 받을 수 있어요.</div>`:'';
  return `<div class="scr">${top('돌려받기')}
- <div class="copy"><h2>어떻게 받으실래요?</h2><p>${esc(josa(s.n,'을','를'))} ${self?'보관소에서 바로 꺼내 드려요.':'포장해서 문 앞까지 보내드려요.'} 일요일은 쉬어요.</p></div>
+ <div class="copy"><h2>어떻게 받으실래요?</h2><p>${esc(josa(s.n,'을','를'))} ${self?'보관소에서 바로 꺼내 드려요.':'포장해서 문 앞까지 보내줘요.'} 일요일은 쉬어요.</p></div>
  <div class="sec" style="margin-top:0"><div class="seg">${[['ship','집으로 배송',`${s.size==='대형'?'용달':'택배'} ${won(shipF)}`],['self','보관소에서 직접 찾기','무료']].map(m=>`<button style="height:54px" class="${r.m===m[0]?'on':''}" data-a="ret-m" data-v="${m[0]}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div></div>
  <div class="sec">${why}${cal('rb','single',min,{s:r.date})}${r.date?`<div class="cnote"><span>${self?'찾는 날':'받는 날'}</span><b>${fmt(r.date)}</b></div>`:''}</div>
  ${self?`<div class="sec"><div class="sh"><b>찾으러 갈 곳</b></div><div class="card">${storeHTML('신청번호를 말씀해 주시면 바로 꺼내 드려요')}</div></div>`
@@ -1525,7 +1654,7 @@ SCR.proof=()=>{
  const np=npNow(),ct=S.item.cat,r3=r?[rent3(r[0],lv,np,ct),rent3(r[1],lv,np,ct)]:null,capOn=r&&capHit(r[1],lv,np,ct),
   raw3=r?[Math.max(PR.minRent,rawRent3(r[0],lv)),Math.max(PR.minRent,rawRent3(r[1],lv))]:null;
  return `<div class="scr">${top('계산 근거')}
- <div class="copy"><h2>${esc(S.item.cat)} 용품은<br>${preset.h}</h2><p>성동구 근처 · 최근 30일 기준</p></div>
+ <div class="copy"><h2>${esc(S.item.cat)} 용품은<br>${preset.h}</h2><p>키빗 보관·대여 데이터 · 최근 30일 기준</p></div>
  <div class="sec" style="margin-top:0"><div class="st2"><div class="card"><small>이 물건을 찾는 사람</small><b>${preset.ppl}</b><small class="plus">${preset.delta}</small></div><div class="card"><small>입고 후 첫 대여까지</small><b>${preset.first}</b><small>평균</small></div></div></div>
  ${r&&pr?`<div class="sec"><div class="sh"><b>1건 수익은 이렇게 계산해요</b><span>3일 대여 기준</span></div><div class="card"><div class="sum">
   <div><span>예상 가액 · 중고 시세</span><b>${manR(r[0],r[1])}</b></div>
@@ -1575,16 +1704,41 @@ SCR.confirm=()=>{
  <div class="sec"><button class="agree ${S.sAgree?'on':''}" data-a="sagree"><i class="ck"></i><span><b>보관·대여 약관과 정산 방식에 동의해요</b><small>대여 전후 검수, 파손 시 보상 기준, 월 정산 방식</small></span></button></div>
  ${cta(S.lend?(payNow?`${won(payNow)} 결제하고 신청하기`:'0원으로 보관 신청하기'):`${won(payNow)} 결제하기`,S.sAgree,'','submit')}</div>`};
 
-SCR.sdone=()=>{const self=pkSelf(),pr=perRange();return `<div class="scr"><div style="padding-top:calc(14px + env(safe-area-inset-top,0px))">${stepsHTML(APPLY_STEPS,4)}</div><div class="done" style="padding-top:24px"><div class="ok">${I(IC.chk)}</div><h2>보관 신청이<br>접수되었어요!</h2><p>${self?`${fmt(S.pk.date)}에 ${STORE.n}로 가져와 주세요.`:`${fmt(S.pk.date)}에 기사님이 방문해요.`}</p>
+SCR.sdone=()=>{const self=pkSelf(),pr=perRange();return `<div class="scr"><div style="padding-top:calc(14px + env(safe-area-inset-top,0px))">${stepsHTML(APPLY_STEPS,4)}</div><div class="done" style="padding-top:24px"><div class="okk">${KIBIT(110)}</div><h2>맡기기 신청<br>끝! 🎉</h2><p>${self?`${fmt(S.pk.date)}에 ${STORE.n}로 가져와 주세요.`:`${fmt(S.pk.date)}에 기사님이 방문해요.`}</p>
  <div class="card" style="text-align:left"><ul class="tl"><li class="on"><i></i><div><b>신청 완료</b><small>방금</small></div></li><li><i></i><div><b>${self?'보관소에 맡기기':'방문 수거'}</b><small>${fmt(S.pk.date)}${self?` · ${STORE.n}`:''}</small></div></li><li><i></i><div><b>입고 검수 · 상태 확정</b><small>담당자가 실물 확인 후 등급과 가액을 확정해요</small></div></li>${S.lend?`<li><i></i><div><b>대여 게시글 공개</b><small>검수가 끝나면 바로</small></div></li><li><i></i><div><b>대여 정산</b><small>빌려 나갈 때마다 ${pr?'1건 +'+rng(pr[0],pr[1]):'검수 후 확정된 금액'} · 매달 10일 입금</small></div></li>`:''}</ul></div></div>
  <div class="cta"><button class="btn" data-a="tab" data-to="box">내 보관함 보기</button><button class="btn ghost" style="margin-top:8px" data-a="tab" data-to="home">홈으로</button></div></div>`};
 
 SCR.box=()=>{const T=monthTot(),renting=S.stored.some(s=>s.lend&&s.rented&&!s.ret);return `<div class="scr">${top('내 보관함',S.stack.length>1)}
- <div class="copy"><h2>${renting?'맡긴 물건이<br>돈을 벌고 있어요':'맡긴 물건을<br>안전하게 보관 중이에요'}</h2></div>
+ <div class="hello" style="margin-top:8px"><div><p><b>안 쓰는 물건, 키빗에 맡겨요</b></p><small style="margin-bottom:0">집은 넓어지고, 수익은 쌓여요</small></div>${KIBIT(84)}</div>
+ <button class="money" style="margin-bottom:16px" data-a="tab" data-to="my"><span>💰 이번 달 ${T.net>=0?'번 돈':'대여 수익'}</span><b data-cu="box-net" data-val="${T.net>=0?T.net:T.inc}" data-pre="+" data-suf="원">+${won(T.net>=0?T.net:T.inc)}</b>${I(IC.chev,'xs')}</button>
  <div class="sec" style="margin-top:0"><div class="st2"><div class="card"><small>이번 달 대여 수익 · ${T.cnt}건</small><b class="plus">${won(T.inc)}</b></div><div class="card"><small>이번 달 보관료</small><b>${won(T.cost)}</b></div></div></div>
- <div class="sec" style="margin-bottom:24px"><div class="sh"><b>보관 중 ${S.stored.length}개</b><span>대여 1건 수익 기준</span></div><div>${S.stored.map(itemRow).join('')}</div></div></div>`};
+ <div class="sec" style="margin-bottom:24px"><div class="sh"><b>보관 중 ${S.stored.length}개</b><span>대여 1건 수익 기준</span></div><div>${S.stored.map(itemRow).join('')}</div></div>
+ <button class="afab" data-a="go" data-to="apply">${I(IC.plus,'sm')} 맡기기</button></div>`};
 
-const RENT_KW={tent:'그늘막 숙박 원터치',sleep:'이불 담요 보온 침구',chair:'의자 캠핑의자 피크닉',lamp:'조명 전등 라이트 무드등',cool:'아이스박스 보냉 냉장',cam:'사진기 디카 촬영 카메라',bag:'트렁크 여행가방 수하물'};
+const RENT_KW={
+ lodge:'스노우피크 거실형 리빙쉘 대형텐트 오토캠핑',
+ tent:'노스페이스 그늘막 숙박 원터치 팝업텐트',
+ power:'에코플로우 델타2 배터리 차박 전기장판 보조배터리 파워스테이션',
+ sleep:'몽벨 구스다운 이불 담요 보온 침구 동계',
+ chair:'헬리녹스 의자 캠핑의자 피크닉 체어원',
+ tarp:'스노우피크 헥사타프 그늘막 폴대 차광',
+ cool:'예티 아이스박스 보냉 냉장 쿨러',
+ lamp:'크레모아 조명 전등 라이트 무드등 랜턴',
+ cam:'소니 a7c2 풀프레임 사진기 디카 촬영 카메라 미러리스',
+ lens:'소니 gm 70-200 망원렌즈 콘서트 직캠 공연 졸업식 야구장',
+ pocket:'dji 오즈모 포켓3 브이로그 짐벌 액션캠 영상',
+ drone:'dji 미니4프로 드론 항공촬영 제주도 4k',
+ beam:'lg 시네빔 큐브 빔프로젝터 영화관 파티룸 집들이',
+ speaker:'마샬 워번 블루투스 스피커 음향 홈파티 펜션',
+ bag:'리모와 에센셜 트렁크 여행가방 수하물 대형캐리어 유럽',
+ cabin:'리모와 오리지널 기내용 알루미늄 캐리어 출장 일본',
+ stroller:'부가부 버터플라이 유모차 기내반입 육아 아기 해외여행',
+ golf:'타이틀리스트 골프채 골프백 캐디백 라운딩 드라이버 아이언',
+ brompton:'브롬톤 자전거 미니벨로 접이식 폴딩 한강 라이딩',
+ board:'버튼 스노우보드 데크 바인딩 스키장 겨울',
+ skiwear:'데상트 스키복 보드복 방수 겨울 스키장 의류',
+ trek:'아크테릭스 고어텍스 아이젠 설산 한라산 등산 스틱 겨울산행'
+};
 function rentListHTML(){
  const q=S.rentQ.trim().toLowerCase();
  const match=([k,p])=>{
@@ -1594,25 +1748,25 @@ function rentListHTML(){
   return q.split(/\s+/).every(w=>hay.includes(w));
  };
  const list=Object.entries(P).filter(match);
- if(!list.length)return `<div class="rent-empty"><b>'${esc(S.rentQ.trim())}' 검색 결과가 없어요</b><p>${S.filter!=='전체'?'전체 카테고리에서 찾거나 AI 대여 상담에 물어보세요.':'다른 검색어를 입력하거나 AI 대여 상담에 물어보세요.'}</p><div class="row" style="justify-content:center;margin-top:12px">${S.filter!=='전체'?`<button class="btn ghost" style="height:40px;font-size:13px;width:auto;padding:0 14px" data-a="filter" data-v="전체">전체 카테고리 보기</button>`:''}<button class="btn" style="height:40px;font-size:13px;width:auto;padding:0 16px" data-a="go" data-to="chat">AI 대여 상담하기</button></div></div>`;
- return `<div class="prods" style="margin-bottom:24px">${list.map(([k,p])=>`<button class="prod" data-a="detail" data-k="${k}">${art(p.a)}<div class="i"><b>${esc(p.n)}</b><div class="pr">${won(p.s3+(p.sz==='대형'?0:shipOf(p)*2))}<small> /3일</small></div><div class="meta">${I(IC.star,'xs fill')} ${p.r} · ${p.sz==='대형'?'보관소 수령':'택배 왕복 포함'}</div></div></button>`).join('')}</div>`;
+ if(!list.length)return `<div class="rent-empty"><b>'${esc(S.rentQ.trim())}' 검색 결과가 없어요</b><p>${S.filter!=='전체'?'전체 카테고리에서 찾거나 키빗이에게 물어보세요.':'다른 검색어를 입력하거나 키빗이에게 물어보세요.'}</p><div class="row" style="justify-content:center;margin-top:12px">${S.filter!=='전체'?`<button class="btn ghost" style="height:40px;font-size:13px;width:auto;padding:0 14px" data-a="filter" data-v="전체">전체 카테고리 보기</button>`:''}<button class="btn" style="height:40px;font-size:13px;width:auto;padding:0 16px" data-a="go" data-to="chat">키빗이에게 물어보기</button></div></div>`;
+ return `<div class="drows" style="margin-bottom:24px">${list.map(([k,p],i)=>`<button class="drow" data-a="detail" data-k="${k}">${art(p.a)}<div class="i"><b>${esc(p.n)}</b><small>${p.sz==='대형'?'보관소에서 받기':'택배 왕복 포함'}</small><div class="pr">${won(p.s3+(p.sz==='대형'?0:shipOf(p)*2))}<em> / 3일</em></div><div class="cnt"><span>⭐ ${p.r}</span><span>♡ ${p.lk||[18,24,31,15,22,27,14][i%7]}</span></div></div></button>`).join('')}</div>`;
 }
 SCR.rent=()=>{
  const cats=['전체','캠핑','여행','전자기기'];
- return `<div class="scr">${top('빌리기',false)}
- <div class="sec" style="margin-top:4px"><div class="search">${I(IC.srch,'sm')}<input id="rent-q" data-m="rentq" value="${esc(S.rentQ)}" placeholder="어떤 물건이 필요하세요?" aria-label="물건 검색" autocomplete="off"><button class="q-clr ${S.rentQ?'':'hide'}" data-a="clr-q" aria-label="검색어 지우기" type="button">${I(IC.x,'xs')}</button></div></div>
- <div class="sec" style="margin-top:12px"><button class="aiban" data-a="go" data-to="chat"><span class="spk">${I(IC.spark)}</span><span><b>어디 가세요? 상황만 말해 주세요</b><small>필요한 물건을 골라 한 번에 빌려드려요</small></span></button></div>
+ return `<div class="scr"><div class="dtop"><b class="loc">빌리기</b><span></span></div>
+ <div class="sec" style="margin-top:4px"><div class="search">${I(IC.srch,'sm')}<input id="rent-q" data-m="rentq" value="${esc(S.rentQ)}" placeholder="텐트, 카메라, 캐리어…" aria-label="물건 검색" autocomplete="off"><button class="q-clr ${S.rentQ?'':'hide'}" data-a="clr-q" aria-label="검색어 지우기" type="button">${I(IC.x,'xs')}</button></div></div>
+ <div class="sec" style="margin-top:12px"><button class="aiban" data-a="go" data-to="chat"><span class="spk">${I(IC.spark)}</span><span><b>어디 가세요?</b><small>"주말에 가족 캠핑" 이렇게 말하면 골라줘요</small></span></button></div>
  <div class="sec"><div class="chips" style="margin-bottom:12px">${cats.map(c=>`<button class="chip ${S.filter===c?'on':''}" data-a="filter" data-v="${c}">${c}</button>`).join('')}</div>
  <div id="rent-list">${rentListHTML()}</div></div></div>`};
 
 SCR.chat=()=>{
  const busySkel=`<div class="msg a" style="width:72%"><div class="sk sk-line md" style="margin-bottom:7px"></div><div class="sk sk-line sm"></div></div>
  <div class="sk-recs"><div class="sk-rec"><div class="sk sk-img"></div><div class="sk sk-line md"></div><div class="sk sk-line sm"></div></div><div class="sk-rec"><div class="sk sk-img"></div><div class="sk sk-line md"></div><div class="sk sk-line sm"></div></div></div>`;
- return `<div class="scr" style="height:100%;min-height:0">${top('대여 상담')}
+ return `<div class="scr" style="height:100%;min-height:0">${top('물건 골라주는 키빗이')}
  <div style="flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch" id="cbody"><div class="chat" id="chat">${S.chat.log.join('')}${S.chat.busy?busySkel:''}</div></div>
  <div class="chat-foot">
   ${S.chat.quick.length?`<div class="quick">${S.chat.quick.map(q=>`<button data-a="say" data-v="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}
-  <form class="composer" id="composer"><input id="msg" placeholder="상황을 자유롭게 말해 주세요" aria-label="메시지" autocomplete="off"><button aria-label="보내기">${I(IC.arr)}</button></form>
+  <form class="composer" id="composer"><input id="msg" placeholder="어디 가는지 말해 주세요" aria-label="메시지" autocomplete="off"><button aria-label="보내기">${I(IC.arr)}</button></form>
  </div></div>`;
 };
 
@@ -1623,7 +1777,15 @@ SCR.detail=()=>{const k=S.detail,p=P[k],s2=shipOf(p)*2,t3=p.s3,big=p.sz==='대�
  <div class="owner"><i>${esc(p.ow)}</i><div><b>${esc(p.ow)}** 님의 물건</b><br><span style="color:var(--mut)">${STORE.n}에 보관 중</span></div><span class="tag" style="margin-left:auto">키빗 검수</span></div></div>
  <div class="sec"><div class="card"><div class="sh" style="margin-bottom:6px"><b style="font-size:14px">상품 설명</b></div><p style="margin:0;font-size:13.5px;color:#47524D;line-height:1.65">${esc(p.d)}</p></div></div>
  <div class="sec"><div class="card"><dl class="kv"><dt>상태</dt><dd>${esc(p.st)}</dd><dt>구성품</dt><dd>${esc(p.inc)}</dd><dt>크기</dt><dd>${esc(p.sz)}</dd><dt>기간별 대여료</dt><dd>${[1,3,7,14].map(d=>`${d}일 ${won(showFor(p,d))}`).join(' · ')}<br><small style="color:var(--mut)">3일 넘으면 하루 요금이 내려가요</small></dd><dt>받는 방법</dt><dd>${big?'보관소 직접 수령·반납만 가능해요':`택배 왕복 ${won(s2)} 포함 · 보관소에서 직접 받으면 빠져요`}</dd></dl></div></div>
- <div class="sec"><div class="sh"><b style="display:inline-flex;align-items:center;gap:5px">후기 <span style="color:var(--gold);display:inline-flex">${I(IC.star,'sm fill')}</span> ${p.r}</b><span>${p.rc}개</span></div><div class="card" style="padding:4px 16px"><div class="rv"><div class="rv-head"><b>캠린이**</b> ${starsHTML(5)}</div><p>사진보다 상태가 더 좋았어요. 세척까지 돼서 바로 썼어요.</p></div><div class="rv"><div class="rv-head"><b>주말러**</b> ${starsHTML(4)}</div><p>반납도 문 앞에서 가져가서 편했어요.</p></div></div></div>
+ <div class="sec"><div class="sh"><b style="display:inline-flex;align-items:center;gap:5px">후기 <span style="color:var(--gold);display:inline-flex">${I(IC.star,'sm fill')}</span> ${p.r}</b><span>${p.rc}개</span></div><div class="card" style="padding:4px 16px">${(()=>{
+  const rvs={
+   '전자기기':[['촬영러**','작동·배터리 점검이 다 돼서 바로 썼어요. 외관도 새것처럼 깔끔했어요.'],['주말러**','비싸서 사기 망설였던 장비인데 필요할 때 딱 빌려 쓰니 최고예요.']],
+   '여행':[['여행러**','바퀴도 부드럽고 안쪽까지 깔끔하게 관리돼 와서 기분 좋게 다녀왔어요.'],['가족여행**','장롱 자리 차지할 걱정 없이 여행 갈 때만 빌리니 너무 편해요.']],
+   '취미·스포츠':[['주말러**','장비 컨디션이 기대 이상이었어요. 렌탈샵보다 훨씬 깔끔하고 편해요.'],['취미부자**','1년에 몇 번 못 쓰는데 고가 장비를 합리적으로 써볼 수 있어 좋았어요.']],
+   '계절·의류':[['겨울러**','전문 세탁·살균 케어돼서 뽀송하게 바로 입었어요. 핏도 좋았어요.'],['눈꽃산행**','한 번 쓰려고 사기 아까웠는데 상태 좋은 장비로 잘 다녀왔어요.']]
+  }[p.c]||[['캠린이**','사진보다 상태가 더 좋았어요. 검수·클리닝까지 돼서 바로 썼어요.'],['주말러**','반납도 간편해서 다음 캠핑 때 또 빌릴 예정이에요.']];
+  return rvs.map((rv,idx)=>`<div class="rv"><div class="rv-head"><b>${rv[0]}</b> ${starsHTML(idx===0?5:4)}</div><p>${rv[1]}</p></div>`).join('');
+ })()}</div></div>
  ${cta('대여 기간 선택하기',true,'','rent-one')}</div>`};
 
 const rentCalc=()=>{const R=S.rent,items=R.items.map(k=>P[k]).filter(Boolean),days=R.s&&R.e?diff(R.s,R.e):0;
@@ -1655,15 +1817,19 @@ SCR.checkout=()=>{
  <div class="sec"><button class="agree ${R.agree?'on':''}" data-a="ragree"><i class="ck"></i><span><b>대여 약관과 보증금 규정에 동의해요</b><small>파손·분실 시 보증금에서 차감될 수 있어요</small></span></button></div>
  ${cta(days?`${won(tot)} 결제하기`:'결제하기',ok,'','rent-pay')}</div>`};
 
-SCR.rdone=()=>{const C=rentCalc(),R=C.R,st=C.recv==='store',rt=C.retn==='store';return `<div class="scr"><div class="done"><div class="ok">${I(IC.chk)}</div><h2>대여 신청이<br>완료되었어요!</h2><p>${st?`${fmt(R.s)}부터 ${STORE.n}에서 받을 수 있어요.`:`${fmt(key(addD(parse(R.s),-1)))}에 받아볼 수 있어요.`}</p>
- <div class="card" style="text-align:left"><ul class="tl"><li class="on"><i></i><div><b>결제 완료</b><small>${R.items.filter(k=>P[k]).map(k=>P[k].n).join(', ')}</small></div></li>${st?`<li><i></i><div><b>보관소 방문 수령</b><small>${fmt(R.s)} · "대여 물건 찾으러 왔어요"라고 말해 주세요</small></div></li>`:`<li><i></i><div><b>배송 출발</b><small>출발하면 알림을 보내드려요</small></div></li>`}<li><i></i><div><b>사용 기간</b><small>${fmt(R.s)} ~ ${fmt(R.e)}</small></div></li><li><i></i><div><b>${rt?'보관소 반납':'문 앞 반납'}</b><small>${fmt(R.e)} · ${rt?`${STORE.n}에 맡겨 주세요`:'기사님이 가져가요'}</small></div></li><li><i></i><div><b>보증금 환불</b><small>반납 검수 후 1~2일</small></div></li></ul></div>
+SCR.rdone=()=>{const C=rentCalc(),R=C.R,st=C.recv==='store',rt=C.retn==='store';return `<div class="scr"><div class="done"><div class="okk">${KIBIT(110)}</div><h2>빌리기 신청<br>끝! 🎉</h2><p>${st?`${fmt(R.s)}부터 ${STORE.n}에서 받을 수 있어요.`:`${fmt(key(addD(parse(R.s),-1)))}에 받아볼 수 있어요.`}</p>
+ <div class="card" style="text-align:left"><ul class="tl"><li class="on"><i></i><div><b>결제 완료</b><small>${R.items.filter(k=>P[k]).map(k=>P[k].n).join(', ')}</small></div></li>${st?`<li><i></i><div><b>보관소 방문 수령</b><small>${fmt(R.s)} · "대여 물건 찾으러 왔어요"라고 말해 주세요</small></div></li>`:`<li><i></i><div><b>배송 출발</b><small>출발하면 알림을 보내줘요</small></div></li>`}<li><i></i><div><b>사용 기간</b><small>${fmt(R.s)} ~ ${fmt(R.e)}</small></div></li><li><i></i><div><b>${rt?'보관소 반납':'문 앞 반납'}</b><small>${fmt(R.e)} · ${rt?`${STORE.n}에 맡겨 주세요`:'기사님이 가져가요'}</small></div></li><li><i></i><div><b>보증금 환불</b><small>반납 검수 후 1~2일</small></div></li></ul></div>
  ${st||rt?`<div style="text-align:left;margin-top:12px">${storeHTML()}</div>`:''}</div>
- <div class="cta"><button class="btn" data-a="tab" data-to="rent">빌리기로 돌아가기</button></div></div>`};
+ <div class="cta"><button class="btn" data-a="tab" data-to="home">홈으로 돌아가기</button></div></div>`};
 
-SCR.my=()=>{const M=monthTot(),pos=M.net>=0;return `<div class="scr"><div class="prof"><small>안녕하세요</small><h2>김키빗 님</h2><small>공간을 가볍게 만든 지 124일째</small>
+SCR.my=()=>{const M=monthTot(),pos=M.net>=0;return `<div class="scr"><div class="prof"><h2>김키빗 님</h2>
  <div class="ms"><div><b>${S.stored.length}개</b><small>보관 물품</small></div><div><b>${M.cnt}건</b><small>이번 달 대여</small></div><div><b>2장</b><small>쿠폰</small></div></div></div>
- <div class="sec"><div class="card"><div class="sh" style="margin-bottom:8px"><b>12월 정산 예정</b><span>1월 10일 입금</span></div><div class="sum"><div><span>대여 수익 ${M.cnt}건</span><b class="plus">+${won(M.inc)}</b></div>${pos?`<div><span>${M.prot>0?'보관료·보장료':'보관료'}</span><b>−${won(M.cost)}</b></div><div class="t"><span>받을 돈</span><span data-cu="my-net" data-val="${M.net}" data-pre="+" data-suf="원">+${won(M.net)}</span></div>`:`<div class="t"><span>이번 달 대여 수익</span><span>+${won(M.inc)}</span></div>`}</div>${pos?'<p class="pnote" style="margin:10px 0 0;color:var(--mut);font-weight:500">보관료는 대여 수익에서 먼저 빠지고 남은 돈을 보내드려요</p>':''}</div></div>
- <div class="sec" style="margin-bottom:24px"><div class="menu"><button data-a="go" data-to="box">내 보관함 <small>${S.stored.length}개 보관 중 ${I(IC.chev,'xs')}</small></button><button>정산 내역 <small>${I(IC.chev,'xs')}</small></button><button>대여 내역 <small>진행 중 1건 ${I(IC.chev,'xs')}</small></button><button>배송지 관리 <small>${I(IC.chev,'xs')}</small></button><button>알림 설정 <small>${I(IC.chev,'xs')}</small></button><button>고객센터 <small>평일 10–18시 ${I(IC.chev,'xs')}</small></button></div></div></div>`};
+ <div class="sec" style="margin-top:2px"><div class="card"><div class="sh" style="margin-bottom:8px"><b>12월 정산 예정</b><span>1월 10일 입금</span></div><div class="sum"><div><span>대여 수익 ${M.cnt}건</span><b class="plus">+${won(M.inc)}</b></div>${pos?`<div><span>${M.prot>0?'보관료·보장료':'보관료'}</span><b>−${won(M.cost)}</b></div><div class="t"><span>받을 돈</span><span data-cu="my-net" data-val="${M.net}" data-pre="+" data-suf="원">+${won(M.net)}</span></div>`:`<div class="t"><span>이번 달 대여 수익</span><span>+${won(M.inc)}</span></div>`}</div></div></div>
+ <div class="dsec" style="padding:24px 20px 0"><div class="dh2"><b>요금이 궁금하면</b></div>
+  <button class="lrow" data-a="pricing" data-v="store"><span class="emo">📦</span><span><b>맡기고 빌려줄 때</b><small>보관료 · 수익 나누는 방법</small></span>${I(IC.chev,'xs')}</button>
+  <button class="lrow" data-a="pricing" data-v="rent"><span class="emo">🏕️</span><span><b>빌릴 때</b><small>3일 요금 · 보증금 · 배송비</small></span>${I(IC.chev,'xs')}</button>
+ </div>
+ <div class="sec" style="margin:12px 20px 24px"><div class="menu"><button>정산 내역 <small>${I(IC.chev,'xs')}</small></button><button>대여 내역 <small>진행 중 1건 ${I(IC.chev,'xs')}</small></button><button>배송지 관리 <small>${I(IC.chev,'xs')}</small></button><button>알림 설정 <small>${I(IC.chev,'xs')}</small></button><button>고객센터 <small>평일 10–18시 ${I(IC.chev,'xs')}</small></button></div></div></div>`};
 
 /* 분석 모달 렌더 */
 function renderScanModal(){
@@ -1702,9 +1868,9 @@ function runCountUps(forceAll){
 }
 
 /* 렌더 & 슬라이드 전환 */
-const NAVT=[['home','홈',IC.home],['apply','보관하기',IC.box],['rent','빌리기',IC.srch],['my','마이',IC.user]];
-const TABOF={item:'my',ret:'my',home:'home',pricing:'home',apply:'apply',proof:'apply',pickup:'apply',confirm:'apply',sdone:'apply',rent:'rent',chat:'rent',detail:'rent',checkout:'rent',rdone:'rent',my:'my',box:'my'};
-const NAVON=['home','rent','my','box'];
+const NAVT=[['home','홈',IC.home],['apply','맡기기',IC.pkgplus],['box','보관함',IC.box],['my','나의 키빗',IC.user]];
+const TABOF={item:'box',ret:'box',home:'home',pricing:'home',apply:'apply',proof:'apply',pickup:'apply',confirm:'apply',sdone:'apply',rent:'home',chat:'chat',detail:'home',checkout:'home',rdone:'home',my:'my',box:'box'};
+const NAVON=['home','my','box'];
 let lastId=null,navDir='none';
 
 function render(keep){
@@ -1737,7 +1903,7 @@ function render(keep){
  lastId=id;navDir='none';
 
  $('#nav').style.display=NAVON.includes(id)?'grid':'none';
- $('#nav').innerHTML=NAVT.map(t=>`<button class="${TABOF[id]===t[0]?'on':''}" data-a="tab" data-to="${t[0]}">${I(t[2])}${t[1]}</button>`).join('');
+ $('#nav').innerHTML=NAVT.map(t=>t[0]==='apply'?`<button data-a="go" data-to="apply">${I(t[2])}${t[1]}</button>`:`<button class="${TABOF[id]===t[0]?'on':''}" data-a="tab" data-to="${t[0]}">${I(t[2])}${t[1]}</button>`).join('');
  if(id==='proof')drawSpark();
  if(id==='chat'){const cb=$('#cbody');cb.scrollTop=cb.scrollHeight;$('#composer').onsubmit=e=>{e.preventDefault();say($('#msg').value)}}
  renderScanModal();
@@ -1745,7 +1911,7 @@ function render(keep){
 }
 let sheetHistoryPushed=false,ignoreNextPop=false,lastExitWarn=0;
 const go=to=>{navDir='fwd';S.stack.push(to);history.pushState({stack:S.stack.slice()},'');render()};
-const tab=to=>{if(to===cur()&&S.stack.length===1)return;navDir='none';S.stack=[to];history.pushState({stack:[to]},'');render()};
+const tab=to=>{if(to==='rent')to='home';if(to===cur()&&S.stack.length===1)return;navDir='none';S.stack=[to];history.pushState({stack:[to]},'');render()};
 const back=()=>{
  if(S.stack.length>1){history.back();return}
  if(cur()!=='home'){navDir='back';S.stack=['home'];history.pushState({stack:['home']},'');render()}
@@ -1775,8 +1941,8 @@ window.addEventListener('popstate',e=>{
   return;
  }
  if(cur()==='rdone'){
-  navDir='back';S.stack=['rent'];
-  history.replaceState({stack:['rent']},'');
+  navDir='back';S.stack=['home'];
+  history.replaceState({stack:['home']},'');
   render();
   return;
  }
@@ -1813,7 +1979,7 @@ function drawSpark(){
 let dragSuppress=false;
 document.addEventListener('mousedown',e=>{
  if(e.button!==0)return;
- const box=e.target.closest('.hs,.recs,.quick');
+ const box=e.target.closest('.hs,.recs,.quick,.chips.hscroll');
  if(!box)return;
  const sx=e.clientX,sl=box.scrollLeft;
  let moved=false;
@@ -1834,7 +2000,7 @@ document.addEventListener('click',e=>{
  if(dragSuppress){e.preventDefault();e.stopPropagation()}
 },true);
 document.addEventListener('wheel',e=>{
- const box=e.target.closest('.hs,.recs,.quick');
+ const box=e.target.closest('.hs,.recs,.quick,.chips.hscroll');
  if(!box)return;
  if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&box.scrollWidth>box.clientWidth){
   const atStart=box.scrollLeft<=0&&e.deltaY<0;
@@ -1911,7 +2077,7 @@ function applyAnalyzeData(data){
    qty
   };
   S.post={
-   t:data.listing?.title||`${S.item.name} 빌려드려요`,
+   t:data.listing?.title||`${S.item.name} 빌려줘요`,
    b:data.listing?.body||DEFAULT_AI.listing.body
   };
  }
@@ -1922,7 +2088,7 @@ async function analyze(){
  const seq=++analyzeSeq;
  S.phase='scan';
  S.resultStatus='ok';
- S.scanMsg='어떤 물건인지 살펴보고 있어요...';
+ S.scanMsg='사진 보고 있어요…';
  S.scanPct=22;
  S.submitted=false;
  render(true);
@@ -1941,7 +2107,7 @@ async function analyze(){
    method:'POST',
    signal:ctrl.signal,
    headers:{'content-type':'application/json','x-client-session-id':SESSION_ID},
-   body:JSON.stringify({images:imgs,region:'서울 성동구',season:`${TODAY.getMonth()+1}월`})
+   body:JSON.stringify({images:imgs,region:'서울',season:`${TODAY.getMonth()+1}월`})
   }).then(async r=>{const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'분석 중 문제가 생겼어요.');return d});
 
   const [data]=await Promise.all([req,minWait]);
@@ -1978,15 +2144,9 @@ $('#file').addEventListener('change',async e=>{
 });
 
 /* AI-B 챗봇 (/api/chat, 30초 제한 · 실패 시 다시 시도) */
-const SCRIPT=[
- {r:'첫 가족 캠핑이시군요! 몇 분이 가시고, 며칠 다녀오세요?',q:['4명, 1박 2일','3명, 2박 3일']},
- {r:'산은 밤에 기온이 많이 떨어지니 보온을 꼭 챙기세요. 처음이시라 설치와 사용이 쉬운 물건 위주로 골랐어요.',k:['tent','sleep','chair','lamp'],d:2,q:['더 저렴하게','쿨러도 필요해요']},
- {r:'꼭 필요한 것만 남겼어요. 의자는 돗자리로 대신해도 충분해요.',k:['tent','sleep','lamp'],d:2,q:['처음 조합으로 볼래요','쿨러도 필요해요']},
- {r:'좋아요, 말씀하신 조건까지 담아서 다시 골랐어요.',k:['tent','sleep','chair','lamp','cool'],d:2,q:['더 저렴하게']}
-];
 function startChat(){
- S.chat.log.push(`<div class="msg a">안녕하세요, 키빗 대여 상담이에요. 어디로, 누구와 가시나요? 상황을 말해 주시면 딱 맞는 물건을 골라 한 번에 빌려드릴게요.</div>`);
- S.chat.quick=['가족이랑 산으로 첫 캠핑','친구들과 계곡 캠핑','혼자 백패킹','해외여행 준비'];
+ S.chat.log.push(`<div class="msg a">안녕하세요! 물건 골라주는 키빗이예요. 어디로, 누구와 무엇을 하러 가시나요? 상황만 말해 주시면 딱 맞는 장비를 골라 한 번에 빌려드릴게요.</div>`);
+ S.chat.quick=['가족이랑 겨울 캠핑','유럽 2주 해외여행','콘서트 촬영 장비','주말 스키장 나들이'];
 }
 async function say(t){
  t=(t||'').trim();if(!t||S.chat.busy)return;
@@ -2019,7 +2179,7 @@ async function say(t){
    const two=recs.length===2;
    S.chat.log.push(`<div class="recs-hd"><span>추천 물품 <b>${recs.length}개</b></span>${recs.length>2?'<small>옆으로 넘겨보세요 →</small>':''}</div><div class="recs ${two?'two':''}">${recs.map(r=>`<button class="rec" data-a="detail" data-k="${r.id}">${art(P[r.id].a)}<b>${esc(P[r.id].n)}</b><small>${esc(r.reason||P[r.id].why)}</small><span>${won(P[r.id].s3)}/3일</span></button>`).join('')}</div>${recs.length>2?`<div class="recs-dots">${recs.map((_,i)=>`<i class="${i===0?'on':''}"></i>`).join('')}</div>`:''}<div class="bundle"><p>추천 조합 <b>${days}일 기준 약 ${won(tot)}</b> · ${storeOnly?'보관소 수령':'택배 왕복 포함'} · 보증금 별도</p><button class="btn" data-a="rent-set" data-k="${recs.map(r=>r.id).join(',')}">이 조합으로 빌리기</button></div>`);
   }
-  S.chat.quick=Array.isArray(data.quick_replies)?data.quick_replies.slice(0,4):['더 저렴하게','쿨러도 필요해요'];
+  S.chat.quick=Array.isArray(data.quick_replies)?data.quick_replies.slice(0,4):['더 저렴하게','다른 장비도 볼래요'];
   if(cur()==='chat')render(true);
  }catch(err){
   clearTimeout(killer);
@@ -2040,8 +2200,9 @@ async function hydrateFromSupabase(){
   const data=await res.json();
   if(Array.isArray(data.catalog)&&data.catalog.length){
    for(const row of data.catalog){
-    P[row.id]=priced(row.id,{a:row.art_key,n:row.name,c:row.category,p:Number(row.day_rate)||P[row.id]?.p||0,sz:row.size||P[row.id]?.sz,why:row.why,d:row.description,st:row.condition_text,ow:row.owner_initial,r:Number(row.rating),rc:row.review_count,inc:row.included});
+    P[row.id]=priced(row.id,{a:row.art_key,n:row.name,c:row.category,p:Number(row.day_rate)||P[row.id]?.p||0,sz:row.size||P[row.id]?.sz,why:row.why,d:row.description,st:row.condition_text,ow:row.owner_initial,r:Number(row.rating),rc:row.review_count,lk:P[row.id]?.lk,inc:row.included});
    }
+   if(cur()==='home')render(true);
   }
   if(Array.isArray(data.storedApplications)&&data.storedApplications.length){
    const fromDb=applyOv(data.storedApplications.map(r=>({
@@ -2088,7 +2249,7 @@ async function persistStorageApplication(){
     per_rental_income:S.lend?perMid():0,
     pickup_method:S.item.size==='대형'&&S.pk.m==='self'?'self':'visit',
     pickup_fee:pickFee(),
-    listing_title:S.lend?(S.post.t||`${S.item.name} 빌려드려요`):null,
+    listing_title:S.lend?(S.post.t||`${S.item.name} 빌려줘요`):null,
     listing_body:S.lend?S.post.b:null,
     ai_analysis:S.ai,
     pickup_date:isoDate(S.pk.date),
@@ -2179,7 +2340,7 @@ function sheet(html){
  sh.addEventListener('touchend',onEnd);
  sh.addEventListener('mousedown',e=>{if(e.target.closest('input,button'))return;onStart(e.clientY);const mm=ev=>onMove(ev.clientY),mu=()=>{window.removeEventListener('mousemove',mm);window.removeEventListener('mouseup',mu);onEnd()};window.addEventListener('mousemove',mm);window.addEventListener('mouseup',mu)});
 }
-function addrSheet(act='addrpick'){sheet(`<h3>주소 검색</h3><input class="inp" value="왕십리로" aria-label="주소 검색어"><div style="margin-top:6px">${ADDR.map((a,i)=>`<button class="ar" data-a="${act}" data-i="${i}"><b>${a[0]}</b><small>${a[1]}</small></button>`).join('')}</div>`)}
+function addrSheet(act='addrpick'){sheet(`<h3>주소 검색</h3><input class="inp" value="월드컵북로" aria-label="주소 검색어"><div style="margin-top:6px">${ADDR.map((a,i)=>`<button class="ar" data-a="${act}" data-i="${i}"><b>${a[0]}</b><small>${a[1]}</small></button>`).join('')}</div>`)}
 
 /* 보상 기준 바텀시트: 3단계 흐름 + 플랜별 내 부담 (글은 짧게) */
 function compSheet(){
@@ -2267,7 +2428,7 @@ document.addEventListener('click',async e=>{
   case 'retn':S.rent.retn=v==='store'?'store':'door';render(true);break;
   case 'rpay':S.rent.pay=v;render(true);break;
   case 'ragree':S.rent.agree=!S.rent.agree;render(true);break;
-  case 'rent-pay':vibrate();persistRentalOrder();navDir='fwd';S.stack=['rent','rdone'];history.replaceState({stack:S.stack.slice()},'');render();break;
+  case 'rent-pay':vibrate();persistRentalOrder();navDir='fwd';S.stack=['home','rdone'];history.replaceState({stack:S.stack.slice()},'');render();break;
   case 'say':say(v);break;
   case 'size-info':
    if(!sheetHistoryPushed){sheetHistoryPushed=true;history.pushState({stack:S.stack.slice(),sheet:true},'')}

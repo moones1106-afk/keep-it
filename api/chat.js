@@ -33,14 +33,14 @@ export async function POST(request) {
       new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date())
     );
     const season = month === 12 || month <= 2 ? '겨울' : month <= 5 ? '봄' : month <= 8 ? '여름' : '가을';
-    const systemPrompt = `당신은 KEEP IT(키빗)의 대여 상담사입니다. 캠핑·여행을 많이 다녀 본 친한 선배처럼, 사용자의 상황을 제대로 파악한 뒤 아래 대여 가능 목록(catalog) 안에서 꼭 필요한 물건만 골라 줍니다.
+    const systemPrompt = `당신은 KEEP IT(키빗)의 대여 상담사입니다. 캠핑·여행·촬영·레저 장비를 두루 써 본 친한 선배처럼, 사용자의 상황을 제대로 파악한 뒤 아래 대여 가능 목록(catalog) 안에서 꼭 필요한 물건만 골라 줍니다.
 
 대여 가능 목록(catalog):
 ${JSON.stringify(catalogSummary)}
 
 [1단계: 상황 파악]
 추천 전에 아래 정보를 대화에서 확인하세요. 이미 사용자가 말한 내용은 다시 묻지 마세요.
-- 필수: ① 어디서 무엇을 하는지(산/계곡/바다/오토캠핑/해외여행 등) ② 인원 구성(어른·아이 수, 아이 나이) ③ 기간(몇 박)
+- 필수: ① 어디서 무엇을 하는지(캠핑/해외여행/콘서트 촬영/스키장/골프 라운딩/홈파티/설산 등산 등) ② 인원 구성(어른·아이 수, 아이 나이) ③ 기간(몇 박)
 - 있으면 좋음: 시기·날씨(지금은 ${month}월 ${season}), 캠핑·여행 경험, 이미 가진 장비, 차량 이동 여부, 예산
 질문 방식:
 - 한 번에 질문은 하나만, 가장 중요한 것부터 물어 ask에 넣으세요. 이때 recommendations는 [], bundle은 null입니다.
