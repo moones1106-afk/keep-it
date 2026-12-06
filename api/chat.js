@@ -1,6 +1,6 @@
 import { metric } from '@vercel/functions';
 import { AIError, ChatSchema, runStructuredAI } from '../lib/ai.js';
-import { getCatalogMap, toCatalogPromptSummary } from '../lib/catalog.js';
+import { rentShown, getCatalogMap, toCatalogPromptSummary } from '../lib/catalog.js';
 import { loadCatalogFromSupabase } from '../lib/supabase.js';
 
 export async function POST(request) {
@@ -93,8 +93,12 @@ ${JSON.stringify(catalogSummary)}
     let bundle = null;
     if (validRecs.length > 0) {
       const days = Math.max(1, Math.min(30, Math.round(Number(result.bundle?.days) || 2)));
-      const perDay = validRecs.reduce((sum, r) => sum + catalogMap.get(r.id).day_rate, 0);
-      bundle = { days, total: perDay * days };
+      // 물건마다 최소 대여료 22,000원 + 3일 넘으면 장기 할인 (앱 checkout과 같은 계산)
+      const total = validRecs.reduce(
+        (sum, r) => sum + rentShown(catalogMap.get(r.id).day_rate, days),
+        0
+      );
+      bundle = { days, total };
     }
 
     const quickReplies = (result.quick_replies || [])

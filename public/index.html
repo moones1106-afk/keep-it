@@ -519,6 +519,62 @@ textarea.inp{height:124px;padding:12px 14px;resize:none;line-height:1.6;font-siz
 .rev-box b{color:var(--green)}
 .rev-empty{font-size:13px;color:var(--mut);text-align:center;padding:18px 16px;border-style:dashed}
 .rev-notes{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:12px;color:var(--mut)}
+.dem-l{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;color:#55635D;line-height:1.4}
+.dem-l .tag{flex:none}
+
+/* 신청 진행 단계 · 보관 물품 상태 */
+.steps{margin:4px 20px 0}
+.steps ol{list-style:none;margin:0;padding:0;display:flex}
+.steps li{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;font-size:10.5px;color:#A4ADA8;font-weight:600;text-align:center}
+.steps li::before{content:"";position:absolute;top:10px;right:50%;width:100%;height:2px;background:var(--line);z-index:0}
+.steps li:first-child::before{display:none}
+.steps li.d::before,.steps li.c::before{background:var(--green)}
+.steps li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#E8ECEA;color:#8D9792;font-style:normal;font-size:10.5px;font-weight:800;position:relative;z-index:1}
+.steps li.d i{background:var(--sage);color:var(--green)}
+.steps li.c i{background:var(--green);color:#fff}
+.steps li.d{color:#55635D}
+.steps li.c{color:var(--green);font-weight:800}
+.steps li em{font-style:normal;font-size:9.5px;background:var(--green);color:#fff;border-radius:5px;padding:0 5px}
+.steps.in-card{margin:0}
+
+/* 촬영 가이드 */
+.pguide{margin:10px 20px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pguide span{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 9px 4px 5px;font-weight:600}
+.pguide span i{width:16px;height:16px;border-radius:50%;background:#E8ECEA;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800}
+.pguide span.on{color:var(--green);border-color:#BFD8CB}
+.pguide span.on i{background:var(--green);color:#fff}
+.pguide small{flex-basis:100%;font-size:11.5px;color:var(--mut)}
+
+/* 대여 플랜 · 보장 선택 */
+.fl2{font-size:13px;font-weight:700;color:var(--ch);margin:14px 0 8px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.plan{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:left;display:grid;gap:2px}
+.plan b{font-size:13px;color:var(--ch)}
+.plan em{font-style:normal;font-size:15px;font-weight:800;color:var(--green);letter-spacing:-.3px}
+.plan small{font-size:10.5px;color:var(--mut);line-height:1.35}
+.plan.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#F4FAF6}
+.pchoice{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pchoice button{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 10px;text-align:left;display:grid;gap:2px}
+.pchoice b{font-size:13px;font-weight:700;color:var(--ch)}
+.pchoice span{font-size:12.5px;font-weight:700;color:var(--green)}
+.pchoice small{font-size:10.5px;color:var(--mut);line-height:1.35}
+.pchoice button.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#F4FAF6}
+.pinc{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--green);background:var(--sage);border-radius:10px;padding:9px 11px}
+.linkrow{display:flex;align-items:center;gap:8px;width:100%;text-align:left;font-size:13.5px;font-weight:700;color:var(--ch);padding:13px 14px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh)}
+.linkrow .ico{color:var(--green)}
+.linkrow span{margin-left:auto;font-size:12px;color:var(--mut);font-weight:500;display:inline-flex;align-items:center}
+
+/* 보상 기준 시트 */
+.csteps{display:grid;gap:12px;margin:4px 0 14px}
+.csteps>div{display:flex;gap:12px;align-items:center;font-size:13.5px;line-height:1.45}
+.csteps i{width:36px;height:36px;border-radius:12px;background:var(--sage);color:var(--green);display:grid;place-items:center;flex:none}
+
+/* 보관소 안내 */
+.store{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;color:#47524D}
+.store>i{width:34px;height:34px;border-radius:10px;background:var(--sage);color:var(--green);display:grid;place-items:center;flex:none}
+.store b{display:block;font-size:13.5px;color:var(--ch)}
+.pnote{font-size:12.5px;color:#2E7D5B;font-weight:700;margin-top:4px}
+.seg button:disabled{opacity:.45}
 
 /* 보관 조건 그룹 카드 */
 .opt-list{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);overflow:hidden}
@@ -782,7 +838,11 @@ const IC={
  info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
  bank:'<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
  card:'<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
- wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>'
+ wallet:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+ shield:'<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+ clip:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',
+ store:'<path d="M22 8.35V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.35A2 2 0 0 1 3.26 6.5l8-3.2a2 2 0 0 1 1.48 0l8 3.2A2 2 0 0 1 22 8.35Z"/><path d="M6 18h12"/><path d="M6 14h12"/><rect width="12" height="12" x="6" y="10"/>',
+ truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'
 };
 const starsHTML=n=>`<span class="stars">${[1,2,3,4,5].map(i=>I(IC.star,i<=n?'xs fill':'xs off')).join('')}</span>`;
 
@@ -824,8 +884,61 @@ const WD='일월화수목금토';
 const fmt=k=>{const d=parse(k);return `${d.getMonth()+1}월 ${d.getDate()}일(${WD[d.getDay()]})`};
 const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 
-/* 카탈로그 데이터 (Supabase에서 최신화) */
-const P={
+/* 가격 기준 — KEEP IT 7개년 추정재무제표 v4 '가정' 시트 + 팀 확정 가격 결정 */
+const PR={
+ rate:.08,                                        // 3일 대여료 = 확정 가액(중고 시세) × 8%
+ dem:{'높음':1.2,'보통':1,'낮음':.85},              // 수요 계수 (등록할 때 한 번 정함)
+ minRent:20000,                                   // 최소 대여료 2만원 (3일 기준 · 수수료 전) — 건당 고정비 7~8천원 ÷ 키빗 몫 38% ≈ 손익분기
+ capNew:.04,                                      // 상한: 대여자 표시 3일 가격 ≤ 신품가의 4% (텐트 렌탈샵 2박3일은 신품가의 약 3~13% · 2026-12 조사)
+ capPct:{'전자기기':.02},                           // 전자기기 상한 2%: 택배 카메라 렌탈(콩렌탈) 3박4일이 신품가의 약 2.1~2.9%
+ ext:[.15,.10],                                   // 장기 할인: 3일 넘으면 4~7일째는 하루 3일 요금의 15%, 8일째부터 10%만 더 받음 (렌탈샵 7일 ≈ 3일의 1.6배)
+ capAbs:{'캠핑':60000},                            // 캠핑 상한: 렌탈샵 대형 텐트 2박3일 66,000~68,000원보다 낮게
+ renterFee:.1,                                    // 대여자 수수료 10% · 표시 가격에 포함
+ storage:{'소형':8000,'중형':12000,'대형':25000},   // 월 보관료
+ ship:{'소형':3000,'중형':6000,'대형':20400},       // 택배·용달 편도 실비 (고객 부담)
+ deposit:50000,                                   // 대여 1건 보증금 (반납 검수 후 환불)
+ protRate:.005,protMin:500,basicCap:500000        // 추가 보장 월 가액의 0.5%(최소 500원) · 기본 보장 50만원 한도
+};
+const PLANS={
+ safe:{n:'안심',sh:.6,risk:'0원',d:'대여 중 파손·분실은 키빗이 전액 보장해요'},
+ basic:{n:'기본',sh:.7,risk:'일부 자기부담',d:'키빗이 보장하고, 자기부담이 일부 있어요'},
+ profit:{n:'수익',sh:.8,risk:'보증금 초과분',d:'보증금(5만원)을 넘는 파손은 직접 부담해요'}
+};
+const r100=n=>Math.round(n/100)*100;
+const r10=n=>Math.round(n/10)*10;
+const rawRent3=(v,lvl)=>r100(v*PR.rate*(PR.dem[lvl]||1));              // 가액 × 8% × 수요계수 (박준영 기준)
+/* 렌탈샵보다 낮게: 상한 (수수료 전 금액) = min(신품가 × 4%(전자기기 2%), 카테고리 상한) ÷ 1.1 */
+const capPctOf=cat=>PR.capPct[cat]??PR.capNew;
+const capBase=(np,cat)=>Math.min(np>0?r100(np*capPctOf(cat)/(1+PR.renterFee)):Infinity,PR.capAbs[cat]?r100(PR.capAbs[cat]/(1+PR.renterFee)):Infinity);
+/* 소유자 정산 기준 3일 대여료 = max(최소 2만원, min(가액 × 8% × 수요, 상한)) — 최소 2만원이 상한보다 우선 */
+const rent3=(v,lvl,np,cat)=>Math.max(PR.minRent,Math.min(rawRent3(v,lvl),capBase(np,cat)));
+const minHit=(v,lvl,np,cat)=>Math.min(rawRent3(v,lvl),capBase(np,cat))<PR.minRent;   // 최소 대여료가 적용되는지
+const capHit=(v,lvl,np,cat)=>capBase(np,cat)<rawRent3(v,lvl)&&capBase(np,cat)>=PR.minRent; // 상한이 적용되는지
+const showDay=(v,lvl,np,cat)=>r100(rent3(v,lvl,np,cat)/3*(1+PR.renterFee));     // 대여자 표시 하루 가격 (수수료 포함 · 3일 요금 ÷ 3)
+const perRent=(v,lvl,plan,np,cat)=>r10(rent3(v,lvl,np,cat)*(PLANS[plan]||PLANS.basic).sh); // 대여 1건(3일)당 소유자 수익
+/* 대여자 가격: 물건마다 대여료 = max(최소 2만원, 3일 대여료 × 기간 배수), 표시가는 수수료 10% 포함
+   기간 배수: 1~3일 일수÷3 · 4~7일 1 + 15%씩 · 8일부터 1.6 + 10%씩 (7일 1.6배 · 14일 2.3배 · 30일 3.9배) */
+const rentMult=d=>d<=3?d/3:d<=7?1+(d-3)*PR.ext[0]:1+4*PR.ext[0]+(d-7)*PR.ext[1];
+const baseFor=(p,d)=>Math.max(PR.minRent,r100(p.b3*rentMult(d)));
+const flatFor=(p,d)=>r100(Math.max(PR.minRent,r100(p.b3*d/3))*(1+PR.renterFee)); // 장기 할인 없을 때 (할인액 표시용)
+const showFor=(p,d)=>r100(baseFor(p,d)*(1+PR.renterFee));
+const minShow=r100(PR.minRent*(1+PR.renterFee));
+const protFee=v=>Math.max(PR.protMin,r10(v*PR.protRate));
+const beInfo=(per,cost)=>{if(!per)return null;const be=cost/per,n=Math.max(1,Math.ceil(be-1e-9));return {be:Math.round(be*10)/10,n,gain:n*per-cost}};
+const rng=(a,b)=>a===b?won(a):`${Math.round(a).toLocaleString('ko-KR')}~${won(b)}`;
+const josa=(w,a,b)=>{const s=String(w).trim(),c=s.charCodeAt(s.length-1);let has=false;if(c>=0xAC00&&c<=0xD7A3)has=(c-0xAC00)%28>0;else if(/[0-9]$/.test(s))has='013678'.includes(s.slice(-1));return s+(has?a:b)};
+const STORE={n:'키빗 성수 보관소',addr:'서울 성동구 성수동2가 · 성수역 3번 출구 도보 5분',hours:'평일 10–20시 · 토 10–15시 · 일요일 휴무'};
+const storeHTML=(t='')=>`<div class="store"><i>${I(IC.store,'sm')}</i><div><b>${STORE.n}</b>${STORE.addr}<br>${STORE.hours}${t?`<br>${t}`:''}</div></div>`;
+
+/* 카탈로그 데이터 (Supabase에서 최신화) — 가격은 가액·수요로 계산 */
+/* v: 확정 가액(중고 시세) · n: 신품가 (cam은 A6400 렌즈킷 98만~106만원 기준) */
+const CAT={tent:{v:300000,n:450000,dem:'높음',sz:'중형'},sleep:{v:200000,n:300000,dem:'보통',sz:'중형'},chair:{v:160000,n:240000,dem:'보통',sz:'중형'},lamp:{v:60000,n:90000,dem:'보통',sz:'소형'},cool:{v:100000,n:150000,dem:'낮음',sz:'중형'},cam:{v:700000,n:1000000,dem:'높음',sz:'소형'},bag:{v:120000,n:200000,dem:'보통',sz:'중형'}};
+const priced=(id,base)=>{const m=CAT[id];
+ const b3=m?rent3(m.v,m.dem,m.n,base.c):Math.max(PR.minRent,r100((Number(base.p)||0)*3/(1+PR.renterFee)));
+ const q={...base,b3,dep:PR.deposit,sz:m?.sz||base.sz||'중형'};
+ q.p=r100(b3/3*(1+PR.renterFee));q.s3=showFor(q,3);return q};
+const shipOf=p=>PR.ship[p.sz]||PR.ship['중형'];
+const P_RAW={
  tent:{a:'tent',n:'3~4인 원터치 텐트',c:'캠핑',p:25000,dep:50000,why:'처음이어도 5분이면 설치돼요',d:'펼치기만 하면 서는 원터치 텐트라 첫 캠핑에 부담이 적어요. 3~4인 가족이 자기 넉넉하고, 플라이와 그라운드시트까지 함께 보내드려요.',st:'A등급 · 2회 사용, 오염 없음',ow:'민',r:4.9,rc:31,inc:'텐트 본체, 플라이, 그라운드시트, 팩·스트링'},
  sleep:{a:'sleep',n:'동계 침낭 2개',c:'캠핑',p:12000,dep:30000,why:'산은 밤에 영하로 떨어질 수 있어요',d:'영하 5도까지 버티는 동계 침낭 2개예요. 산속은 밤 기온이 많이 떨어지니 봄·가을에도 챙기면 든든해요. 사용 후 전문 세탁해서 보내드려요.',st:'A등급 · 전문 세탁 완료',ow:'서',r:4.8,rc:18,inc:'침낭 2개, 압축 색 2개'},
  chair:{a:'chair',n:'캠핑 체어 4개 세트',c:'캠핑',p:10000,dep:20000,why:'4인 가족이 함께 앉기 좋아요',d:'접으면 우산처럼 작아지는 릴렉스 체어 4개 세트예요. 등받이가 높아 오래 앉아도 편해요.',st:'B등급 · 팔걸이 사용감 약간',ow:'준',r:4.7,rc:42,inc:'체어 4개, 수납 가방 4개'},
@@ -834,14 +947,14 @@ const P={
  cam:{a:'cam',n:'소니 미러리스 카메라',c:'전자기기',p:15000,dep:150000,why:'가족 사진을 남기기 좋아요',d:'가볍게 들고 다니기 좋은 입문용 미러리스예요. 번들 렌즈와 배터리 2개, 충전기까지 함께 보내드려요.',st:'A등급 · 외관 흠집 거의 없음',ow:'지',r:4.9,rc:54,inc:'본체, 번들 렌즈, 배터리 2개, 충전기'},
  bag:{a:'bag',n:'28인치 여행 캐리어',c:'여행',p:9000,dep:30000,why:'일주일 이상 여행에 넉넉해요',d:'일주일 이상 장기 여행에 넉넉한 28인치 하드 캐리어예요. TSA 잠금장치가 있고 바퀴 소음이 적어요.',st:'A등급 · 내부 세척 완료',ow:'현',r:4.8,rc:39,inc:'캐리어 본체'}
 };
+const P={};for(const [k,x] of Object.entries(P_RAW))P[k]=priced(k,x);
 const ADDR=[['서울 성동구 왕십리로 83-21','성수동1가 · 우편번호 04769'],['서울 성동구 왕십리로 50','성수동1가 · 우편번호 04768'],['서울 성동구 성수이로 113','성수동2가 · 우편번호 04782']];
-const STORAGE={'소형':8000,'중형':12000,'대형':18000};
-const SHARE=.7;
 const SIZE_RULE=[['소형','가로+세로+높이 합 100cm 이하','한 손으로 들 수 있는 크기'],['중형','가로+세로+높이 합 160cm 이하','혼자 두 손으로 들 수 있는 크기'],['대형','합 160cm 초과 또는 25kg 이상','혼자 옮기기 어려운 크기']];
 
 const DEFAULT_AI={
  status:'ok',
  demand:{level:'높음',reason:'봄·가을 주말 캠핑 수요가 많은 품목이에요'},
+ price:{new_price:180000,used_min:80000,used_max:120000},
  earning:{day_rate:8000,days_per_month:6,monthly_min:25000,monthly_max:42000},
  listing:{title:'캠핑 체어 2개 세트 빌려드려요',body:'등받이가 높아 오래 앉아도 편한 릴렉스 체어 2개예요. 접으면 작아져서 차에 싣기 좋고, 키빗 검수 후 세척해서 보내드려요. 주말 캠핑이나 피크닉에 딱 맞아요.'},
  blocked:null,retake_reason:null,unitDayRate:4000,baseQty:2,source:'fallback'
@@ -858,33 +971,61 @@ const S={
  scanPct:22,
  ai:structuredClone(DEFAULT_AI),
  item:{name:'',cat:'캠핑',tags:[],size:'중형',qty:1},
- lend:true,period:3,
+ lend:true,period:3,plan:'basic',prot:null,
  post:{t:'',b:''},
- pk:{date:null,slot:'오전',addr:'',addr2:'',memo:''},
+ pk:{date:null,slot:'오전',addr:'',addr2:'',memo:'',m:'visit'},
  sAgree:false,sPay:'card',submitted:false,
- stored:[{id:'s1',a:'bag',n:'24인치 캐리어',st:'수거 예정',lend:true,inc:31000,fee:12000},{id:'s2',a:'coat',n:'겨울 패딩 박스',st:'안전 보관 중',lend:false,inc:14000,fee:12000},{id:'s3',a:'chair',n:'캠핑 체어 세트',st:'안전 보관 중',lend:true,rented:'12월 9일',inc:38000,fee:12000},{id:'s4',a:'bike',n:'접이식 자전거',st:'안전 보관 중',lend:true,inc:29000,fee:18000}],
- selItem:null,ret:{date:null,addr:'서울 성동구 왕십리로 83-21, 101동 1203호'},
+ /* 시연용 보관 물품 — 날짜는 오늘 기준 상대값(d), 금액은 가격 기준으로 계산 */
+ stored:[
+  {id:'s1',a:'bag',n:'24인치 캐리어',st:'수거 예정',lend:true,size:'중형',plan:'basic',prot:'basic',dem:'보통',vr:[140000,200000],np:300000,cnt:0,insp:[],hist:[]},
+  {id:'s2',a:'coat',n:'겨울 패딩 박스',st:'보관 중',lend:false,size:'중형',grade:'A',dem:'보통',cnt:0,why:'오염·찢김 없이 깨끗한 상태로 입고됐어요',insp:[{d:-41,t:'입고 검수',x:'패딩 3벌 · 오염·찢김 없음 · 사진 6장'}],hist:[]},
+  {id:'s3',a:'chair',n:'캠핑 체어 세트',st:'보관 중',lend:true,size:'중형',plan:'basic',prot:'basic',dem:'보통',grade:'B',val:160000,vr:[140000,180000],np:240000,why:'팔걸이에 사용감이 조금 있어 시세 중간값으로 확정했어요',rented:key(addD(TODAY,4)),cnt:2,
+   insp:[{d:-30,t:'입고 검수',x:'체어 4개·수납 가방 4개 · 팔걸이 사용감 기록 · 사진 8장'}],
+   hist:[{s:-22,e:-19,x:'반납 검수 이상 없음'},{s:-8,e:-5,x:'반납 검수 이상 없음'},{s:-1,e:4,x:'대여 중'}]},
+  {id:'s4',a:'bike',n:'접이식 자전거',st:'보관 중',lend:true,size:'대형',plan:'profit',prot:'plus',dem:'보통',grade:'A',val:400000,vr:[320000,400000],np:600000,why:'변속기·브레이크가 정상이고 프레임 흠집이 거의 없어 시세 상단으로 확정했어요',cnt:2,
+   chg:{from:'중형',to:'대형',why:'접었을 때 세 변의 합이 172cm로 측정됐어요'},
+   insp:[{d:-26,t:'입고 검수',x:'변속기·브레이크 정상 · 실측 세 변 합 172cm · 사진 7장'}],
+   hist:[{s:-18,e:-15,x:'반납 검수 이상 없음'},{s:-10,e:-7,x:'반납 검수 이상 없음'}]}
+ ],
+ selItem:null,ret:{date:null,m:'ship',addr:'서울 성동구 왕십리로 83-21, 101동 1203호'},
  cal:{},
- rent:{items:[],s:null,e:null,ship:'fast',addr:'서울 성동구 왕십리로 83-21, 101동 1203호',pay:'kakao',agree:false},
+ rent:{items:[],s:null,e:null,recv:'parcel',retn:'door',addr:'서울 성동구 왕십리로 83-21, 101동 1203호',pay:'kakao',agree:false},
  filter:'전체',detail:'tent',
  chat:{log:[],history:[],turn:0,quick:[],busy:false}
 };
 const cur=()=>S.stack[S.stack.length-1];
-const daysPerMonth=()=>Math.max(0,Number(S.ai.earning?.days_per_month??6));
-const dayRate=()=>Math.round(((S.ai.unitDayRate||4000)*S.item.qty)/100)*100;
-const income=()=>Math.round(dayRate()*daysPerMonth()*SHARE);
-const fee=()=>STORAGE[S.item.size];
-const net=()=>income()-fee();
-const incomeRange=()=>{
- if(S.item.qty===S.ai.baseQty&&S.ai.earning?.monthly_min&&S.ai.earning?.monthly_max){
-  return [S.ai.earning.monthly_min,S.ai.earning.monthly_max];
- }
- const inc=income();return [Math.round(inc*.75),Math.round(inc*1.25)];
-};
+/* 보관 신청 중인 물건의 가격 (검수 전이라 시세 범위로 계산) */
+const vRange=()=>{if(!S.aiFilled)return null;const p=S.ai.price||{};const lo=Math.round(+p.used_min||0),hi=Math.round(+p.used_max||0);return lo>0?[lo,Math.max(lo,hi)]:null};
+const vMid=()=>{const r=vRange();return r?Math.round((r[0]+r[1])/2/1000)*1000:0};
+const dLvl=()=>PR.dem[S.ai.demand?.level]?S.ai.demand.level:'보통';
+const fee=()=>PR.storage[S.item.size]||PR.storage['중형'];
+const needProt=()=>S.lend&&S.plan!=='safe';
+const prot=()=>needProt()&&S.prot==='plus'&&vMid()?protFee(vMid()):0;
+const npNow=()=>S.aiFilled?Math.max(0,Math.round(+S.ai.price?.new_price||0)):0;   // AI 추정 신품가
+const perRange=()=>{const r=vRange();return r?[perRent(r[0],dLvl(),S.plan,npNow(),S.item.cat),perRent(r[1],dLvl(),S.plan,npNow(),S.item.cat)]:null};
+const perMid=()=>vMid()?perRent(vMid(),dLvl(),S.plan,npNow(),S.item.cat):0;
+const beNow=()=>beInfo(perMid(),fee()+prot());
+const pickFee=()=>S.item.size==='대형'?(S.pk.m==='self'?0:PR.ship['대형']):(PR.ship[S.item.size]||PR.ship['중형']);
+const canApply=()=>S.item.name.trim().length>0&&S.phase!=='scan'&&S.resultStatus!=='block'&&!(needProt()&&!S.prot);
+
+/* 보관 중인 물건의 가격 */
+const isPre=s=>s.st==='수거 예정';
+const itVal=s=>s.val||(s.vr?Math.round((s.vr[0]+s.vr[1])/2/1000)*1000:0);
+const itPer=s=>itVal(s)?perRent(itVal(s),s.dem||'보통',s.plan||'basic',s.np,s.cat):(s.per||0);
+const itPerRange=s=>s.vr&&!s.val?[perRent(s.vr[0],s.dem||'보통',s.plan||'basic',s.np,s.cat),perRent(s.vr[1],s.dem||'보통',s.plan||'basic',s.np,s.cat)]:[itPer(s),itPer(s)];
+const itProt=s=>s.lend&&(s.plan||'basic')!=='safe'&&s.prot==='plus'&&itVal(s)?protFee(itVal(s)):0;
+const itFee=s=>s.fee||PR.storage[s.size]||PR.storage['중형'];
+const itCost=s=>itFee(s)+itProt(s);
+const itInc=s=>s.lend&&!isPre(s)?itPer(s)*(s.cnt||0):0;
+const monthTot=()=>{let inc=0,cost=0,cnt=0;for(const s of S.stored){if(isPre(s))continue;inc+=itInc(s);cost+=itCost(s);if(s.lend)cnt+=s.cnt||0}return {inc,cost,cnt,net:inc-cost}};
+const dk=n=>key(addD(TODAY,n));
 
 /* 공통 조각 */
 const top=(t,back=true,right='')=>`<div class="top">${back?`<button class="icb" data-a="back" aria-label="뒤로">${I(IC.back)}</button>`:'<span></span>'}<b>${t}</b>${right||'<span></span>'}</div>`;
 const cta=(label,ok,hint='',act='')=>`<div class="cta">${hint?`<div class="hint">${hint}</div>`:''}<button class="btn" ${ok?'':'disabled'} data-a="${act}">${label}</button></div>`;
+/* 단계 표시: 완료는 체크, 현재는 진한 녹색, 이후는 회색 */
+const stepsHTML=(labels,curIdx,cls='',nowTag=false)=>`<div class="steps ${cls}" role="list" aria-label="진행 단계"><ol>${labels.map((t,i)=>`<li role="listitem" class="${i<curIdx?'d':i===curIdx?'c':''}"${i===curIdx?' aria-current="step"':''}><i>${i<curIdx?I(IC.chk,'xs'):i+1}</i><span>${t}</span>${nowTag&&i===curIdx?'<em>현재</em>':''}</li>`).join('')}</ol></div>`;
+const APPLY_STEPS=['물품 등록','수거 예약','신청 확인','완료'];
 
 function cal(id,mode,min,sel){
  const c=S.cal[id]||(S.cal[id]={y:min.getFullYear(),m:min.getMonth()});
@@ -904,53 +1045,89 @@ function cal(id,mode,min,sel){
 /* 화면 */
 const SCR={};
 SCR.home=()=>{
- const mine=S.stored.slice(0,3);
+ const mine=S.stored.slice(0,3),T=monthTot();
+ const strip=T.net>=0
+  ?`<div><small>이번 달 내 순수익 · 보관료 차감 후</small><b class="plus" data-cu="home-net" data-val="${T.net}" data-pre="+" data-suf="원">+${won(T.net)}</b></div><div style="text-align:right"><small>대여 ${T.cnt}건 +${won(T.inc)}</small><small>보관료 −${won(T.cost)}</small></div>`
+  :`<div><small>이번 달 대여 수익 · ${T.cnt}건</small><b class="plus" data-cu="home-net" data-val="${T.inc}" data-pre="+" data-suf="원">+${won(T.inc)}</b></div><div style="text-align:right"><small>보관료 ${won(T.cost)}</small><small>대여 수익에서 먼저 빠져요</small></div>`;
  return `<div class="scr">
  <div class="hero"><div class="hrow"><div class="logo"><i>K</i><span>KEEP IT<small>소유는 그대로, 공간은 자유롭게</small></span></div><button class="bell" data-a="bell" aria-label="알림">${I(IC.bell)}</button></div>
  <h2>오늘도 공간을<br>가볍게 만들어 볼까요?</h2></div>
- <div class="promo"><h3>안 쓰는 물건,<br>맡기고 돈 버세요.</h3>
+ <div class="promo"><h3>맡기면 공간이 생기고,<br>빌려 가면 수익까지.</h3>
  <div class="pa"><img src="${PHOTO.bag}" alt="" draggable="false"><img src="${PHOTO.chair}" alt="" draggable="false"></div>
  <button class="btn" data-a="go" data-to="apply">${I(IC.cam)} 내 물건 맡겨보기</button></div>
- <div class="sec"><div class="card earnstrip"><div><small>이번 달 내 순수익 · 보관료 차감 후</small><b class="plus" data-cu="home-net" data-val="17200" data-pre="+" data-suf="원">+17,200원</b></div><div style="text-align:right"><small>대여 수익 41,200원</small><small>보관료 −24,000원</small></div></div></div>
+ <div class="sec"><div class="card earnstrip">${strip}</div></div>
  <div class="sec"><div class="sh"><b>나의 키빗</b><button data-a="go" data-to="box">전체 보기 ${I(IC.chev,'xs')}</button></div><div>${mine.map(itemRow).join('')}</div></div>
  <div class="sec" style="margin-bottom:24px"><div class="sh"><b>지금 많이 찾는 물건</b></div><div class="hs">${[['chair','캠핑 체어',23],['tent','텐트',19],['bag','여행 캐리어',14],['cam','미러리스 카메라',11]].map(d=>`<button class="dem" data-a="go" data-to="apply">${art(d[0])}<b>${d[1]}</b><small>${d[2]}명이 찾는 중</small></button>`).join('')}</div></div>
  </div>`};
 const fmtS=k=>{const d=parse(k);return `${d.getMonth()+1}.${d.getDate()}`};
-const stTags=s=>{const a=[[s.st==='수거 예정'?'g':'',s.st]];if(s.ret)a.push(['red',`돌려받기 ${fmtS(s.ret)}`]);else if(s.lend&&s.rented)a.push(['g',`대여 중 · ${s.rented} 반납`]);else a.push(s.lend?['','대여 대기']:['ed','대여 안 함']);return a};
-const stNet=s=>s.lend&&!s.ret?s.inc-s.fee:-s.fee;
+const stTags=s=>{const a=[[isPre(s)?'g':'',s.st]];
+ if(s.chg)a.push(['red','변경 확인 필요']);
+ if(s.ret)a.push(['red',`돌려받기 ${fmtS(s.ret)}`]);
+ else if(s.lend&&s.rented)a.push(['g',`대여 중 · ${fmtS(s.rented)} 반납`]);
+ else a.push(s.lend?['',isPre(s)?'검수 후 대여':'대여자 매칭 중']:['ed','보관만']);
+ return a};
 const tagsHTML=s=>stTags(s).map(t=>`<span class="tag ${t[0]}">${esc(t[1])}</span>`).join('');
-const itemRow=s=>{const n=stNet(s);return `<button class="it" data-a="item" data-id="${esc(s.id)}">${art(s.a,'',s.img||'')}<div><b>${esc(s.n)}</b><div class="tags">${tagsHTML(s)}</div></div><div class="r">${n>=0?`<b class="plus">월 +${man(n)}</b>`:`월 −${man(-n)}`}</div></button>`};
+const manR=(a,b)=>a===b?man(a):`${(Math.round(a/1000)/10).toLocaleString('ko-KR')}~${man(b)}`;
+const itemRow=s=>{const [a,b]=itPerRange(s);
+ const r=s.lend&&a?`<b class="plus">1건 +${manR(a,b)}</b><small>${isPre(s)?'검수 후 확정':'3일 대여 기준'}</small>`:`<span>보관료 월 ${man(itFee(s))}</span>`;
+ return `<button class="it" data-a="item" data-id="${esc(s.id)}">${art(s.a,'',s.img||'')}<div><b>${esc(s.n)}</b><div class="tags">${tagsHTML(s)}</div></div><div class="r">${r}</div></button>`};
 /* 보관 물품 상태 (이 기기에 저장) */
 const OVK='keepit_item_state';
 const readOv=()=>{try{return JSON.parse(localStorage.getItem(OVK)||'{}')}catch{return {}}};
-const saveOv=it=>{try{const o=readOv();o[it.id]={lend:it.lend,ret:it.ret||null,removed:!!it.removed};localStorage.setItem(OVK,JSON.stringify(o))}catch{}};
+const saveOv=it=>{try{const o=readOv();o[it.id]={lend:it.lend,size:it.size,ret:it.ret||null,retM:it.retM||null,chg:it.chg||null,removed:!!it.removed};localStorage.setItem(OVK,JSON.stringify(o))}catch{}};
 const applyOv=list=>{const o=readOv();return list.map(x=>o[x.id]?{...x,...o[x.id]}:x).filter(x=>!x.removed)};
 const selItem=()=>S.stored.find(x=>x.id===S.selItem);
+/* 맡긴 물건의 진행 상태: 수거 예정 → 수거 중 → 검수 중 → 보관 중 / 대여자 매칭 중 */
+const stageOf=s=>({'수거 예정':0,'수거 중':1,'검수 중':2}[s.st]??3);
+const stageLabels=s=>['수거 예정','수거 중','검수 중',s.lend?(s.rented?'대여 중':'대여자 매칭 중'):'보관 중'];
 SCR.item=()=>{
  const s=selItem();if(!s)return SCR.box();
- const n=stNet(s),pre=s.st==='수거 예정';
- const note=s.ret?`${fmt(s.ret)}에 문 앞으로 보내드려요. 보관료는 받는 날까지만 계산돼요.`:s.lend&&s.rented?`지금 빌려 간 분이 있어요. ${s.rented} 반납 검수가 끝나면 변경 내용이 적용돼요.`:pre?'기사님이 방문해 수거하면 검수 후 보관이 시작돼요.':s.lend?'검수를 마친 물건이라 대여 요청이 오면 바로 빌려드려요.':'대여 없이 안전하게 보관하고 있어요.';
+ const pre=isPre(s),stg=stageOf(s),checked=stg>=3&&s.grade;
+ const [pa,pb]=itPerRange(s),per=itPer(s),cost=itCost(s),be=beInfo(per,cost);
+ const note=s.ret?(s.retM==='self'?`${fmt(s.ret)}부터 ${STORE.n}에서 찾아가실 수 있어요. 보관료는 그날까지만 계산돼요.`:`${fmt(s.ret)}에 문 앞으로 보내드려요. 보관료는 받는 날까지만 계산돼요.`)
+  :s.lend&&s.rented?`지금 빌려 간 분이 있어요. ${fmt(s.rented)} 반납 검수가 끝나면 변경 내용이 적용돼요.`
+  :pre?'기사님이 방문해 수거하면 검수 후 보관이 시작돼요.'
+  :s.lend?'검수를 마친 물건이라 대여 요청이 오면 바로 빌려드려요.':'대여 없이 안전하게 보관하고 있어요.';
+ const chgCard=s.chg?`<div class="sec"><div class="alert"><b>검수 결과 크기가 ${esc(s.chg.to)}으로 확인됐어요</b><p>${esc(s.chg.why)}. 확인해 주시면 보관료가 월 ${won(PR.storage[s.chg.from])}에서 ${won(PR.storage[s.chg.to])}으로 바뀌어요.</p><div class="row"><button data-a="item-chg-ok">변경 확인</button><button data-a="item-ret">돌려받기</button></div></div></div>`:'';
+ const result=checked
+  ?`<div class="card"><div class="sh" style="margin-bottom:8px"><b style="font-size:14px">검수 결과</b><span>담당자 확정</span></div><div class="sum"><div><span>상태 등급</span><b>${esc(s.grade)}등급</b></div>${itVal(s)&&s.lend?`<div><span>확정 가액</span><b>${man(itVal(s))}</b></div><div><span>빌려줄 때마다</span><b class="plus">+${won(per)}</b></div>`:''}</div>${s.why?`<div class="note">${esc(s.why)}</div>`:''}</div>`
+  :`<div class="card"><div class="sh" style="margin-bottom:6px"><b style="font-size:14px">검수 결과</b><span>검수 전</span></div><p style="margin:0;font-size:13px;color:#47524D;line-height:1.55">입고하면 담당자가 사진과 실물을 비교해 상태 등급과 가액을 확정해요.${s.lend&&pa?` 지금 예상은 1건 <b class="plus">+${rng(pa,pb)}</b>이에요.`:''}</p></div>`;
+ const money=s.lend
+  ?`<div class="sum"><div><span>빌려줄 때마다 · 3일</span><b class="plus">+${rng(pa,pb)}</b></div><div><span>이번 달 대여 ${s.cnt||0}건</span><b class="plus">+${won(itInc(s))}</b></div><div><span>월 보관료${itProt(s)?' · 추가 보장':''}</span><b>${won(cost)}</b></div></div>${be?`<div class="note">월 ${be.n}건 빌려 나가면 보관료를 내고도 <b class="plus">+${won(be.gain)}</b> 남아요</div>`:''}`
+  :`<div class="sum"><div><span>월 보관료</span><b>${won(itFee(s))}</b></div></div><div class="note">${esc(note)}</div>`;
+ const logs=[...(s.insp||[]).map(x=>({d:x.d,b:x.t,t:x.x})),...(s.hist||[]).map(h=>({d:h.s,b:`대여 ${fmtS(dk(h.s))}~${fmtS(dk(h.e))}`,t:h.x,now:h.x==='대여 중'}))].sort((a,b)=>b.d-a.d);
+ const logCard=logs.length?`<div class="sec"><div class="sh"><b>검수 기록 · 대여 이력</b><span>사진은 입고·반납 때 남겨요</span></div><div class="card"><ul class="tl">${logs.map(l=>`<li class="${l.now?'on':''}"><i></i><div><b>${esc(l.b)}</b><small>${fmtS(dk(l.d))} · ${esc(l.t)}</small></div></li>`).join('')}</ul></div></div>`:'';
  return `<div class="scr">${top('보관 물품')}
  <div class="sec" style="margin-top:4px"><div class="row" style="gap:14px">${art(s.a,'',s.img||'').replace('class="art','style="width:76px;height:76px;flex:none;border-radius:14px" class="art')}<div><b style="font-size:17px;letter-spacing:-.3px">${esc(s.n)}</b><div class="row" style="gap:4px;margin-top:6px;flex-wrap:wrap">${tagsHTML(s)}</div></div></div></div>
- <div class="sec"><div class="card"><div class="sum"><div><span>대여 수익</span><b>${s.lend&&!s.ret?'+'+won(s.inc):'0원'}</b></div><div><span>보관료</span><b>−${won(s.fee)}</b></div><div class="t"><span>월 순수익</span><span>${n>=0?'+':'−'}${won(Math.abs(n))}</span></div></div><div class="note">${esc(note)}</div></div></div>
+ <div class="sec"><div class="card" style="padding:14px 10px">${stepsHTML(stageLabels(s),stg,'in-card',true)}</div></div>
+ ${chgCard}
+ <div class="sec">${result}</div>
+ <div class="sec"><div class="card">${money}${s.lend?`<div class="note">${esc(note)}</div>`:''}</div></div>
+ ${logCard}
  <div class="sec" style="margin-bottom:24px"><div class="menu">
-  ${s.ret?'':`<button data-a="item-lend">${s.lend?'대여 멈추기':'빌려주고 수익 받기'} <small>${s.lend?'보관만 하고 수익은 받지 않아요':`월 +${man(s.inc)} 예상`} ${I(IC.chev,'xs')}</small></button>`}
-  ${pre?`<button data-a="item-cancel">수거 취소하기 <small>방문 전이라 무료예요 ${I(IC.chev,'xs')}</small></button>`:s.ret?`<button data-a="item-ret-cancel">돌려받기 취소 <small>${fmt(s.ret)} 배송 예정 ${I(IC.chev,'xs')}</small></button>`:`<button data-a="item-ret">돌려받기 <small>집으로 배송해 드려요 ${I(IC.chev,'xs')}</small></button>`}
+  ${s.ret?'':`<button data-a="item-lend">${s.lend?'대여 멈추기':'빌려주고 수익 받기'} <small>${s.lend?'보관만 하고 수익은 받지 않아요':pa?`1건 +${rng(pa,pb)} 예상`:'검수 후 대여를 시작해요'} ${I(IC.chev,'xs')}</small></button>`}
+  ${pre?`<button data-a="item-cancel">수거 취소하기 <small>방문 전이라 무료예요 ${I(IC.chev,'xs')}</small></button>`:s.ret?`<button data-a="item-ret-cancel">돌려받기 취소 <small>${fmt(s.ret)} ${s.retM==='self'?'직접 찾기':'배송 예정'} ${I(IC.chev,'xs')}</small></button>`:`<button data-a="item-ret">돌려받기 <small>집으로 받거나 보관소에서 찾기 ${I(IC.chev,'xs')}</small></button>`}
  </div></div></div>`;
 };
+/* 돌려받기 가능한 첫 날: 대여 중이면 반납 후 검수(2일)가 끝난 다음 날부터, 일요일 제외 */
+const retMin=s=>{let d=s.lend&&s.rented?addD(parse(s.rented),2):addD(TODAY,2);if(d.getDay()===0)d=addD(d,1);return d};
 SCR.ret=()=>{
  const s=selItem(),r=S.ret;if(!s)return SCR.box();
+ const min=retMin(s),self=r.m==='self',shipF=PR.ship[s.size]||PR.ship['중형'];
+ const why=s.lend&&s.rented?`<div class="note" style="margin:0 0 10px">지금 대여 중이라 ${fmt(s.rented)} 반납 검수가 끝난 뒤, ${fmt(key(min))}부터 받을 수 있어요.</div>`:'';
  return `<div class="scr">${top('돌려받기')}
- <div class="copy"><h2>언제 받으실래요?</h2><p>${esc(s.n)}을 포장해서 문 앞까지 보내드려요. 일요일은 쉬어요.</p></div>
- <div class="sec" style="margin-top:0">${cal('rb','single',addD(TODAY,2),{s:r.date})}${r.date?`<div class="cnote"><span>받는 날</span><b>${fmt(r.date)}</b></div>`:''}</div>
- <div class="sec"><div class="sh"><b>받을 주소</b></div><button class="inp row" style="text-align:left;font-size:13.5px" data-a="ret-addr">${I(IC.pin,'sm')} ${esc(r.addr)}</button></div>
- <div class="sec" style="margin-bottom:20px"><div class="card"><div class="sum"><div><span>배송비</span><b>5,000원</b></div><div><span>보관료</span><b>받는 날까지 일할 계산</b></div></div>${s.lend&&s.rented?`<div class="note">지금 대여 중이라 ${s.rented} 반납 검수 후에 보내드려요.</div>`:''}</div></div>
- ${cta(r.date?`${fmt(r.date)}에 받기`:'받을 날짜를 골라 주세요',!!r.date,'','ret-submit')}</div>`;
+ <div class="copy"><h2>어떻게 받으실래요?</h2><p>${esc(josa(s.n,'을','를'))} ${self?'보관소에서 바로 꺼내 드려요.':'포장해서 문 앞까지 보내드려요.'} 일요일은 쉬어요.</p></div>
+ <div class="sec" style="margin-top:0"><div class="seg">${[['ship','집으로 배송',`${s.size==='대형'?'용달':'택배'} ${won(shipF)}`],['self','보관소에서 직접 찾기','무료']].map(m=>`<button style="height:54px" class="${r.m===m[0]?'on':''}" data-a="ret-m" data-v="${m[0]}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div></div>
+ <div class="sec">${why}${cal('rb','single',min,{s:r.date})}${r.date?`<div class="cnote"><span>${self?'찾는 날':'받는 날'}</span><b>${fmt(r.date)}</b></div>`:''}</div>
+ ${self?`<div class="sec"><div class="sh"><b>찾으러 갈 곳</b></div><div class="card">${storeHTML('신청번호를 말씀해 주시면 바로 꺼내 드려요')}</div></div>`
+ :`<div class="sec"><div class="sh"><b>받을 주소</b></div><button class="inp row" style="text-align:left;font-size:13.5px" data-a="ret-addr">${I(IC.pin,'sm')} ${esc(r.addr)}</button></div>`}
+ <div class="sec" style="margin-bottom:20px"><div class="card"><div class="sum"><div><span>${self?'직접 찾기':'배송비'}</span><b>${self?'무료':won(shipF)}</b></div><div><span>보관료</span><b>${self?'찾는':'받는'} 날까지 일할 계산</b></div></div></div></div>
+ ${cta(r.date?`${fmt(r.date)}에 ${self?'찾으러 가기':'받기'}`:'날짜를 골라 주세요',!!r.date,'','ret-submit')}</div>`;
 };
 
 SCR.apply=()=>{
- const it=S.item,netVal=net(),[rngMin,rngMax]=incomeRange();
- const canProceed=it.name.trim().length>0&&S.phase!=='scan'&&S.resultStatus!=='block';
+ const it=S.item,pr=perRange(),be=beNow(),pl=PLANS[S.plan]||PLANS.basic,lvl=dLvl(),dem=S.ai.demand||{};
+ const canProceed=canApply();
  let notice='';
  if(S.phase==='error'){
   notice=`<div class="sec" style="margin-top:12px"><div class="alert"><b>분석을 끝내지 못했어요</b><p>${esc(S.analyzeErr||'30초 안에 분석을 끝내지 못했어요.')}</p><div class="row"><button data-a="retry-analyze">다시 시도</button><button data-a="dismiss-alert">직접 입력할게요</button></div></div></div>`;
@@ -963,38 +1140,53 @@ SCR.apply=()=>{
   notice=`<div class="sec" style="margin-top:12px"><div class="alert"><b>보관할 수 없는 물품이에요 (${esc(btype)})</b><p>${esc(breason)}</p><div class="row"><button data-a="pick">다른 물건 올리기</button><button data-a="dismiss-alert">직접 입력할게요</button></div></div></div>`;
  }
 
- const revBlock=S.lend&&!S.aiFilled
-  ?`<div class="rev-card rev-empty">${S.phase==='scan'?'예상 수익을 계산하고 있어요':'사진을 올리면 빌려줬을 때 한 달에 얼마 남는지 계산해 드려요'}</div>`
-  :S.lend
+ const big=it.size==='대형';
+ const revBlock=!S.lend
   ?`<div class="rev-card">
-     <div class="rev-head">
-      <div class="rev-l"><span>월 예상 순수익</span><button class="rev-q" data-a="go" data-to="proof">수익 근거 ${I(IC.chev,'xs')}</button></div>
-      <div class="rev-val ${netVal>=0?'plus':''}" data-cu="apply-net" data-val="${Math.abs(netVal)}" data-pre="${netVal>=0?'+':'−'}" data-suf="원">${netVal>=0?'+':'−'}${won(Math.abs(netVal))}</div>
-     </div>
-     <div class="rev-box">
-      <div><span>예상 대여 수익</span><b>월 ${won(income())} (${man(rngMin)}~${man(rngMax)})</b></div>
-      <div><span>월 보관료 (${it.size})</span><b>−${won(fee())} · 자동 차감</b></div>
-     </div>
-    </div>`
-  :`<div class="rev-card">
      <div class="rev-head" style="margin-bottom:6px">
       <div class="rev-l"><span>월 보관료</span></div>
-      <div class="rev-val">−${won(fee())}</div>
+      <div class="rev-val">${won(fee())}</div>
      </div>
      <ul class="rev-notes" style="margin-top:0">
       <li>· 대여 없이 안전하게 보관만 해요</li>
-      <li>· 방문 수거비 10,000원이 첫 달에 함께 결제돼요</li>
+      <li>· 방문 수거비 ${won(PR.ship[it.size])}${big?' (용달 · 보관소에 직접 맡기면 무료)':''} · 첫 달에 함께 결제</li>
      </ul>
+    </div>`
+  :!S.aiFilled||!pr
+  ?`<div class="rev-card rev-empty">${S.phase==='scan'?'빌려줄 때마다 얼마 남는지 계산하고 있어요':'사진을 올리면 빌려줄 때마다 얼마 남는지 계산해 드려요'}</div>`
+  :`<div class="rev-card">
+     <div class="rev-head">
+      <div class="rev-l"><span>빌려줄 때마다</span><button class="rev-q" data-a="go" data-to="proof">계산 근거 ${I(IC.chev,'xs')}</button></div>
+      <div class="rev-val plus">+${rng(pr[0],pr[1])}</div>
+     </div>
+     <div class="rev-box">
+      <div><span>3일 대여 1건 · 내 몫 ${Math.round(pl.sh*100)}%</span><b>+${won(perMid())}</b></div>
+      <div><span>월 보관료 (${it.size})${prot()?' + 추가 보장':''}</span><b>${won(fee()+prot())}</b></div>
+      ${be?`<div><span>월 ${be.n}건 빌려 나가면</span><b class="plus">+${won(be.gain)} 남아요</b></div>`:''}
+     </div>
+     <div class="dem-l"><span class="tag ${lvl==='높음'?'g':lvl==='낮음'?'ed':''}">수요 ${lvl}</span><span>${esc(dem.reason||'')}</span></div>
+     <ul class="rev-notes">${vRange()&&minHit(vRange()[0],lvl,npNow(),S.item.cat)?`<li>· 가액이 낮아도 3일 대여료는 최소 ${won(PR.minRent)}으로 받아요</li>`:''}${vRange()&&capHit(vRange()[1],lvl,npNow(),S.item.cat)?`<li>· 렌탈샵보다 싸게 빌려주도록 가격 상한을 둬요</li>`:''}<li>· 가액과 수익은 입고 검수 후 확정돼요</li></ul>
     </div>`;
+ /* 대여 플랜 · 파손 보장 (박준영 수정 요청: 보장은 기본 선택 없음, 두 버튼 같은 크기) */
+ const planBlock=S.lend?`<div class="fl2" style="margin-top:2px">대여 플랜</div>
+  <div class="plans">${Object.entries(PLANS).map(([k,p])=>`<button class="plan ${S.plan===k?'on':''}" data-a="plan" data-v="${k}" aria-pressed="${S.plan===k}"><b>${p.n}</b><em>내 몫 ${Math.round(p.sh*100)}%</em><small>파손 시 내 부담<br>${p.risk}</small></button>`).join('')}</div>
+  ${S.plan==='safe'?`<div class="pinc">${I(IC.shield,'sm')} 대여 중 파손·분실 보장이 포함돼 있어요</div>`
+  :`<div class="fl2">파손·분실 보장</div><div class="pchoice">
+    <button class="${S.prot==='plus'?'on':''}" data-a="prot" data-v="plus" aria-pressed="${S.prot==='plus'}"><b>추가 보장 받기</b><span>월 ${vMid()?won(protFee(vMid())):'가액의 0.5%'}</span><small>검수 확정 가액 전액 보상</small></button>
+    <button class="${S.prot==='basic'?'on':''}" data-a="prot" data-v="basic" aria-pressed="${S.prot==='basic'}"><b>기본 보장으로 맡기기</b><span>추가 비용 없음</span><small>감가 후 시가 50만원 한도</small></button>
+   </div>`}
+  <div style="height:12px"></div>`:'';
 
- const footerHint=S.aiFilled?`${I(IC.info,'xs')} AI로 작성된 내용은 입고 검수 후 최종 확정돼요`:'';
+ const footerHint=needProt()&&!S.prot&&it.name.trim()?`${I(IC.info,'xs')} 파손·분실 보장을 골라 주세요`:S.aiFilled?`${I(IC.info,'xs')} AI로 작성된 내용은 입고 검수 후 최종 확정돼요`:'';
 
  return `<div class="scr">${top('보관 신청')}
- <div class="pstrip" style="margin-top:6px">
+ ${stepsHTML(APPLY_STEPS,0)}
+ <div class="pstrip" style="margin-top:12px">
   ${S.photos.length<3?`<label class="padd" for="file">${I(IC.cam)}<span>${S.photos.length}/3</span></label>`:''}
   ${S.photos.map((p,i)=>`<div class="pthumb"><img src="${esc(p.previewUrl)}" alt="" draggable="false">${i===0?'<span class="rep">대표사진</span>':''}<button class="pdel" data-a="rm-photo" data-i="${i}" aria-label="사진 삭제">${I(IC.x,'xs')}</button></div>`).join('')}
   ${S.photos.length===0?`<button class="ex-pill" data-a="example">예시 사진으로 해보기</button>`:''}
  </div>
+ ${S.photos.length<3?`<div class="pguide">${['정면','옆·뒷면','흠집·라벨'].map((t,i)=>`<span class="${S.photos.length>i?'on':''}"><i>${i+1}</i>${t}</span>`).join('')}<small>3장을 한 번에 고르면 한 번만 분석해요</small></div>`:''}
  ${notice}
  <div class="sec">
   <div class="fl">물품명</div>
@@ -1011,6 +1203,7 @@ SCR.apply=()=>{
    <button class="${S.lend?'on':''}" data-a="lend" data-v="1">빌려주고 수익 받기</button>
    <button class="${S.lend?'':'on'}" data-a="lend" data-v="0">보관만 하기</button>
   </div>
+  ${planBlock}
   ${revBlock}
  </div>
  <div class="sec" style="margin-bottom:20px">
@@ -1026,7 +1219,6 @@ SCR.apply=()=>{
    <div class="opt-row">
     <div class="row" style="justify-content:space-between">
      <span class="ol">보관 기간</span>
-     ${S.lend&&S.aiFilled?`<span class="or">${S.period}개월 예상 ${netVal>=0?'+':'−'}${won(Math.abs(netVal)*S.period)}</span>`:''}
     </div>
     <div class="seg">${[1,3,6,12].map(p=>`<button class="${S.period===p?'on':''}" data-a="period" data-v="${p}">${p}개월</button>`).join('')}</div>
    </div>
@@ -1042,52 +1234,68 @@ SCR.proof=()=>{
   '보통':{h:'꾸준히 대여 문의가 있어요',ppl:'12명',delta:'지난달보다 +2명',first:'4.5일',days:'4.2일',top:42000,avg:26000,low:11000},
   '낮음':{h:'계절·시기별로 찾는 편이에요',ppl:'4명',delta:'최근 30일 기준',first:'9.1일',days:'1.8일',top:24000,avg:14000,low:6000}
  }[lvl]||{h:'지금 찾는 사람이 많아요',ppl:'23명',delta:'지난달보다 +6명',first:'2.3일',days:'6.4일',top:62000,avg:41000,low:18000};
- const mx=Math.max(preset.top,income(),10000);
- return `<div class="scr">${top('수익 근거')}
+ const lv=dLvl(),k=PR.dem[lv],r=vRange(),pl=PLANS[S.plan]||PLANS.basic,pr=perRange();
+ const np=npNow(),ct=S.item.cat,r3=r?[rent3(r[0],lv,np,ct),rent3(r[1],lv,np,ct)]:null,capOn=r&&capHit(r[1],lv,np,ct),
+  raw3=r?[Math.max(PR.minRent,rawRent3(r[0],lv)),Math.max(PR.minRent,rawRent3(r[1],lv))]:null;
+ return `<div class="scr">${top('계산 근거')}
  <div class="copy"><h2>${esc(S.item.cat)} 용품은<br>${preset.h}</h2><p>성동구 근처 · 최근 30일 기준</p></div>
- <div class="sec" style="margin-top:0"><div class="st2"><div class="card"><small>이 물건을 찾는 사람</small><b>${preset.ppl}</b><small class="plus">${preset.delta}</small></div><div class="card"><small>입고 후 첫 대여까지</small><b>${preset.first}</b><small>평균</small></div><div class="card"><small>월 평균 대여일수</small><b>${preset.days}</b><small>비슷한 상품</small></div><div class="card"><small>대여 후 만족도</small><b>4.8점</b><small>리뷰 126개</small></div></div></div>
- <div class="sec"><div class="sh"><b>비슷한 상품 보관자 월 수익</b><span>보관료 차감 전</span></div><div class="card bars">${[['상위 10%',preset.top],['평균',preset.avg],['내 예상',income(),1],['하위 30%',preset.low]].map(b=>`<div class="bar ${b[2]?'me':''}"><span>${b[0]}</span><i style="width:${Math.min(100,Math.max(8,Math.round(b[1]/mx*100)))}%"></i><em>${man(b[1])}</em></div>`).join('')}</div></div>
+ <div class="sec" style="margin-top:0"><div class="st2"><div class="card"><small>이 물건을 찾는 사람</small><b>${preset.ppl}</b><small class="plus">${preset.delta}</small></div><div class="card"><small>입고 후 첫 대여까지</small><b>${preset.first}</b><small>평균</small></div></div></div>
+ ${r&&pr?`<div class="sec"><div class="sh"><b>1건 수익은 이렇게 계산해요</b><span>3일 대여 기준</span></div><div class="card"><div class="sum">
+  <div><span>예상 가액 · 중고 시세</span><b>${manR(r[0],r[1])}</b></div>
+  <div><span>3일 대여료 · 가액의 8%${k!==1?` × 수요 ${k}`:''} · 최소 2만원</span><b>${capOn?rng(raw3[0],raw3[1]):rng(r3[0],r3[1])}</b></div>
+  ${capOn?`<div><span>상한 적용 · 빌리는 분 3일 가격 ≤ ${capBase(np,ct)===capBase(0,ct)?`${esc(ct)} ${won(PR.capAbs[ct])}`:`신품가 ${man(np)}의 ${Math.round(capPctOf(ct)*100)}%`}</span><b>${rng(r3[0],r3[1])}</b></div>`:''}
+  <div><span>${pl.n} 플랜 · 내 몫</span><b>${Math.round(pl.sh*100)}%</b></div>
+  <div class="t"><span>빌려줄 때마다</span><span>+${rng(pr[0],pr[1])}</span></div>
+ </div><div class="note">대여 1건마다 검수·세척·포장 비용이 들어서, 가액이 낮아도 3일 대여료는 최소 2만원이에요. 렌탈샵보다 싸게 빌려주도록 빌리는 분이 내는 3일 가격은 신품가의 4%(전자기기 2%, 캠핑은 최대 6만원)를 넘지 않아요. 최소 2만원이 상한보다 우선이에요. 빌리는 분에게는 수수료 10%를 더한 가격으로 보여요. 가액은 검수 등급에 따라 시세 범위 안에서 확정돼요 (A 상단 · B 중간 · C 하단).</div></div></div>`:''}
  <div class="sec" style="margin-bottom:8px"><div class="sh"><b>최근 3개월 대여 문의</b><span>주별 건수</span></div><div class="card"><svg class="spark" id="spark" viewBox="0 0 320 96" preserveAspectRatio="none"></svg><div class="row" style="justify-content:space-between;font-size:11px;color:var(--mut)"><span>9월</span><span>10월</span><span>11월</span><span>12월</span></div></div></div>
  ${cta('확인했어요',true,'','back')}</div>`;
 };
 
+const pkSelf=()=>S.item.size==='대형'&&S.pk.m==='self';
 SCR.pickup=()=>{
- const p=S.pk,ok=p.date&&p.addr&&p.addr2.trim();
+ const p=S.pk,big=S.item.size==='대형',self=pkSelf(),ok=p.date&&(self||(p.addr&&p.addr2.trim()));
  return `<div class="scr">${top('수거 예약')}
- <div class="copy"><h2>언제 가지러<br>갈까요?</h2><p>기사님이 문 앞에서 직접 받아 가요. 일요일은 쉬어요.</p></div>
- <div class="sec" style="margin-top:0">${cal('pk','single',addD(TODAY,1),{s:p.date})}
+ ${stepsHTML(APPLY_STEPS,1)}
+ <div class="copy"><h2>${self?'언제 맡기러<br>오실래요?':'언제 가지러<br>갈까요?'}</h2><p>${self?`${STORE.n}에 가져오시면 바로 입고해요. 일요일은 쉬어요.`:`기사님이 문 앞에서 직접 받아 가요. 수거비는 ${big?'용달':'택배'} 실비 ${won(pickFee())}이에요. 일요일은 쉬어요.`}</p></div>
+ ${big?`<div class="sec" style="margin-top:0"><div class="seg">${[['visit','용달 방문 수거',won(PR.ship['대형'])],['self','보관소에 직접 맡기기','무료']].map(m=>`<button style="height:54px" class="${p.m===m[0]?'on':''}" data-a="pk-m" data-v="${m[0]}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div></div>`:''}
+ <div class="sec" ${big?'':'style="margin-top:0"'}>${cal('pk','single',addD(TODAY,1),{s:p.date})}
  ${p.date?`<div class="cnote"><span>선택한 날</span><b>${fmt(p.date)}</b></div>`:''}</div>
- <div class="sec"><div class="sh"><b>수거 주소</b></div>
+ ${self?`<div class="sec"><div class="sh"><b>맡기러 갈 곳</b></div><div class="card">${storeHTML('신청번호를 말씀해 주시면 바로 받아 드려요')}</div></div>`
+ :`<div class="sec"><div class="sh"><b>수거 주소</b></div>
   <button class="inp row" style="text-align:left;color:${p.addr?'var(--ch)':'#A4ADA8'}" data-a="addr">${I(IC.pin,'sm')} ${p.addr?esc(p.addr):'도로명, 건물명으로 검색'}</button>
   <input class="inp" style="margin-top:8px" data-m="addr2" value="${esc(p.addr2)}" placeholder="상세 주소 (동, 호수)" aria-label="상세 주소">
-  <input class="inp" style="margin-top:8px" data-m="memo" value="${esc(p.memo)}" placeholder="기사님께 요청사항 (선택)" aria-label="요청사항"></div>
+  <input class="inp" style="margin-top:8px" data-m="memo" value="${esc(p.memo)}" placeholder="기사님께 요청사항 (선택)" aria-label="요청사항"></div>`}
  ${cta('다음: 신청 내용 확인',ok,'','go-confirm')}</div>`};
 
 SCR.confirm=()=>{
- const p=S.pk,payNow=S.lend?0:fee()+10000,netVal=net();
+ const p=S.pk,pf=pickFee(),self=pkSelf(),payNow=S.lend?pf:fee()+pf;
+ const pl=PLANS[S.plan]||PLANS.basic,pr=perRange(),be=beNow(),pt=prot();
+ const protTxt=S.plan==='safe'?'보장 포함':S.prot==='plus'?`추가 보장 · 월 ${won(pt)}`:'기본 보장 · 50만원 한도';
  const thumbUrl=S.photos[0]?.previewUrl||'';
  return `<div class="scr">${top('신청 확인')}
- <div class="copy"><h2>${S.lend?'오늘 낼 돈은<br>0원이에요':'신청 내용을<br>확인해 주세요'}</h2><p>${S.lend?'보관료는 매달 대여 수익에서 빠져요.':'결제가 끝나면 수거 예약이 확정돼요.'}</p></div>
+ ${stepsHTML(APPLY_STEPS,2)}
+ <div class="copy"><h2>${S.lend?(payNow?`오늘 낼 돈은<br>수거비 ${won(payNow)}이에요`:'오늘 낼 돈은<br>0원이에요'):'신청 내용을<br>확인해 주세요'}</h2><p>${S.lend?'보관료는 매달 대여 수익에서 먼저 빠져요.':'결제가 끝나면 수거 예약이 확정돼요.'}</p></div>
  <div class="sec" style="margin-top:0"><div class="card"><div class="row" style="gap:12px">${art(catToArt(S.item.cat),'',thumbUrl).replace('class="art','style="width:58px;height:58px;flex:none;border-radius:14px" class="art')}<div><b>${esc(S.item.name)}</b><div style="font-size:12px;color:var(--mut)">${S.item.size} · ${S.period}개월 보관</div><div class="row" style="gap:4px;margin-top:3px">${S.lend?'<span class="tag g">대여 허용</span>':'<span class="tag ed">보관만</span>'}</div></div></div>
- <div class="sum" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)"><div><span>수거</span><b>${fmt(p.date)}</b></div><div><span>주소</span><b style="text-align:right">${esc(p.addr)}<br>${esc(p.addr2)}</b></div></div></div></div>
+ <div class="sum" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">${self?`<div><span>맡기는 날</span><b>${fmt(p.date)}</b></div><div><span>장소</span><b>${STORE.n}</b></div>`:`<div><span>수거</span><b>${fmt(p.date)}</b></div><div><span>주소</span><b style="text-align:right">${esc(p.addr)}<br>${esc(p.addr2)}</b></div>`}</div></div></div>
  <div class="sec"><div class="sh"><b>${S.lend?'매달 이렇게 정산돼요':'결제 금액'}</b></div><div class="card">
- ${S.lend?`<div class="sum"><div><span>예상 대여 수익</span><b class="plus">+${won(income())}</b></div><div><span>보관료 (${S.item.size})</span><b>−${won(fee())}</b></div><div class="t"><span>예상 순수익</span><span data-cu="confirm-net" data-val="${Math.abs(netVal)}" data-pre="${netVal>=0?'+':'−'}" data-suf="원 / 월">${netVal>=0?'+':'−'}${won(Math.abs(netVal))} / 월</span></div></div>
-  <div class="note">수익이 보관료보다 적은 달은 차액만 등록한 카드로 결제돼요. 방문 수거비 <s>10,000원</s> 무료.</div>`
- :`<div class="sum"><div><span>첫 달 보관료</span><b>${won(fee())}</b></div><div><span>방문 수거비</span><b>10,000원</b></div><div class="t"><span>오늘 결제</span><span>${won(payNow)}</span></div></div>`}</div></div>
+ ${S.lend?`<div class="sum"><div><span>대여 플랜</span><b>${pl.n} · 내 몫 ${Math.round(pl.sh*100)}%</b></div><div><span>파손·분실 보장</span><b>${protTxt}</b></div><div><span>빌려줄 때마다 · 3일</span><b class="plus">${pr?'+'+rng(pr[0],pr[1]):'검수 후 확정'}</b></div><div><span>월 보관료 (${S.item.size})${pt?' + 보장료':''}</span><b>${won(fee()+pt)}</b></div>${be?`<div class="t"><span>월 ${be.n}건 빌려 나가면</span><span>+${won(be.gain)}</span></div>`:''}</div>
+  <div class="note">대여 수익에서 보관료가 먼저 빠지고, 남은 금액은 매달 10일에 입금돼요. ${self?'직접 맡기기라 수거비는 없어요.':`방문 수거비 ${won(pf)}만 오늘 결제돼요.`}</div>`
+ :`<div class="sum"><div><span>첫 달 보관료</span><b>${won(fee())}</b></div><div><span>${self?'직접 맡기기':'방문 수거비'}</span><b>${self?'무료':won(pf)}</b></div><div class="t"><span>오늘 결제</span><span>${won(payNow)}</span></div></div>`}</div></div>
+ <div class="sec"><button class="linkrow" data-a="comp">${I(IC.shield,'sm')} 파손·분실 보상 기준<span>자세히 ${I(IC.chev,'xs')}</span></button></div>
  <div class="sec"><div class="sh"><b>${S.lend?'수익 받을 곳 · 차액 결제 카드':'결제 수단'}</b></div><div class="pm">
   ${S.lend?`<button class="on" data-a="noop"><i style="background:#FFE600;color:#191600">${I(IC.bank,'sm')}</i><span>카카오뱅크 3333-**-1234<small>수익은 매달 10일에 입금돼요</small></span></button>`:''}
   ${[['card','신한카드 ****1234','#1F4FA0','#fff',IC.card],['kakao','카카오페이','#FFE600','#191600',IC.wallet],['naver','네이버페이','#03C75A','#fff',IC.wallet]].map(m=>`<button class="${S.sPay===m[0]?'on':''}" data-a="spay" data-v="${m[0]}"><i style="background:${m[2]};color:${m[3]}">${I(m[4],'sm')}</i><span>${m[1]}<small>${m[0]==='card'?'등록된 카드':'간편결제'}</small></span></button>`).join('')}</div></div>
  <div class="sec"><button class="agree ${S.sAgree?'on':''}" data-a="sagree"><i class="ck"></i><span><b>보관·대여 약관과 정산 방식에 동의해요</b><small>대여 전후 검수, 파손 시 보상 기준, 월 정산 방식</small></span></button></div>
- ${cta(S.lend?'0원으로 보관 신청하기':`${won(payNow)} 결제하기`,S.sAgree,'','submit')}</div>`};
+ ${cta(S.lend?(payNow?`${won(payNow)} 결제하고 신청하기`:'0원으로 보관 신청하기'):`${won(payNow)} 결제하기`,S.sAgree,'','submit')}</div>`};
 
-SCR.sdone=()=>{const netVal=net();return `<div class="scr"><div class="done"><div class="ok">${I(IC.chk)}</div><h2>보관 신청이<br>접수되었어요!</h2><p>${fmt(S.pk.date)}에 기사님이 방문해요.</p>
- <div class="card" style="text-align:left"><ul class="tl"><li class="on"><i></i><div><b>신청 완료</b><small>방금</small></div></li><li><i></i><div><b>방문 수거</b><small>${fmt(S.pk.date)}</small></div></li><li><i></i><div><b>입고 검수 · 상태 확정</b><small>담당자가 실물 확인 후 최종 확정해요</small></div></li>${S.lend?`<li><i></i><div><b>대여 게시글 공개</b><small>검수가 끝나면 바로</small></div></li><li><i></i><div><b>첫 정산</b><small>다음 달 10일 · 예상 ${netVal>=0?'+':'−'}${won(Math.abs(netVal))}</small></div></li>`:''}</ul></div></div>
+SCR.sdone=()=>{const self=pkSelf(),pr=perRange();return `<div class="scr"><div style="padding-top:calc(14px + env(safe-area-inset-top,0px))">${stepsHTML(APPLY_STEPS,4)}</div><div class="done" style="padding-top:24px"><div class="ok">${I(IC.chk)}</div><h2>보관 신청이<br>접수되었어요!</h2><p>${self?`${fmt(S.pk.date)}에 ${STORE.n}로 가져와 주세요.`:`${fmt(S.pk.date)}에 기사님이 방문해요.`}</p>
+ <div class="card" style="text-align:left"><ul class="tl"><li class="on"><i></i><div><b>신청 완료</b><small>방금</small></div></li><li><i></i><div><b>${self?'보관소에 맡기기':'방문 수거'}</b><small>${fmt(S.pk.date)}${self?` · ${STORE.n}`:''}</small></div></li><li><i></i><div><b>입고 검수 · 상태 확정</b><small>담당자가 실물 확인 후 등급과 가액을 확정해요</small></div></li>${S.lend?`<li><i></i><div><b>대여 게시글 공개</b><small>검수가 끝나면 바로</small></div></li><li><i></i><div><b>대여 정산</b><small>빌려 나갈 때마다 ${pr?'1건 +'+rng(pr[0],pr[1]):'검수 후 확정된 금액'} · 매달 10일 입금</small></div></li>`:''}</ul></div></div>
  <div class="cta"><button class="btn" data-a="tab" data-to="box">내 보관함 보기</button><button class="btn ghost" style="margin-top:8px" data-a="tab" data-to="home">홈으로</button></div></div>`};
 
-SCR.box=()=>`<div class="scr">${top('내 보관함',S.stack.length>1)}
- <div class="copy"><h2>맡긴 물건이<br>돈을 벌고 있어요</h2></div>
- <div class="sec" style="margin-top:0"><div class="st2"><div class="card"><small>이번 달 대여 수익</small><b class="plus">41,200원</b></div><div class="card"><small>이번 달 보관료</small><b>24,000원</b></div></div></div>
- <div class="sec" style="margin-bottom:24px"><div class="sh"><b>보관 중 ${S.stored.length}개</b><span>월 순수익 기준</span></div><div>${S.stored.map(itemRow).join('')}</div></div></div>`;
+SCR.box=()=>{const T=monthTot(),renting=S.stored.some(s=>s.lend&&s.rented&&!s.ret);return `<div class="scr">${top('내 보관함',S.stack.length>1)}
+ <div class="copy"><h2>${renting?'맡긴 물건이<br>돈을 벌고 있어요':'맡긴 물건을<br>안전하게 보관 중이에요'}</h2></div>
+ <div class="sec" style="margin-top:0"><div class="st2"><div class="card"><small>이번 달 대여 수익 · ${T.cnt}건</small><b class="plus">${won(T.inc)}</b></div><div class="card"><small>이번 달 보관료</small><b>${won(T.cost)}</b></div></div></div>
+ <div class="sec" style="margin-bottom:24px"><div class="sh"><b>보관 중 ${S.stored.length}개</b><span>대여 1건 수익 기준</span></div><div>${S.stored.map(itemRow).join('')}</div></div></div>`};
 
 SCR.rent=()=>{
  const cats=['전체','캠핑','여행','전자기기'];const list=Object.entries(P).filter(([k,p])=>S.filter==='전체'||p.c===S.filter);
@@ -1095,7 +1303,7 @@ SCR.rent=()=>{
  <div class="sec" style="margin-top:4px"><button class="search" data-a="go" data-to="chat">${I(IC.srch,'sm')} 어떤 물건이 필요하세요?</button></div>
  <div class="sec" style="margin-top:12px"><button class="aiban" data-a="go" data-to="chat"><span class="spk">${I(IC.srch)}</span><span><b>어디 가세요? 상황만 말해 주세요</b><small>필요한 물건을 골라 한 번에 빌려드려요</small></span></button></div>
  <div class="sec"><div class="chips" style="margin-bottom:12px">${cats.map(c=>`<button class="chip ${S.filter===c?'on':''}" data-a="filter" data-v="${c}">${c}</button>`).join('')}</div>
- <div class="prods" style="margin-bottom:24px">${list.map(([k,p])=>`<button class="prod" data-a="detail" data-k="${k}">${art(p.a)}<div class="i"><b>${esc(p.n)}</b><div class="pr">${won(p.p)}<small> /일</small></div><div class="meta">${I(IC.star,'xs fill')} ${p.r} · 리뷰 ${p.rc}</div></div></button>`).join('')}</div></div></div>`};
+ <div class="prods" style="margin-bottom:24px">${list.map(([k,p])=>`<button class="prod" data-a="detail" data-k="${k}">${art(p.a)}<div class="i"><b>${esc(p.n)}</b><div class="pr">${won(p.s3+(p.sz==='대형'?0:shipOf(p)*2))}<small> /3일</small></div><div class="meta">${I(IC.star,'xs fill')} ${p.r} · ${p.sz==='대형'?'보관소 수령':'택배 왕복 포함'}</div></div></button>`).join('')}</div></div></div>`};
 
 SCR.chat=()=>{
  const busySkel=`<div class="msg a" style="width:72%"><div class="sk sk-line md" style="margin-bottom:7px"></div><div class="sk sk-line sm"></div></div>
@@ -1106,38 +1314,54 @@ SCR.chat=()=>{
  <form class="composer" id="composer"><input id="msg" placeholder="상황을 자유롭게 말해 주세요" aria-label="메시지" autocomplete="off"><button aria-label="보내기">${I(IC.arr)}</button></form></div>`;
 };
 
-SCR.detail=()=>{const k=S.detail,p=P[k];return `<div class="scr"><div class="dh">${art(p.a)}${top('',true,`<button class="icb" data-a="share" aria-label="공유" style="justify-self:end">${I(IC.share)}</button>`)}</div>
- <div class="dinfo"><span class="tag">${esc(p.c)}</span><h2>${esc(p.n)}</h2><div class="price">${won(p.p)} <small>/ 1일 · 보증금 ${won(p.dep)}</small></div>
- <div class="owner"><i>${esc(p.ow)}</i><div><b>${esc(p.ow)}** 님의 물건</b><br><span style="color:var(--mut)">키빗 보관소에서 검수 후 발송</span></div><span class="tag" style="margin-left:auto">키빗 검수</span></div></div>
+SCR.detail=()=>{const k=S.detail,p=P[k],s2=shipOf(p)*2,t3=p.s3,big=p.sz==='대형';return `<div class="scr"><div class="dh">${art(p.a)}${top('',true,`<button class="icb" data-a="share" aria-label="공유" style="justify-self:end">${I(IC.share)}</button>`)}</div>
+ <div class="dinfo"><span class="tag">${esc(p.c)}</span><h2>${esc(p.n)}</h2><div class="price">${big?won(t3):won(t3+s2)} <small>/ 3일${big?' · 보관소 수령':' · 택배 왕복 포함'}</small></div>
+ ${big?'':`<div class="pnote">보관소에서 직접 받고 반납하면 ${won(t3)} (−${won(s2)})</div>`}
+ <div style="font-size:12px;color:var(--mut);margin-top:3px">최소 대여료 ${won(minShow)} · 보증금 ${won(PR.deposit)} (반납 검수 후 환불)</div>
+ <div class="owner"><i>${esc(p.ow)}</i><div><b>${esc(p.ow)}** 님의 물건</b><br><span style="color:var(--mut)">${STORE.n}에 보관 중</span></div><span class="tag" style="margin-left:auto">키빗 검수</span></div></div>
  <div class="sec"><div class="card"><div class="sh" style="margin-bottom:6px"><b style="font-size:14px">상품 설명</b></div><p style="margin:0;font-size:13.5px;color:#47524D;line-height:1.65">${esc(p.d)}</p></div></div>
- <div class="sec"><div class="card"><dl class="kv"><dt>상태</dt><dd>${esc(p.st)}</dd><dt>구성품</dt><dd>${esc(p.inc)}</dd><dt>배송</dt><dd>빠른 배송 3,000원 · 당일 퀵 15,000원</dd></dl></div></div>
+ <div class="sec"><div class="card"><dl class="kv"><dt>상태</dt><dd>${esc(p.st)}</dd><dt>구성품</dt><dd>${esc(p.inc)}</dd><dt>크기</dt><dd>${esc(p.sz)}</dd><dt>기간별 대여료</dt><dd>${[1,3,7,14].map(d=>`${d}일 ${won(showFor(p,d))}`).join(' · ')}<br><small style="color:var(--mut)">3일 넘으면 하루 요금이 내려가요</small></dd><dt>받는 방법</dt><dd>${big?'보관소 직접 수령·반납만 가능해요':`택배 왕복 ${won(s2)} 포함 · 보관소에서 직접 받으면 빠져요`}</dd></dl></div></div>
  <div class="sec"><div class="sh"><b style="display:inline-flex;align-items:center;gap:5px">후기 <span style="color:var(--gold);display:inline-flex">${I(IC.star,'sm fill')}</span> ${p.r}</b><span>${p.rc}개</span></div><div class="card" style="padding:4px 16px"><div class="rv"><div class="rv-head"><b>캠린이**</b> ${starsHTML(5)}</div><p>사진보다 상태가 더 좋았어요. 세척까지 돼서 바로 썼어요.</p></div><div class="rv"><div class="rv-head"><b>주말러**</b> ${starsHTML(4)}</div><p>반납도 문 앞에서 가져가서 편했어요.</p></div></div></div>
  ${cta('대여 기간 선택하기',true,'','rent-one')}</div>`};
 
+const rentCalc=()=>{const R=S.rent,items=R.items.map(k=>P[k]).filter(Boolean),days=R.s&&R.e?diff(R.s,R.e):0;
+ const ship1=items.reduce((a,p)=>a+shipOf(p),0),hasL=items.some(p=>p.sz==='대형');
+ const parcelOk=days!==1&&!hasL,recv=parcelOk?R.recv:'store',retn=parcelOk?R.retn:'store';
+ /* 물건마다 최소 대여료 2만원(수수료 포함 22,000원)을 적용 */
+ const rentFee=days?items.reduce((a,p)=>a+showFor(p,days),0):0,rentBase=days?items.reduce((a,p)=>a+baseFor(p,days),0):0;
+ const minItems=days?items.filter(p=>baseFor(p,days)===PR.minRent):[],longDisc=days>3?items.reduce((a,p)=>a+flatFor(p,days)-showFor(p,days),0):0;
+ const base=rentFee+ship1*2,discR=recv==='store'?ship1:0,discT=retn==='store'?ship1:0,dep=items.length?PR.deposit:0;
+ return {R,items,days,ship1,hasL,parcelOk,recv,retn,rentFee,minItems,longDisc,base,discR,discT,dep,tot:base-discR-discT+dep,svc:rentFee-rentBase}};
 SCR.checkout=()=>{
- const R=S.rent,items=R.items.map(k=>P[k]).filter(Boolean),days=R.s&&R.e?diff(R.s,R.e):0;
- const per=items.reduce((a,p)=>a+p.p,0),dep=items.reduce((a,p)=>a+p.dep,0),ship=R.ship==='fast'?3000:15000,rentFee=per*days,svc=Math.round(rentFee*.05/100)*100,tot=rentFee+dep+ship+svc;
- const arrive=R.s?(R.ship==='fast'?fmt(key(addD(parse(R.s),-1)))+' 도착':fmt(R.s)+' 저녁 도착'):'';
+ const C=rentCalc(),{R,items,days,parcelOk,recv,retn,rentFee,base,discR,discT,dep,tot}=C;
+ const isMin=p=>C.minItems.includes(p);
+ const lockWhy=C.hasL?'대형 물품은 보관소에서만 주고받을 수 있어요':'1일 대여는 보관소에서만 주고받을 수 있어요';
  const ok=days>0&&R.agree;
+ const seg=(a,cur,opts)=>`<div class="seg">${opts.map(o=>`<button style="height:54px" class="${cur===o[0]?'on':''}" data-a="${a}" data-v="${o[0]}"${o[3]?' disabled':''}>${o[1]}<small>${o[2]}</small></button>`).join('')}</div>`;
+ const recvTxt=R.s?(recv==='store'?`${fmt(R.s)}부터 방문 수령`:`${fmt(key(addD(parse(R.s),-1)))} 도착`):'';
  return `<div class="scr">${top('주문·결제')}
- <div class="sec" style="margin-top:4px"><div class="sh"><b>빌릴 물건 ${items.length}개</b><span>1일 ${won(per)}</span></div><div class="card" style="padding:8px 12px">${R.items.filter(k=>P[k]).map(k=>`<div class="row" style="padding:6px 0;gap:10px">${art(P[k].a).replace('class="art','style="width:48px;height:48px;flex:none;border-radius:12px" class="art')}<div style="flex:1"><b style="font-size:13.5px">${esc(P[k].n)}</b><div style="font-size:12px;color:var(--mut)">${won(P[k].p)} / 일</div></div>${R.items.length>1?`<button class="icb" data-a="rm" data-k="${k}" aria-label="빼기">${I(IC.x,'sm')}</button>`:''}</div>`).join('')}</div></div>
+ <div class="sec" style="margin-top:4px"><div class="sh"><b>빌릴 물건 ${items.length}개</b><span>${days?`${days}일 ${won(rentFee)}`:`3일 ${won(items.reduce((a,p)=>a+p.s3,0))}`}</span></div><div class="card" style="padding:8px 12px">${R.items.filter(k=>P[k]).map(k=>`<div class="row" style="padding:6px 0;gap:10px">${art(P[k].a).replace('class="art','style="width:48px;height:48px;flex:none;border-radius:12px" class="art')}<div style="flex:1"><b style="font-size:13.5px">${esc(P[k].n)}</b><div style="font-size:12px;color:var(--mut)">${days?`${days}일 ${won(showFor(P[k],days))}${isMin(P[k])?' · 최소 대여료':''}`:`3일 ${won(P[k].s3)}`}</div></div>${R.items.length>1?`<button class="icb" data-a="rm" data-k="${k}" aria-label="빼기">${I(IC.x,'sm')}</button>`:''}</div>`).join('')}</div></div>
  <div class="sec"><div class="sh"><b>대여 기간</b><span>${R.s&&!R.e?'반납일을 골라 주세요':'받는 날과 반납일을 골라 주세요'}</span></div>${cal('rt','range',addD(TODAY,1),{s:R.s,e:R.e})}
  ${days?`<div class="cnote"><span>${fmt(R.s)} → ${fmt(R.e)}</span><b>${days}박 ${days+1}일 · ${days}일 요금</b></div>`:''}</div>
- <div class="sec"><div class="sh"><b>배송</b>${arrive?`<span>${arrive}</span>`:''}</div><div class="seg">${[['fast','빠른 배송','하루 전 도착 · 3,000원'],['quick','당일 퀵','당일 저녁 · 15,000원']].map(s=>`<button style="height:54px" class="${R.ship===s[0]?'on':''}" data-a="ship" data-v="${s[0]}">${s[1]}<small>${s[2]}</small></button>`).join('')}</div>
- <button class="inp row" style="margin-top:8px;text-align:left;font-size:13.5px" data-a="noop">${I(IC.pin,'sm')} ${esc(R.addr)}</button></div>
- <div class="sec"><div class="sh"><b>결제 금액</b></div><div class="card"><div class="sum"><div><span>대여료 ${won(per)} × ${days}일</span><b>${won(rentFee)}</b></div><div><span>보증금 <small style="color:var(--mut)">반납 검수 후 환불</small></span><b>${won(dep)}</b></div><div><span>배송비</span><b>${won(ship)}</b></div><div><span>서비스 수수료</span><b>${won(svc)}</b></div><div class="t"><span>총 결제 금액</span><span>${won(tot)}</span></div></div></div></div>
+ <div class="sec"><div class="sh"><b>받는 방법</b>${recvTxt?`<span>${recvTxt}</span>`:''}</div>${seg('recv',recv,[['parcel','택배로 받기','하루 전 도착',!parcelOk],['store','보관소에서 받기',parcelOk?`택배비 ${won(C.ship1)} 빠져요`:'직접 방문']])}</div>
+ <div class="sec"><div class="sh"><b>반납 방법</b>${R.e?`<span>${fmt(R.e)}</span>`:''}</div>${seg('retn',retn,[['door','문 앞 반납','기사님이 가져가요',!parcelOk],['store','보관소에 반납',parcelOk?`택배비 ${won(C.ship1)} 빠져요`:'직접 방문']])}
+ ${parcelOk?'':`<p class="pnote" style="margin-top:8px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:5px">${I(IC.store,'xs')} ${lockWhy}</p>`}
+ ${recv==='parcel'||retn==='door'?`<button class="inp row" style="margin-top:8px;text-align:left;font-size:13.5px" data-a="noop">${I(IC.pin,'sm')} ${esc(R.addr)}</button>`:''}
+ ${recv==='store'||retn==='store'?`<div style="margin-top:8px">${storeHTML('방문해서 "대여 물건 찾으러 왔어요"라고 말하면 돼요')}</div>`:''}</div>
+ <div class="sec"><div class="sh"><b>결제 금액</b></div><div class="card"><div class="sum">${parcelOk?`<div><span>대여료 ${days}일 · 택배 왕복 포함</span><b>${won(base)}</b></div>`:`<div><span>대여료 ${days}일 · 보관소 수령</span><b>${won(rentFee)}</b></div>`}${parcelOk&&discR?`<div><span>보관소에서 받기</span><b class="plus">−${won(discR)}</b></div>`:''}${parcelOk&&discT?`<div><span>보관소에 반납</span><b class="plus">−${won(discT)}</b></div>`:''}<div><span>보증금 <small style="color:var(--mut)">반납 검수 후 환불</small></span><b>${won(dep)}</b></div><div class="t"><span>총 결제 금액</span><span>${won(tot)}</span></div></div><p class="pnote" style="margin:10px 0 0;color:var(--mut);font-weight:500">대여료에 서비스 수수료(10%)가 포함돼 있어요${days?` · ${won(C.svc)}`:''}${C.longDisc>0?`<br>${days}일 빌려서 장기 할인 ${won(C.longDisc)}이 적용됐어요`:''}${C.minItems.length?`<br>물건마다 최소 대여료는 ${won(minShow)}이에요`:''}</p></div></div>
  <div class="sec"><div class="pm">${[['kakao','카카오페이','#FFE600','#191600',IC.wallet],['card','신한카드 ****1234','#1F4FA0','#fff',IC.card]].map(m=>`<button class="${R.pay===m[0]?'on':''}" data-a="rpay" data-v="${m[0]}"><i style="background:${m[2]};color:${m[3]}">${I(m[4],'sm')}</i><span>${m[1]}</span></button>`).join('')}</div></div>
  <div class="sec"><button class="agree ${R.agree?'on':''}" data-a="ragree"><i class="ck"></i><span><b>대여 약관과 보증금 규정에 동의해요</b><small>파손·분실 시 보증금에서 차감될 수 있어요</small></span></button></div>
  ${cta(days?`${won(tot)} 결제하기`:'결제하기',ok,'','rent-pay')}</div>`};
 
-SCR.rdone=()=>{const R=S.rent;return `<div class="scr"><div class="done"><div class="ok">${I(IC.chk)}</div><h2>대여 신청이<br>완료되었어요!</h2><p>${R.ship==='fast'?fmt(key(addD(parse(R.s),-1))):fmt(R.s)}에 받아볼 수 있어요.</p>
- <div class="card" style="text-align:left"><ul class="tl"><li class="on"><i></i><div><b>결제 완료</b><small>${R.items.filter(k=>P[k]).map(k=>P[k].n).join(', ')}</small></div></li><li><i></i><div><b>배송 출발</b><small>출발하면 알림을 보내드려요</small></div></li><li><i></i><div><b>사용 기간</b><small>${fmt(R.s)} ~ ${fmt(R.e)}</small></div></li><li><i></i><div><b>문 앞 반납</b><small>${fmt(R.e)} · 기사님이 가져가요</small></div></li><li><i></i><div><b>보증금 환불</b><small>반납 검수 후 1~2일</small></div></li></ul></div></div>
+SCR.rdone=()=>{const C=rentCalc(),R=C.R,st=C.recv==='store',rt=C.retn==='store';return `<div class="scr"><div class="done"><div class="ok">${I(IC.chk)}</div><h2>대여 신청이<br>완료되었어요!</h2><p>${st?`${fmt(R.s)}부터 ${STORE.n}에서 받을 수 있어요.`:`${fmt(key(addD(parse(R.s),-1)))}에 받아볼 수 있어요.`}</p>
+ <div class="card" style="text-align:left"><ul class="tl"><li class="on"><i></i><div><b>결제 완료</b><small>${R.items.filter(k=>P[k]).map(k=>P[k].n).join(', ')}</small></div></li>${st?`<li><i></i><div><b>보관소 방문 수령</b><small>${fmt(R.s)} · "대여 물건 찾으러 왔어요"라고 말해 주세요</small></div></li>`:`<li><i></i><div><b>배송 출발</b><small>출발하면 알림을 보내드려요</small></div></li>`}<li><i></i><div><b>사용 기간</b><small>${fmt(R.s)} ~ ${fmt(R.e)}</small></div></li><li><i></i><div><b>${rt?'보관소 반납':'문 앞 반납'}</b><small>${fmt(R.e)} · ${rt?`${STORE.n}에 맡겨 주세요`:'기사님이 가져가요'}</small></div></li><li><i></i><div><b>보증금 환불</b><small>반납 검수 후 1~2일</small></div></li></ul></div>
+ ${st||rt?`<div style="text-align:left;margin-top:12px">${storeHTML()}</div>`:''}</div>
  <div class="cta"><button class="btn" data-a="tab" data-to="rent">빌리기로 돌아가기</button></div></div>`};
 
-SCR.my=()=>`<div class="scr"><div class="prof"><small>안녕하세요</small><h2>김키빗 님</h2><small>공간을 가볍게 만든 지 124일째</small>
- <div class="ms"><div><b>${S.stored.length}개</b><small>보관 물품</small></div><div><b>12.4만원</b><small>누적 순수익</small></div><div><b>2장</b><small>쿠폰</small></div></div></div>
- <div class="sec"><div class="card"><div class="sh" style="margin-bottom:8px"><b>12월 정산 예정</b><span>1월 10일 입금</span></div><div class="sum"><div><span>대여 수익</span><b class="plus">+41,200원</b></div><div><span>보관료</span><b>−24,000원</b></div><div class="t"><span>받을 돈</span><span data-cu="my-net" data-val="17200" data-pre="+" data-suf="원">+17,200원</span></div></div></div></div>
- <div class="sec" style="margin-bottom:24px"><div class="menu"><button data-a="go" data-to="box">내 보관함 <small>${S.stored.length}개 보관 중 ${I(IC.chev,'xs')}</small></button><button>정산 내역 <small>${I(IC.chev,'xs')}</small></button><button>대여 내역 <small>진행 중 1건 ${I(IC.chev,'xs')}</small></button><button>배송지 관리 <small>${I(IC.chev,'xs')}</small></button><button>알림 설정 <small>${I(IC.chev,'xs')}</small></button><button>고객센터 <small>평일 10–18시 ${I(IC.chev,'xs')}</small></button></div></div></div>`;
+SCR.my=()=>{const M=monthTot(),pos=M.net>=0;return `<div class="scr"><div class="prof"><small>안녕하세요</small><h2>김키빗 님</h2><small>공간을 가볍게 만든 지 124일째</small>
+ <div class="ms"><div><b>${S.stored.length}개</b><small>보관 물품</small></div><div><b>${M.cnt}건</b><small>이번 달 대여</small></div><div><b>2장</b><small>쿠폰</small></div></div></div>
+ <div class="sec"><div class="card"><div class="sh" style="margin-bottom:8px"><b>12월 정산 예정</b><span>1월 10일 입금</span></div><div class="sum"><div><span>대여 수익 ${M.cnt}건</span><b class="plus">+${won(M.inc)}</b></div>${pos?`<div><span>보관료·보호</span><b>−${won(M.cost)}</b></div><div class="t"><span>받을 돈</span><span data-cu="my-net" data-val="${M.net}" data-pre="+" data-suf="원">+${won(M.net)}</span></div>`:`<div class="t"><span>이번 달 대여 수익</span><span>+${won(M.inc)}</span></div>`}</div>${pos?'<p class="pnote" style="margin:10px 0 0;color:var(--mut);font-weight:500">보관료는 대여 수익에서 먼저 빠지고 남은 돈을 보내드려요</p>':''}</div></div>
+ <div class="sec" style="margin-bottom:24px"><div class="menu"><button data-a="go" data-to="box">내 보관함 <small>${S.stored.length}개 보관 중 ${I(IC.chev,'xs')}</small></button><button>정산 내역 <small>${I(IC.chev,'xs')}</small></button><button>대여 내역 <small>진행 중 1건 ${I(IC.chev,'xs')}</small></button><button>배송지 관리 <small>${I(IC.chev,'xs')}</small></button><button>알림 설정 <small>${I(IC.chev,'xs')}</small></button><button>고객센터 <small>평일 10–18시 ${I(IC.chev,'xs')}</small></button></div></div></div>`};
 
 /* 분석 모달 렌더 */
 function renderScanModal(){
@@ -1475,9 +1699,10 @@ async function say(t){
   S.chat.log.push(`<div class="msg a">${esc(replyText)}</div>`);
 
   if(recs.length){
-   const days=data.bundle?.days||2;
-   const tot=data.bundle?.total||recs.reduce((a,r)=>a+P[r.id].p,0)*days;
-   S.chat.log.push(`<div class="recs">${recs.map(r=>`<button class="rec" data-a="detail" data-k="${r.id}">${art(P[r.id].a)}<b>${esc(P[r.id].n)}</b><small>${esc(r.reason||P[r.id].why)}</small><span>${won(P[r.id].p)}/일</span></button>`).join('')}</div><div class="bundle"><p>추천 조합 <b>${days}일 기준 약 ${won(tot)}</b> · 보증금·배송비 별도</p><button class="btn" data-a="rent-set" data-k="${recs.map(r=>r.id).join(',')}">이 조합으로 빌리기</button></div>`);
+   const days=Math.max(1,Number(data.bundle?.days)||2),ps=recs.map(r=>P[r.id]);
+   const storeOnly=days===1||ps.some(p=>p.sz==='대형');
+   const tot=ps.reduce((a,p)=>a+showFor(p,days),0)+(storeOnly?0:ps.reduce((a,p)=>a+shipOf(p),0)*2);
+   S.chat.log.push(`<div class="recs">${recs.map(r=>`<button class="rec" data-a="detail" data-k="${r.id}">${art(P[r.id].a)}<b>${esc(P[r.id].n)}</b><small>${esc(r.reason||P[r.id].why)}</small><span>${won(P[r.id].s3)}/3일</span></button>`).join('')}</div><div class="bundle"><p>추천 조합 <b>${days}일 기준 약 ${won(tot)}</b> · ${storeOnly?'보관소 수령':'택배 왕복 포함'} · 보증금 별도</p><button class="btn" data-a="rent-set" data-k="${recs.map(r=>r.id).join(',')}">이 조합으로 빌리기</button></div>`);
   }
   S.chat.quick=Array.isArray(data.quick_replies)?data.quick_replies.slice(0,4):['더 저렴하게','쿨러도 필요해요'];
   if(cur()==='chat')render(true);
@@ -1500,13 +1725,16 @@ async function hydrateFromSupabase(){
   const data=await res.json();
   if(Array.isArray(data.catalog)&&data.catalog.length){
    for(const row of data.catalog){
-    P[row.id]={a:row.art_key,n:row.name,c:row.category,p:row.day_rate,dep:row.deposit,why:row.why,d:row.description,st:row.condition_text,ow:row.owner_initial,r:Number(row.rating),rc:row.review_count,inc:row.included};
+    P[row.id]=priced(row.id,{a:row.art_key,n:row.name,c:row.category,p:Number(row.day_rate)||P[row.id]?.p||0,sz:row.size||P[row.id]?.sz,why:row.why,d:row.description,st:row.condition_text,ow:row.owner_initial,r:Number(row.rating),rc:row.review_count,inc:row.included});
    }
   }
   if(Array.isArray(data.storedApplications)&&data.storedApplications.length){
    const fromDb=applyOv(data.storedApplications.map(r=>({
     id:r.id,a:r.art_key||'chair',img:r.photo_url||'',n:r.item_name,st:r.status||'수거 예정',
-    lend:!!r.lend,inc:Number(r.monthly_income)||0,fee:Number(r.storage_fee)||12000
+    lend:!!r.lend,size:r.size||'중형',plan:r.plan||'basic',prot:r.protection||null,dem:PR.dem[r.demand_level]?r.demand_level:'보통',
+    vr:Number(r.est_value_min)>0?[Number(r.est_value_min),Math.max(Number(r.est_value_min),Number(r.est_value_max)||0)]:null,
+    np:Number(r.new_price)||Number(r.ai_analysis?.price?.new_price)||0,cat:r.category||'',
+    per:Number(r.per_rental_income)||0,fee:Number(r.storage_fee)||0,cnt:0,insp:[],hist:[]
    })));
    const existingIds=new Set(S.stored.map(x=>x.id).filter(Boolean));
    const fresh=fromDb.filter(x=>!existingIds.has(x.id));
@@ -1529,11 +1757,22 @@ async function persistStorageApplication(){
     quantity:S.item.qty,
     lend:S.lend,
     period_months:S.period,
-    day_rate:dayRate(),
-    days_per_month:daysPerMonth(),
-    monthly_income:income(),
+    day_rate:S.lend&&vMid()?showDay(vMid(),dLvl(),npNow(),S.item.cat):0,
+    days_per_month:0,
+    monthly_income:0,
     storage_fee:fee(),
-    monthly_net:net(),
+    monthly_net:0,
+    plan:S.lend?S.plan:null,
+    protection:needProt()?S.prot:null,
+    protection_fee:prot(),
+    est_value_min:vRange()?.[0]||null,
+    est_value_max:vRange()?.[1]||null,
+    demand_level:dLvl(),
+    rent_3d_owner:S.lend&&vMid()?rent3(vMid(),dLvl(),npNow(),S.item.cat):0,
+    new_price:npNow()||null,
+    per_rental_income:S.lend?perMid():0,
+    pickup_method:S.item.size==='대형'&&S.pk.m==='self'?'self':'visit',
+    pickup_fee:pickFee(),
     listing_title:S.lend?(S.post.t||`${S.item.name} 빌려드려요`):null,
     listing_body:S.lend?S.post.b:null,
     ai_analysis:S.ai,
@@ -1553,8 +1792,7 @@ async function persistStorageApplication(){
 }
 
 async function persistRentalOrder(){
- const R=S.rent,items=R.items.map(k=>P[k]).filter(Boolean),days=R.s&&R.e?diff(R.s,R.e):1;
- const per=items.reduce((a,p)=>a+p.p,0),dep=items.reduce((a,p)=>a+p.dep,0),ship=R.ship==='fast'?3000:15000,rentFee=per*days,svc=Math.round(rentFee*.05/100)*100,tot=rentFee+dep+ship+svc;
+ const C=rentCalc(),R=C.R,days=C.days||1;
  try{
   await fetch('/api/rentals',{
    method:'POST',
@@ -1564,13 +1802,16 @@ async function persistRentalOrder(){
     start_date:isoDate(R.s),
     end_date:isoDate(R.e),
     days,
-    ship_type:R.ship,
-    ship_addr:R.addr,
-    rent_fee:rentFee,
-    deposit:dep,
-    ship_fee:ship,
-    service_fee:svc,
-    total_amount:tot,
+    ship_type:'fast',
+    ship_addr:C.recv==='parcel'||C.retn==='door'?R.addr:STORE.n,
+    rent_fee:C.rentFee,
+    deposit:C.dep,
+    ship_fee:C.ship1*2-C.discR-C.discT,
+    service_fee:C.svc,
+    total_amount:C.tot,
+    receive_method:C.recv,
+    return_method:C.retn,
+    store_discount:C.discR+C.discT,
     pay_method:R.pay
    })
   });
@@ -1625,6 +1866,19 @@ function sheet(html){
 }
 function addrSheet(act='addrpick'){sheet(`<h3>주소 검색</h3><input class="inp" value="왕십리로" aria-label="주소 검색어"><div style="margin-top:6px">${ADDR.map((a,i)=>`<button class="ar" data-a="${act}" data-i="${i}"><b>${a[0]}</b><small>${a[1]}</small></button>`).join('')}</div>`)}
 
+/* 보상 기준 바텀시트: 3단계 흐름 + 플랜별 내 부담 (글은 짧게) */
+function compSheet(){
+ const curPlan=S.lend?S.plan:null;
+ sheet(`<h3>파손·분실 보상 기준</h3>
+ <div class="csteps">
+  <div><i>${I(IC.clip,'sm')}</i><span><b>빌려줄 때·돌려받을 때 사진으로 검수해요</b><br><small style="color:var(--mut)">상태 기록이 보상의 기준이 돼요</small></span></div>
+  <div><i>${I(IC.shield,'sm')}</i><span><b>파손·분실이 확인되면 키빗이 먼저 보상해요</b><br><small style="color:var(--mut)">검수 확정 가액 기준 · 대여자 보증금 ${won(PR.deposit)}으로 먼저 정산</small></span></div>
+  <div><i>${I(IC.wallet,'sm')}</i><span><b>내 부담은 고른 플랜에 따라 달라요</b></span></div>
+ </div>
+ <div class="card" style="padding:4px 14px"><dl class="kv">${Object.entries(PLANS).map(([k,p])=>`<dt>${p.n}${curPlan===k?' <em style="font-style:normal;color:var(--green);font-size:11px">내 플랜</em>':''}</dt><dd>${p.risk}</dd>`).join('')}</dl></div>
+ <p style="margin:12px 0 4px;font-size:12.5px;color:var(--mut);line-height:1.55">기본·수익 플랜은 기본 보장(감가 후 시가 ${won(PR.basicCap)} 한도)이 적용돼요. 추가 보장(월 가액의 0.5%)을 고르면 검수 확정 가액 전액을 보상해요.</p>
+ <button class="btn" style="margin-top:12px" data-a="close-sheet">확인</button>`)}
+
 /* 이벤트 */
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
@@ -1661,6 +1915,10 @@ document.addEventListener('click',async e=>{
   case 'qty':S.item.qty=Math.max(1,Math.min(9,S.item.qty+ +b.dataset.d));render(true);break;
   case 'lend':S.lend=v==='1';render(true);break;
   case 'period':S.period=+v;render(true);break;
+  case 'plan':S.plan=PLANS[v]?v:'basic';if(S.plan==='safe')S.prot=null;render(true);break;
+  case 'prot':S.prot=v==='plus'?'plus':'basic';render(true);break;
+  case 'pk-m':S.pk.m=v==='self'?'self':'visit';render(true);break;
+  case 'comp':compSheet();break;
   case 'go-pickup':go('pickup');break;
   case 'go-confirm':go('confirm');break;
   case 'calm':{const c=S.cal[b.dataset.id];c.m+= +b.dataset.d;if(c.m<0){c.m=11;c.y--}if(c.m>11){c.m=0;c.y++}render(true);break}
@@ -1674,8 +1932,7 @@ document.addEventListener('click',async e=>{
   case 'submit':
    vibrate();
    if(!S.submitted){
-    const netVal=net();
-    S.stored.unshift({id:'n'+Date.now(),a:catToArt(S.item.cat),img:S.photos[0]?.previewUrl||'',n:S.item.name,st:'수거 예정',lend:S.lend,inc:income(),fee:fee()});
+    S.stored.unshift({id:'n'+Date.now(),a:catToArt(S.item.cat),img:S.photos[0]?.previewUrl||'',n:S.item.name,st:'수거 예정',lend:S.lend,size:S.item.size,plan:S.lend?S.plan:null,prot:needProt()?S.prot:null,dem:dLvl(),vr:vRange(),np:npNow(),cat:S.item.cat,cnt:0,insp:[],hist:[]});
     S.submitted=true;
     persistStorageApplication();
    }
@@ -1685,7 +1942,8 @@ document.addEventListener('click',async e=>{
   case 'rent-one':S.rent.items=[S.detail];S.rent.agree=false;go('checkout');break;
   case 'rent-set':S.rent.items=b.dataset.k.split(',');S.rent.agree=false;go('checkout');break;
   case 'rm':S.rent.items=S.rent.items.filter(k=>k!==b.dataset.k);render(true);break;
-  case 'ship':S.rent.ship=v;render(true);break;
+  case 'recv':S.rent.recv=v==='store'?'store':'parcel';render(true);break;
+  case 'retn':S.rent.retn=v==='store'?'store':'door';render(true);break;
   case 'rpay':S.rent.pay=v;render(true);break;
   case 'ragree':S.rent.agree=!S.rent.agree;render(true);break;
   case 'rent-pay':vibrate();persistRentalOrder();navDir='fwd';S.stack=['rent','rdone'];history.replaceState({stack:S.stack.slice()},'');render();break;
@@ -1697,17 +1955,19 @@ document.addEventListener('click',async e=>{
   case 'pop-close':if(e.target===b||b.classList.contains('ax'))closeSheet();break;
   case 'item':S.selItem=b.dataset.id;go('item');break;
   case 'item-lend':{const s=selItem();if(!s)break;s.lend=!s.lend;saveOv(s);toast(s.lend?'대여를 시작해요. 검수 후 게시돼요':(s.rented?`${s.rented} 반납 후 대여를 멈춰요`:'대여를 멈췄어요'));render(true);break}
-  case 'item-ret':S.ret.date=null;go('ret');break;
+  case 'item-ret':{const s=selItem();S.ret.m='ship';S.ret.date=s?key(retMin(s)):null;delete S.cal.rb;go('ret');break}
+  case 'ret-m':S.ret.m=v==='self'?'self':'ship';render(true);break;
+  case 'item-chg-ok':{const s=selItem();if(!s||!s.chg)break;s.size=s.chg.to;s.chg=null;saveOv(s);toast(`크기를 ${s.size}으로 확인했어요`);render(true);break}
   case 'ret-addr':addrSheet('ret-addrpick');break;
   case 'ret-addrpick':S.ret.addr=ADDR[+b.dataset.i][0];closeSheet();render(true);break;
-  case 'ret-submit':{const s=selItem();if(!s||!S.ret.date)break;s.ret=S.ret.date;saveOv(s);vibrate();toast('돌려받기를 신청했어요');back();break}
+  case 'ret-submit':{const s=selItem();if(!s||!S.ret.date)break;s.ret=S.ret.date;s.retM=S.ret.m;saveOv(s);vibrate();toast(S.ret.m==='self'?'찾으러 가는 날을 예약했어요':'돌려받기를 신청했어요');back();break}
   case 'item-ret-cancel':{const s=selItem();if(!s)break;s.ret=null;saveOv(s);toast('돌려받기를 취소했어요');render(true);break}
   case 'item-cancel':sheet(`<h3>수거를 취소할까요?</h3><p style="margin:0 0 16px;color:var(--mut);font-size:13.5px">기사님 방문 전이라 비용 없이 취소돼요.</p><div class="row"><button class="btn ghost" data-a="close-sheet">아니요</button><button class="btn" data-a="item-cancel-ok">수거 취소</button></div>`);break;
   case 'close-sheet':closeSheet();break;
   case 'item-cancel-ok':{const s=selItem();if(s){s.removed=true;saveOv(s);S.stored=S.stored.filter(x=>x!==s)}closeSheet();toast('수거를 취소했어요');back();break}
   case 'bell':toast('새 알림이 없어요');break;
   case 'share':{
-   const p=P[S.detail],data={title:p?.n||'KEEP IT',text:p?`${p.n} · 하루 ${won(p.p)}`:'',url:location.href};
+   const p=P[S.detail],data={title:p?.n||'KEEP IT',text:p?`${p.n} · 3일 ${won(p.s3)}`:'',url:location.href};
    try{if(navigator.share){await navigator.share(data)}else{await navigator.clipboard.writeText(location.href);toast('링크를 복사했어요')}}catch{}
    break;
   }
@@ -1725,7 +1985,7 @@ document.addEventListener('input',e=>{const m=e.target.dataset&&e.target.dataset
  if(m==='name'){
   S.item.name=val;
   const btn=document.querySelector('.cta .btn');
-  if(btn&&cur()==='apply')btn.disabled=!(val.trim().length>0&&S.phase!=='scan'&&S.resultStatus!=='block');
+  if(btn&&cur()==='apply')btn.disabled=!canApply();
  }
  else if(m==='pb')S.post.b=val;
  else if(m==='addr2'||m==='memo'){S.pk[m]=val;if(m==='addr2'){const btn=document.querySelector('.cta .btn'),ok=S.pk.date&&S.pk.addr&&val.trim();if(btn)btn.disabled=!ok}}

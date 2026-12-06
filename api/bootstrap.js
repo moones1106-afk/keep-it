@@ -11,9 +11,8 @@ export async function GET(request) {
       if (sb) {
         const { data, error } = await sb
           .from('storage_applications')
-          .select(
-            'id, art_key, photo_url, item_name, category, size, quantity, lend, period_months, monthly_income, storage_fee, monthly_net, pickup_date, pickup_slot, status, created_at'
-          )
+          // '*' so the screen keeps working before and after the pricing migration (new columns are optional)
+          .select('*')
           .order('created_at', { ascending: false })
           .limit(20);
         if (error) {

@@ -46,11 +46,22 @@ export async function POST(request) {
       pay_method: String(body.pay_method || 'kakao').slice(0, 30),
     };
 
-    const { data, error } = await sb
-      .from('rental_orders')
-      .insert(row)
-      .select('id, item_ids, start_date, end_date, total_amount, created_at')
-      .single();
+    // 받는·반납 방법 (20261206000001 마이그레이션 컬럼)
+    const methods = {
+      receive_method: body.receive_method === 'store' ? 'store' : 'parcel',
+      return_method: body.return_method === 'store' ? 'store' : 'door',
+      store_discount: Math.max(0, Math.round(Number(body.store_discount) || 0)),
+    };
+
+    const insert = (r) =>
+      sb.from('rental_orders').insert(r).select('id, item_ids, start_date, end_date, total_amount, created_at').single();
+
+    let { data, error } = await insert({ ...row, ...methods });
+    // 마이그레이션 적용 전이면 새 컬럼 없이 한 번 더 저장
+    if (error && /column|schema cache/i.test(error.message || '')) {
+      console.warn('[api/rentals] method columns missing, retrying without them:', error.message);
+      ({ data, error } = await insert(row));
+    }
 
     if (error) {
       console.error('[api/rentals] insert error:', error.message);

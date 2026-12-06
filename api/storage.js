@@ -61,7 +61,9 @@ export async function POST(request) {
       lend: Boolean(body.lend),
       period_months: [1, 3, 6, 12].includes(Number(body.period_months)) ? Number(body.period_months) : 3,
       day_rate: Math.max(0, Math.round(Number(body.day_rate) || 0)),
-      days_per_month: Math.max(0, Math.min(30, Number(body.days_per_month) || 6)),
+      days_per_month: Number.isFinite(Number(body.days_per_month))
+        ? Math.max(0, Math.min(30, Number(body.days_per_month)))
+        : 0,
       monthly_income: Math.round(Number(body.monthly_income) || 0),
       storage_fee: Math.round(Number(body.storage_fee) || 12000),
       monthly_net: Math.round(Number(body.monthly_net) || 0),
@@ -89,11 +91,31 @@ export async function POST(request) {
       status: '수거 예정',
     };
 
-    const { data, error } = await sb
-      .from('storage_applications')
-      .insert(row)
-      .select('id, photo_url, item_name, pickup_date, status, created_at')
-      .single();
+    // 가격·플랜 정보 (20261206000001 마이그레이션 컬럼)
+    const int = (v) => Math.max(0, Math.round(Number(v) || 0));
+    const pricing = {
+      plan: ['safe', 'basic', 'profit'].includes(body.plan) ? body.plan : null,
+      protection: ['basic', 'plus'].includes(body.protection) ? body.protection : null,
+      protection_fee: int(body.protection_fee),
+      est_value_min: body.est_value_min ? int(body.est_value_min) : null,
+      est_value_max: body.est_value_max ? int(body.est_value_max) : null,
+      demand_level: ['높음', '보통', '낮음'].includes(body.demand_level) ? body.demand_level : null,
+      rent_3d_owner: int(body.rent_3d_owner),
+      per_rental_income: int(body.per_rental_income),
+      pickup_method: body.pickup_method === 'self' ? 'self' : 'visit',
+      pickup_fee: int(body.pickup_fee),
+      new_price: body.new_price ? int(body.new_price) : null,
+    };
+
+    const insert = (r) =>
+      sb.from('storage_applications').insert(r).select('id, photo_url, item_name, pickup_date, status, created_at').single();
+
+    let { data, error } = await insert({ ...row, ...pricing });
+    // 마이그레이션 적용 전이면 새 컬럼 없이 한 번 더 저장
+    if (error && /column|schema cache/i.test(error.message || '')) {
+      console.warn('[api/storage] pricing columns missing, retrying without them:', error.message);
+      ({ data, error } = await insert(row));
+    }
 
     if (error) {
       console.error('[api/storage] insert error:', error.message);
