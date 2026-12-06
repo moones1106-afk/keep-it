@@ -152,10 +152,10 @@ input,textarea,select{
 @media(prefers-reduced-motion:reduce){.scr,.scr-out{animation:none!important}}
 
 /* 모든 버튼·카드 눌림 효과 (scale 0.97, 100ms) */
-button,.card,.it,.dem,.prod,.rec,.opt,.agree,.aiban,.search,.lk,.ar,.padd{
+button,.card,.it,.prod,.rec,.opt,.agree,.aiban,.search,.lk,.ar,.pslot.empty{
   transition:transform 100ms ease,background-color 150ms ease,border-color 150ms ease;
 }
-button:not(:disabled):active,.it:active,.dem:active,.prod:active,.rec:active,.opt:active,.agree:active,.aiban:active,.search:active,.lk:active,.ar:active,.padd:active,button.card:active{
+button:not(:disabled):active,.it:active,.prod:active,.rec:active,.opt:active,.agree:active,.aiban:active,.search:active,.lk:active,.ar:active,.pslot.empty:active,button.card:active{
   transform:scale(.97);
 }
 
@@ -336,7 +336,7 @@ textarea.inp{height:124px;padding:12px 14px;resize:none;line-height:1.6;font-siz
   -webkit-overflow-scrolling:touch;
   cursor:grab;
 }
-.hs:active,.recs:active,.pstrip:active{cursor:grabbing}
+.hs:active,.recs:active{cursor:grabbing}
 .hs::-webkit-scrollbar{display:none}
 .hs>*{flex:none}
 .dem{width:138px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:left;box-shadow:var(--sh)}
@@ -344,94 +344,137 @@ textarea.inp{height:124px;padding:12px 14px;resize:none;line-height:1.6;font-siz
 .dem b{display:block;font-size:13px;font-weight:700}
 .dem small{font-size:11.5px;color:var(--red);font-weight:700}
 
-/* 보관 신청 — 컴팩트 사진 행 + 당근 스타일 깔끔 폼 */
-.pstrip{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  overflow-x:auto;
-  overflow-y:hidden;
-  scrollbar-width:none;
-  padding:4px 20px 6px;
-  touch-action:pan-x pan-y;
-  -webkit-overflow-scrolling:touch;
-  cursor:grab;
-}
-.pstrip::-webkit-scrollbar{display:none}
-.padd{
-  width:76px;
-  height:76px;
+/* 보관 신청 — 3컷 슬롯형 사진 업로드 */
+.fl-cnt{font-size:12px;font-weight:600;color:var(--mut);margin-left:3px}
+.ex-pill{
   flex:none;
-  border-radius:16px;
+  height:28px;
+  padding:0 10px;
+  border-radius:99px;
+  background:var(--sage);
+  color:var(--green);
+  font-size:11.5px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+.pslots{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+}
+.pslot{
+  aspect-ratio:1/1;
+  border-radius:14px;
+  position:relative;
+  overflow:hidden;
+}
+.pslot.empty{
   background:#fff;
-  border:1px solid var(--line);
-  box-shadow:var(--sh);
+  border:1.5px dashed #CFD7D3;
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:4px;
-  color:var(--mut);
-  font-size:12px;
-  font-weight:600;
+  gap:3px;
+  padding:8px 4px;
+  text-align:center;
   cursor:pointer;
 }
-.padd .ico{color:var(--green)}
-.pthumb{
-  width:76px;
-  height:76px;
-  flex:none;
-  border-radius:16px;
-  position:relative;
-  overflow:visible;
-  box-shadow:var(--sh);
+.pslot.empty i{
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--ivory);
+  color:#8D9792;
+  display:grid;
+  place-items:center;
+  margin-bottom:2px;
 }
-.pthumb img{
-  width:76px;
-  height:76px;
-  border-radius:16px;
+.pslot.empty b{font-size:12.5px;font-weight:700;color:#55635D;line-height:1.2}
+.pslot.empty small{font-size:10.5px;color:#959E99;line-height:1.2}
+.pslot.empty.next{
+  background:#F6FAF7;
+  border-color:var(--green);
+}
+.pslot.empty.next i{
+  background:var(--sage);
+  color:var(--green);
+}
+.pslot.empty.next b{color:var(--green)}
+.pslot.empty.next small{color:#55635D}
+.pslot.filled{
+  background:var(--soft);
+  border:1px solid var(--line);
+}
+.pslot.filled img{
+  width:100%;
+  height:100%;
   object-fit:cover;
   display:block;
   pointer-events:none;
 }
-.pthumb .rep{
+.pslot-tag{
   position:absolute;
-  left:0;
-  right:0;
-  bottom:0;
-  background:rgba(23,43,39,.78);
+  left:6px;
+  bottom:6px;
+  background:rgba(23,43,39,.76);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
   color:#fff;
   font-size:10px;
   font-weight:700;
-  text-align:center;
-  padding:2px 0;
-  border-radius:0 0 16px 16px;
+  padding:2px 7px;
+  border-radius:6px;
+  line-height:1.3;
 }
-.pthumb .pdel{
+.pslot .pdel{
   position:absolute;
-  top:-6px;
-  right:-6px;
-  width:22px;
-  height:22px;
+  top:6px;
+  right:6px;
+  width:24px;
+  height:24px;
   border-radius:50%;
-  background:var(--green);
+  background:rgba(23,43,39,.72);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
   color:#fff;
-  border:2px solid var(--ivory);
   display:grid;
   place-items:center;
 }
-.ex-pill{
-  flex:none;
-  height:36px;
-  padding:0 13px;
-  border-radius:99px;
+.phint{
+  margin:8px 2px 0;
+  font-size:12px;
+  color:var(--mut);
+}
+.pbar{
+  margin-top:9px;
+  padding:9px 10px 9px 12px;
+  border-radius:12px;
   background:var(--soft);
-  color:var(--green);
-  font-size:12.5px;
+  border:1px solid #DCE8E1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12px;
+  color:#47524D;
+  line-height:1.35;
+}
+.pbar b{color:var(--green);font-weight:700}
+.pnow{
+  flex:none;
+  background:var(--green);
+  color:#fff;
+  border-radius:8px;
+  padding:6px 10px;
+  font-size:11.5px;
   font-weight:700;
   display:inline-flex;
   align-items:center;
-  gap:5px;
+  gap:2px;
+  white-space:nowrap;
 }
 
 /* AI 분석 모달 (깔끔한 중앙 카드 + 부드러운 진행바) */
@@ -536,15 +579,6 @@ textarea.inp{height:124px;padding:12px 14px;resize:none;line-height:1.6;font-siz
 .steps li.c{color:var(--green);font-weight:800}
 .steps li em{font-style:normal;font-size:9.5px;background:var(--green);color:#fff;border-radius:5px;padding:0 5px}
 .steps.in-card{margin:0}
-
-/* 촬영 가이드 */
-.pguide{margin:10px 20px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.pguide span{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 9px 4px 5px;font-weight:600}
-.pguide span i{width:16px;height:16px;border-radius:50%;background:#E8ECEA;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800}
-.pguide span.on{color:var(--green);border-color:#BFD8CB}
-.pguide span.on i{background:var(--green);color:#fff}
-.pguide .now-btn{margin-left:auto;border:0;background:none;color:var(--green);font-size:11.5px;font-weight:700;text-decoration:underline;padding:4px 2px;cursor:pointer}
-.pguide small{flex-basis:100%;font-size:11.5px;color:var(--mut)}
 
 /* 대여 플랜 · 보장 선택 */
 .fl2{font-size:13px;font-weight:700;color:var(--ch);margin:14px 0 8px}
@@ -968,6 +1002,7 @@ const S={
  phase:'none',
  resultStatus:'ok',
  aiFilled:false,
+ analyzedCount:0,
  scanMsg:'어떤 물건인지 살펴보고 있어요...',
  scanPct:22,
  ai:structuredClone(DEFAULT_AI),
@@ -1027,6 +1062,7 @@ const cta=(label,ok,hint='',act='')=>`<div class="cta">${hint?`<div class="hint"
 /* 단계 표시: 완료는 체크, 현재는 진한 녹색, 이후는 회색 */
 const stepsHTML=(labels,curIdx,cls='',nowTag=false)=>`<div class="steps ${cls}" role="list" aria-label="진행 단계"><ol>${labels.map((t,i)=>`<li role="listitem" class="${i<curIdx?'d':i===curIdx?'c':''}"${i===curIdx?' aria-current="step"':''}><i>${i<curIdx?I(IC.chk,'xs'):i+1}</i><span>${t}</span>${nowTag&&i===curIdx?'<em>현재</em>':''}</li>`).join('')}</ol></div>`;
 const APPLY_STEPS=['물품 등록','수거 예약','신청 확인','완료'];
+const PHOTO_SLOTS=[['정면','전체 모습'],['옆·뒷면','반대쪽 각도'],['흠집·라벨','사용감·브랜드']];
 
 function cal(id,mode,min,sel){
  const c=S.cal[id]||(S.cal[id]={y:min.getFullYear(),m:min.getMonth()});
@@ -1058,7 +1094,7 @@ SCR.home=()=>{
  <button class="btn" data-a="go" data-to="apply">${I(IC.cam)} 내 물건 맡겨보기</button></div>
  <div class="sec"><div class="card earnstrip">${strip}</div></div>
  <div class="sec"><div class="sh"><b>나의 키빗</b><button data-a="go" data-to="box">전체 보기 ${I(IC.chev,'xs')}</button></div><div>${mine.map(itemRow).join('')}</div></div>
- <div class="sec" style="margin-bottom:24px"><div class="sh"><b>지금 많이 찾는 물건</b></div><div class="hs">${[['chair','캠핑 체어',23],['tent','텐트',19],['bag','여행 캐리어',14],['cam','미러리스 카메라',11]].map(d=>`<button class="dem" data-a="go" data-to="apply">${art(d[0])}<b>${d[1]}</b><small>${d[2]}명이 찾는 중</small></button>`).join('')}</div></div>
+ <div class="sec" style="margin-bottom:24px"><div class="sh"><b>지금 많이 찾는 물건</b></div><div class="hs">${[['chair','캠핑 체어',23],['tent','텐트',19],['bag','여행 캐리어',14],['cam','미러리스 카메라',11]].map(d=>`<div class="dem">${art(d[0])}<b>${d[1]}</b><small>${d[2]}명이 찾는 중</small></div>`).join('')}</div></div>
  </div>`};
 const fmtS=k=>{const d=parse(k);return `${d.getMonth()+1}.${d.getDate()}`};
 const stTags=s=>{const a=[[isPre(s)?'g':'',s.st]];
@@ -1179,15 +1215,27 @@ SCR.apply=()=>{
   <div style="height:12px"></div>`:'';
 
  const footerHint=needProt()&&!S.prot&&it.name.trim()?`${I(IC.info,'xs')} 파손·분실 보장을 골라 주세요`:S.aiFilled?`${I(IC.info,'xs')} AI로 작성된 내용은 입고 검수 후 최종 확정돼요`:'';
+ const needManualAnalyze=S.photos.length>0&&S.photos.length<3&&S.phase!=='scan'&&S.analyzedCount!==S.photos.length;
+ const nextShot=PHOTO_SLOTS[S.photos.length]?.[0]||'';
 
  return `<div class="scr">${top('보관 신청')}
  ${stepsHTML(APPLY_STEPS,0)}
- <div class="pstrip" style="margin-top:12px">
-  ${S.photos.length<3?`<label class="padd" for="file">${I(IC.cam)}<span>${S.photos.length}/3</span></label>`:''}
-  ${S.photos.map((p,i)=>`<div class="pthumb"><img src="${esc(p.previewUrl)}" alt="" draggable="false">${i===0?'<span class="rep">대표사진</span>':''}<button class="pdel" data-a="rm-photo" data-i="${i}" aria-label="사진 삭제">${I(IC.x,'xs')}</button></div>`).join('')}
-  ${S.photos.length===0?`<button class="ex-pill" data-a="example">예시 사진으로 해보기</button>`:''}
+ <div class="sec" style="margin-top:16px">
+  <div class="fl" style="justify-content:space-between">
+   <span>물품 사진 <small class="fl-cnt">${S.photos.length}/3</small></span>
+   ${S.photos.length===0?`<button class="ex-pill" data-a="example">${I(IC.spark,'xs')} 예시 사진으로 해보기</button>`:S.aiFilled&&S.analyzedCount===S.photos.length?`<span class="tag ai">${I(IC.chk,'xs')} AI 분석 완료</span>`:''}
+  </div>
+  <div class="pslots">
+   ${PHOTO_SLOTS.map(([t,sub],i)=>{
+    const p=S.photos[i];
+    if(p)return `<div class="pslot filled"><img src="${esc(p.previewUrl)}" alt="${t} 사진" draggable="false"><span class="pslot-tag">${i===0?'정면 · 대표':t}</span><button class="pdel" data-a="rm-photo" data-i="${i}" aria-label="${t} 사진 삭제">${I(IC.x,'xs')}</button></div>`;
+    const isNext=i===S.photos.length;
+    return `<label class="pslot empty ${isNext?'next':''}" for="file"><i>${isNext?I(IC.cam,'sm'):I(IC.plus,'sm')}</i><b>${t}</b><small>${sub}</small></label>`;
+   }).join('')}
+  </div>
+  ${S.photos.length===0?`<p class="phint">3장을 모두 올리면 AI가 물품 정보와 수익을 자동으로 채워줘요</p>`
+   :needManualAnalyze?`<div class="pbar"><span><b>${nextShot}</b> 사진을 추가하면 더 정확해요</span><button class="pnow" data-a="analyze-now">${S.photos.length}장으로 ${S.aiFilled?'다시':'바로'} 분석 ${I(IC.chev,'xs')}</button></div>`:''}
  </div>
- ${S.photos.length<3?`<div class="pguide">${['정면','옆·뒷면','흠집·라벨'].map((t,i)=>`<span class="${S.photos.length>i?'on':''}"><i>${i+1}</i>${t}</span>`).join('')}${S.photos.length>0&&S.phase!=='scan'&&!S.aiFilled?`<button class="now-btn" data-a="analyze-now">${S.photos.length}장으로 바로 분석</button>`:''}<small>${S.photos.length===0?'정면 → 옆·뒷면 → 흠집·라벨 순서로 3장을 찍으면 한 번에 분석해요':`다음은 ${['정면','옆·뒷면','흠집·라벨'][S.photos.length]} 사진이에요 · 카메라를 눌러 이어서 찍어 주세요`}</small></div>`:''}
  ${notice}
  <div class="sec">
   <div class="fl">물품명</div>
@@ -1508,11 +1556,11 @@ function drawSpark(){
  $('#spark').innerHTML=`<polygon points="0,${H} ${pts.join(' ')} ${W},${H}" fill="#D9EDE2"/><polyline points="${pts.join(' ')}" fill="none" stroke="#172B27" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`;
 }
 
-/* PC 마우스 드래그 가로 스크롤 (.hs, .recs, .pstrip) */
+/* PC 마우스 드래그 가로 스크롤 (.hs, .recs) */
 let dragSuppress=false;
 document.addEventListener('mousedown',e=>{
  if(e.button!==0)return;
- const box=e.target.closest('.hs,.recs,.pstrip');
+ const box=e.target.closest('.hs,.recs');
  if(!box)return;
  const sx=e.clientX,sl=box.scrollLeft;
  let moved=false;
@@ -1533,7 +1581,7 @@ document.addEventListener('click',e=>{
  if(dragSuppress){e.preventDefault();e.stopPropagation()}
 },true);
 document.addEventListener('wheel',e=>{
- const box=e.target.closest('.hs,.recs,.pstrip');
+ const box=e.target.closest('.hs,.recs');
  if(!box)return;
  if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&box.scrollWidth>box.clientWidth){
   const atStart=box.scrollLeft<=0&&e.deltaY<0;
@@ -1590,6 +1638,7 @@ function applyAnalyzeData(data){
  S.resultStatus=data.status==='blocked'?'block':data.status==='retry'?'retry':'ok';
  if(S.resultStatus==='ok'&&data.item){
   S.aiFilled=true;
+  S.analyzedCount=S.photos.length;
   S.item={
    name:data.item.name||'캠핑 체어 2개',
    cat:data.item.category||'캠핑',
@@ -1898,6 +1947,7 @@ document.addEventListener('click',async e=>{
    const idx=+b.dataset.i;
    const removed=S.photos.splice(idx,1)[0];
    if(removed?.previewUrl?.startsWith('blob:'))URL.revokeObjectURL(removed.previewUrl);
+   S.analyzedCount=0;
    if(S.photos.length===0){S.phase='none';S.resultStatus='ok';S.aiFilled=false}
    render(true);
    break;
