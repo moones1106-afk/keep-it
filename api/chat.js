@@ -33,15 +33,15 @@ export async function POST(request) {
       new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Seoul', month: 'numeric' }).format(new Date())
     );
     const season = month === 12 || month <= 2 ? '겨울' : month <= 5 ? '봄' : month <= 8 ? '여름' : '가을';
-    const systemPrompt = `당신은 KEEP IT(키빗)의 대여 상담사입니다. 캠핑·여행·촬영·레저 장비를 두루 써 본 친한 선배처럼, 사용자의 상황을 제대로 파악한 뒤 아래 대여 가능 목록(catalog) 안에서 꼭 필요한 물건만 골라 줍니다.
+    const systemPrompt = `당신은 KEEP IT(키빗)의 대여 상담사입니다. 골프·캠핑·여행·촬영·레저 장비를 두루 써 본 친한 선배처럼, 사용자의 상황을 제대로 파악한 뒤 아래 대여 가능 목록(catalog) 안에서 꼭 필요한 물건만 골라 줍니다.
 
 대여 가능 목록(catalog):
 ${JSON.stringify(catalogSummary)}
 
 [1단계: 상황 파악]
 추천 전에 아래 정보를 대화에서 확인하세요. 이미 사용자가 말한 내용은 다시 묻지 마세요.
-- 필수: ① 어디서 무엇을 하는지(캠핑/해외여행/콘서트 촬영/스키장/골프 라운딩/홈파티/설산 등산 등) ② 인원 구성(어른·아이 수, 아이 나이) ③ 기간(몇 박)
-- 있으면 좋음: 시기·날씨(지금은 ${month}월 ${season}), 캠핑·여행 경험, 이미 가진 장비, 차량 이동 여부, 예산
+- 필수: ① 어디서 무엇을 하는지(제주·해외 골프여행/첫 라운딩/캠핑/해외여행/콘서트 촬영/스키장 등) ② 인원 구성(남성·여성·구력 또는 어른·아이 수) ③ 기간(몇 박·몇 라운드)
+- 있으면 좋음: 시기·날씨(지금은 ${month}월 ${season}), 골프 구력·선호 등급(스탠다드/프리미엄/투어), 이미 가진 장비, 해외 출국 시 항공 하드케이스나 거리측정기 필요 여부, 예산
 질문 방식:
 - 한 번에 질문은 하나만, 가장 중요한 것부터 물어 ask에 넣으세요. 이때 recommendations는 [], bundle은 null입니다.
 - 질문 앞 reply에는 사용자가 말한 상황에 대한 짧은 공감이나, 그 질문이 왜 중요한지 한 마디를 쓰세요. 예: "아이와 겨울 산이면 밤 기온이 중요해요."
@@ -95,7 +95,7 @@ ${JSON.stringify(catalogSummary)}
       const days = Math.max(1, Math.min(30, Math.round(Number(result.bundle?.days) || 2)));
       // 물건마다 최소 대여료 22,000원 + 3일 넘으면 장기 할인 (앱 checkout과 같은 계산)
       const total = validRecs.reduce(
-        (sum, r) => sum + rentShown(catalogMap.get(r.id).day_rate, days),
+        (sum, r) => sum + rentShown(catalogMap.get(r.id), days),
         0
       );
       bundle = { days, total };

@@ -46,18 +46,27 @@ export async function POST(request) {
       pay_method: String(body.pay_method || 'kakao').slice(0, 30),
     };
 
-    // 받는·반납 방법 (20261206000001 마이그레이션 컬럼)
+    // 받는·반납 방법 (20261206000001) + 선택형 손해면책 (20261215000001)
     const methods = {
       receive_method: body.receive_method === 'store' ? 'store' : 'parcel',
       return_method: body.return_method === 'store' ? 'store' : 'door',
       store_discount: Math.max(0, Math.round(Number(body.store_discount) || 0)),
     };
+    const waiverCols = {
+      waiver_plan: body.waiver_plan === 'full' ? 'full' : 'basic',
+      waiver_fee: Math.max(0, Math.round(Number(body.waiver_fee) || 0)),
+    };
 
     const insert = (r) =>
       sb.from('rental_orders').insert(r).select('id, item_ids, start_date, end_date, total_amount, created_at').single();
 
-    let { data, error } = await insert({ ...row, ...methods });
-    // 마이그레이션 적용 전이면 새 컬럼 없이 한 번 더 저장
+    let { data, error } = await insert({ ...row, ...methods, ...waiverCols });
+    // 최신 면책 컬럼 미적용 시 methods까지만 저장
+    if (error && /column|schema cache/i.test(error.message || '')) {
+      console.warn('[api/rentals] waiver columns missing, retrying without waiver:', error.message);
+      ({ data, error } = await insert({ ...row, ...methods }));
+    }
+    // 이전 마이그레이션도 미적용 시 기본 컬럼만 저장
     if (error && /column|schema cache/i.test(error.message || '')) {
       console.warn('[api/rentals] method columns missing, retrying without them:', error.message);
       ({ data, error } = await insert(row));
