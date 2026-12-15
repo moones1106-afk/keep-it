@@ -1179,12 +1179,18 @@ const PR={
  minRent:20000,                                   // 최소 대여료 2만원 (3일 기준 · 수수료 전)
  capNew:.04,                                      // 상한: 대여자 표시 3일 가격 ≤ 신품가의 4%
  capPct:{'전자기기':.02},                           // 전자기기 상한 2%
- ext:[.15,.10],                                   // 장기 할인: 4~7일째 하루 15%, 8일째부터 10%
+ extRate:.20,                                     // 4일째부터 하루당 3일 요금의 20% 추가 (v5 재무 모델 기준)
  capAbs:{'캠핑':60000},                            // 캠핑 상한 6만원
  renterFee:.1,                                    // 대여자 수수료 10% · 표시 가격에 포함
  storage:{'소형':8000,'중형':12000,'대형':25000},   // 월 보관료 (골프백은 중형 12,000원)
  ship:{'소형':3000,'중형':6000,'대형':20400},       // 일반 택배·용달 편도 실비
  golfShip:20000,                                  // 골프백 전용 택배 편도 20,000원 (왕복 4만원, 거점 수령 0원)
+ golfMonthlyFreq:.5,                              // 엑셀 목표: 세트당 월 0.5회 (두 달에 1번)
+ golfTiers:[                                      // 골프 등급별 3일 대여료 (신품가 기준 · 수수료 전)
+  {grade:'투어',minNew:3000000,b3:75000,label:'신품가 300만원 이상'},
+  {grade:'프리미엄',minNew:1500000,b3:55000,label:'신품가 150~300만원'},
+  {grade:'스탠다드',minNew:0,b3:35000,label:'신품가 50~150만원'}
+ ],
  waiver:{                                         // 현금 보증금 0원 → 등급별 선택형 손해면책 (쏘카형)
   '스탠다드':{fee:6000,cap:200000},
   '프리미엄':{fee:9500,cap:300000},
@@ -1202,24 +1208,32 @@ const waiverOf=p=>{
  const t=PR.waiver[g]||PR.waiver['스탠다드'];
  return {grade:g,fee:Number.isFinite(+p?.wf)?+p.wf:t.fee,cap:Number.isFinite(+p?.wcap)?+p.wcap:t.cap};
 };
-const isGolfBag=p=>p&&p.c==='골프'&&p.sz==='중형';
+const isGolfName=name=>/골프|캐디백|스탠드백|드라이버|아이언|퍼터/.test(name||'');
+const isGolfAccName=name=>/거리측정기|하드케이스|항공커버/.test(name||'');
+const isGolfBag=p=>p&&p.c==='골프'&&p.sz==='중형'&&!isGolfAccName(p.n);
+const isGolfBagSize=(sz,cat,name)=>sz==='중형'&&(cat==='골프'||isGolfName(name))&&!isGolfAccName(name);
+const isGolfClubSet=(cat,sz,name)=>(cat==='골프'||isGolfName(name))&&sz!=='소형'&&!isGolfAccName(name);
+const golfTierOf=(np,v)=>{
+ const ref=Number(np)>0?Number(np):(Number(v)>0?Math.round(Number(v)/0.6):0);
+ return PR.golfTiers.find(t=>ref>=t.minNew)||PR.golfTiers[PR.golfTiers.length-1];
+};
+const shipFeeFor=(sz,cat,name)=>isGolfBagSize(sz,cat,name)?PR.golfShip:(PR.ship[sz]||PR.ship['중형']);
 const r100=n=>Math.round(n/100)*100;
 const r10=n=>Math.round(n/10)*10;
-const rawRent3=(v,lvl)=>r100(v*PR.rate*(PR.dem[lvl]||1));              // 가액 × 8% × 수요계수 (박준영 기준)
+const rawRent3=(v,lvl)=>r100(v*PR.rate*(PR.dem[lvl]||1));              // 가액 × 8% × 수요계수 (비골프 품목)
 /* 렌탈샵보다 낮게: 상한 (수수료 전 금액) = min(신품가 × 4%(전자기기 2%), 카테고리 상한) ÷ 1.1 */
 const capPctOf=cat=>PR.capPct[cat]??PR.capNew;
 const capBase=(np,cat)=>Math.min(np>0?r100(np*capPctOf(cat)/(1+PR.renterFee)):Infinity,PR.capAbs[cat]?r100(PR.capAbs[cat]/(1+PR.renterFee)):Infinity);
-/* 소유자 정산 기준 3일 대여료 = max(최소 2만원, min(가액 × 8% × 수요, 상한)) — 최소 2만원이 상한보다 우선 */
-const rent3=(v,lvl,np,cat)=>Math.max(PR.minRent,Math.min(rawRent3(v,lvl),capBase(np,cat)));
-const minHit=(v,lvl,np,cat)=>Math.min(rawRent3(v,lvl),capBase(np,cat))<PR.minRent;   // 최소 대여료가 적용되는지
-const capHit=(v,lvl,np,cat)=>capBase(np,cat)<rawRent3(v,lvl)&&capBase(np,cat)>=PR.minRent; // 상한이 적용되는지
-const showDay=(v,lvl,np,cat)=>r100(rent3(v,lvl,np,cat)/3*(1+PR.renterFee));     // 대여자 표시 하루 가격 (수수료 포함 · 3일 요금 ÷ 3)
-const perRent=(v,lvl,plan,np,cat)=>r10(rent3(v,lvl,np,cat)*(PLANS[plan]||PLANS.basic).sh); // 대여 1건(3일)당 소유자 수익
-/* 대여자 가격: 물건마다 대여료 = max(최소 2만원, 3일 대여료 × 기간 배수), 표시가는 수수료 10% 포함
-   기간 배수: 1~3일 일수÷3 · 4~7일 1 + 15%씩 · 8일부터 1.6 + 10%씩 (7일 1.6배 · 14일 2.3배 · 30일 3.9배) */
-const rentMult=d=>d<=3?d/3:d<=7?1+(d-3)*PR.ext[0]:1+4*PR.ext[0]+(d-7)*PR.ext[1];
+/* 소유자 정산 기준 3일 대여료: 골프 풀세트는 신품가 등급별 정액(3.5/5.5/7.5만), 그 외는 가액·수요·상한 기준 */
+const rent3=(v,lvl,np,cat,sz,name)=>isGolfClubSet(cat,sz,name)?golfTierOf(np,v).b3:Math.max(PR.minRent,Math.min(rawRent3(v,lvl),capBase(np,cat)));
+const minHit=(v,lvl,np,cat,sz,name)=>!isGolfClubSet(cat,sz,name)&&Math.min(rawRent3(v,lvl),capBase(np,cat))<PR.minRent;
+const capHit=(v,lvl,np,cat,sz,name)=>!isGolfClubSet(cat,sz,name)&&capBase(np,cat)<rawRent3(v,lvl)&&capBase(np,cat)>=PR.minRent;
+const showDay=(v,lvl,np,cat,sz,name)=>r100(rent3(v,lvl,np,cat,sz,name)/3*(1+PR.renterFee));
+const perRent=(v,lvl,plan,np,cat,sz,name)=>r10(rent3(v,lvl,np,cat,sz,name)*(PLANS[plan]||PLANS.basic).sh); // 대여 1건(3일)당 소유자 수익
+/* 대여자 가격 (v5 엑셀 기준): 1~3일(당일~2박3일)은 모두 3일 기본 요금, 4일째부터 하루당 3일 요금의 20% 추가 */
+const rentMult=d=>d<=3?1:1+(d-3)*PR.extRate;
 const baseFor=(p,d)=>Math.max(PR.minRent,r100(p.b3*rentMult(d)));
-const flatFor=(p,d)=>r100(Math.max(PR.minRent,r100(p.b3*d/3))*(1+PR.renterFee)); // 장기 할인 없을 때 (할인액 표시용)
+const flatFor=(p,d)=>r100(baseFor(p,d)*(1+PR.renterFee));
 const showFor=(p,d)=>r100(baseFor(p,d)*(1+PR.renterFee));
 const minShow=r100(PR.minRent*(1+PR.renterFee));
 const protFee=v=>Math.max(PR.protMin,r10(v*PR.protRate));
@@ -1361,17 +1375,19 @@ const fee=()=>PR.storage[S.item.size]||PR.storage['중형'];
 const needProt=()=>!S.lend||S.plan!=='safe';
 const prot=()=>needProt()&&S.prot==='plus'?protFee(vMid()):0;
 const npNow=()=>S.aiFilled?Math.max(0,Math.round(+S.ai.price?.new_price||0)):0;   // AI 추정 신품가
-const perRange=()=>{const r=vRange();return r?[perRent(r[0],dLvl(),S.plan,npNow(),S.item.cat),perRent(r[1],dLvl(),S.plan,npNow(),S.item.cat)]:null};
-const perMid=()=>vMid()?perRent(vMid(),dLvl(),S.plan,npNow(),S.item.cat):0;
+const perRange=()=>{const r=vRange();if(!r)return null;return [perRent(r[0],dLvl(),S.plan,npNow(),S.item.cat,S.item.size,S.item.name),perRent(r[1],dLvl(),S.plan,npNow(),S.item.cat,S.item.size,S.item.name)]};
+const perMid=()=>vMid()||isGolfClubSet(S.item.cat,S.item.size,S.item.name)?perRent(vMid(),dLvl(),S.plan,npNow(),S.item.cat,S.item.size,S.item.name):0;
 const beNow=()=>beInfo(perMid(),fee()+prot());
-const pickFee=()=>S.item.size==='대형'?(S.pk.m==='self'?0:PR.ship['대형']):(PR.ship[S.item.size]||PR.ship['중형']);
+const pkCanDrop=()=>S.item.size==='대형'||isGolfBagSize(S.item.size,S.item.cat,S.item.name);
+const pkSelf=()=>pkCanDrop()&&S.pk.m==='self';
+const pickFee=()=>pkSelf()?0:shipFeeFor(S.item.size,S.item.cat,S.item.name);
 const canApply=()=>S.item.name.trim().length>0&&S.phase!=='scan'&&S.resultStatus!=='block'&&!(needProt()&&!S.prot);
 
 /* 보관 중인 물건의 가격 */
 const isPre=s=>s.st==='수거 예정';
 const itVal=s=>s.val||(s.vr?Math.round((s.vr[0]+s.vr[1])/2/1000)*1000:0);
-const itPer=s=>itVal(s)?perRent(itVal(s),s.dem||'보통',s.plan||'basic',s.np,s.cat):(s.per||0);
-const itPerRange=s=>s.vr&&!s.val?[perRent(s.vr[0],s.dem||'보통',s.plan||'basic',s.np,s.cat),perRent(s.vr[1],s.dem||'보통',s.plan||'basic',s.np,s.cat)]:[itPer(s),itPer(s)];
+const itPer=s=>itVal(s)?perRent(itVal(s),s.dem||'보통',s.plan||'basic',s.np,s.cat,s.size,s.n):(s.per||0);
+const itPerRange=s=>s.vr&&!s.val?[perRent(s.vr[0],s.dem||'보통',s.plan||'basic',s.np,s.cat,s.size,s.n),perRent(s.vr[1],s.dem||'보통',s.plan||'basic',s.np,s.cat,s.size,s.n)]:[itPer(s),itPer(s)];
 const itProt=s=>(!s.lend||(s.plan||'basic')!=='safe')&&s.prot==='plus'?protFee(itVal(s)):0;
 const itFee=s=>s.fee||PR.storage[s.size]||PR.storage['중형'];
 const itCost=s=>itFee(s)+itProt(s);
@@ -1472,11 +1488,11 @@ SCR.pricing=()=>{
    <p class="pfoot">제주 2박3일(2라운드) 기준 골프장 렌탈(약 8만원) · 배달 렌탈(9.6~14.4만원) 대비 최대 60% 저렴해요.</p>
   </div>
   <div class="sec">
-   <div class="sh"><b>기간별 장기 할인</b><span>4일째부터 자동 적용</span></div>
+   <div class="sh"><b>이용 기간별 요금 기준</b><span>박 수 + 1일 기준</span></div>
    <div class="tier3">
-    <div><span class="t-badge">1~3일</span><b class="t-price">기본</b><span class="t-sub">최소 22,000원</span><span class="t-pill">1일은 방문 전용</span></div>
-    <div><span class="t-badge">4~7일</span><b class="t-price">1.6<small>배</small></b><span class="t-sub">7일 기준</span><span class="t-pill">하루 15% 추가</span></div>
-    <div><span class="t-badge">8일+</span><b class="t-price">2.3<small>배</small></b><span class="t-sub">14일 기준</span><span class="t-pill">하루 10% 추가</span></div>
+    <div class="hi"><span class="t-badge">1~3일</span><b class="t-price">기본</b><span class="t-sub">당일~2박 3일</span><span class="t-pill">3일 요금 동일</span></div>
+    <div><span class="t-badge">4일</span><b class="t-price">1.2<small>배</small></b><span class="t-sub">3박 4일 기준</span><span class="t-pill">프리미엄 72,600원</span></div>
+    <div><span class="t-badge">4일 이후</span><b class="t-price">+20<small>%</small></b><span class="t-sub">하루당 추가</span><span class="t-pill">3일 요금의 20%</span></div>
    </div>
   </div>
   <div class="sec">
@@ -1554,7 +1570,7 @@ SCR.item=()=>{
 const retMin=s=>{let d=s.lend&&s.rented?addD(parse(s.rented),2):addD(TODAY,2);if(d.getDay()===0)d=addD(d,1);return d};
 SCR.ret=()=>{
  const s=selItem(),r=S.ret;if(!s)return SCR.box();
- const min=retMin(s),self=r.m==='self',shipF=PR.ship[s.size]||PR.ship['중형'];
+ const min=retMin(s),self=r.m==='self',shipF=shipFeeFor(s.size,s.cat,s.n);
  const why=s.lend&&s.rented?`<div class="note" style="margin:0 0 10px">지금 대여 중이라 ${fmt(s.rented)} 반납 검수가 끝난 뒤, ${fmt(key(min))}부터 받을 수 있어요.</div>`:'';
  return `<div class="scr">${top('돌려받기')}
  <div class="copy"><h2>어떻게 받으실래요?</h2><p>${esc(josa(s.n,'을','를'))} ${self?'보관소에서 바로 꺼내 드려요.':'포장해서 문 앞까지 보내줘요.'} 일요일은 쉬어요.</p></div>
@@ -1581,7 +1597,8 @@ SCR.apply=()=>{
   notice=`<div class="sec" style="margin-top:12px"><div class="alert"><b>보관할 수 없는 물품이에요 (${esc(btype)})</b><p>${esc(breason)}</p><div class="row"><button data-a="pick">다른 물건 올리기</button><button data-a="dismiss-alert">직접 입력할게요</button></div></div></div>`;
  }
 
- const big=it.size==='대형';
+ const big=it.size==='대형',gSet=isGolfClubSet(it.cat,it.size,it.name),pfEst=shipFeeFor(it.size,it.cat,it.name);
+ const halfNet=gSet&&perMid()?Math.round(perMid()*PR.golfMonthlyFreq)-(fee()+prot()):null;
  const revBlock=!S.lend
   ?`<div class="rev-card">
      <div class="rev-head" style="margin-bottom:6px">
@@ -1590,7 +1607,7 @@ SCR.apply=()=>{
      </div>
      <ul class="rev-notes" style="margin-top:0">
       <li>· 대여 없이 안전하게 보관만 해요</li>
-      <li>· 방문 수거비 ${won(PR.ship[it.size])}${big?' (용달 · 보관소에 직접 맡기면 무료)':''} · 첫 달에 함께 결제</li>
+      <li>· 방문 수거비 ${won(pfEst)}${pkCanDrop()?` (${big?'용달':'골프백 택배'} · 보관소에 직접 맡기면 무료)`:''} · 첫 달에 함께 결제</li>
      </ul>
     </div>`
   :!S.aiFilled||!pr
@@ -1604,9 +1621,10 @@ SCR.apply=()=>{
       <div><span>3일 대여 1건 · 내 몫 ${Math.round(pl.sh*100)}%</span><b>+${won(perMid())}</b></div>
       <div><span>월 보관료 (${it.size})${prot()?' + 추가 보장':''}</span><b>${won(fee()+prot())}</b></div>
       ${be?`<div><span>월 ${be.n}건 빌려 나가면</span><b class="plus">+${won(be.gain)} 남아요</b></div>`:''}
+      ${halfNet!==null?`<div><span>두 달에 1번(월 0.5회) 빌려 나가면</span><b class="${halfNet>=0?'plus':''}">${halfNet>=0?`+${won(halfNet)} 남아요`:`−${won(-halfNet)}`}</b></div>`:''}
      </div>
      <div class="dem-l"><span class="tag ${lvl==='높음'?'g':lvl==='낮음'?'ed':''}">수요 ${lvl}</span><span>${esc(dem.reason||'')}</span></div>
-     <ul class="rev-notes">${vRange()&&minHit(vRange()[0],lvl,npNow(),S.item.cat)?`<li>· 가액이 낮아도 3일 대여료는 최소 ${won(PR.minRent)}으로 받아요</li>`:''}${vRange()&&capHit(vRange()[1],lvl,npNow(),S.item.cat)?`<li>· 렌탈샵보다 싸게 빌려주도록 가격 상한을 둬요</li>`:''}<li>· 가액과 수익은 입고 검수 후 확정돼요</li></ul>
+     <ul class="rev-notes">${vRange()&&minHit(vRange()[0],lvl,npNow(),it.cat,it.size,it.name)?`<li>· 가액이 낮아도 3일 대여료는 최소 ${won(PR.minRent)}으로 받아요</li>`:''}${vRange()&&capHit(vRange()[1],lvl,npNow(),it.cat,it.size,it.name)?`<li>· 렌탈샵보다 싸게 빌려주도록 가격 상한을 둬요</li>`:''}<li>· ${gSet?'등급과 수익':'가액과 수익'}은 입고 검수 후 확정돼요</li></ul>
     </div>`;
  /* 수익 배분 플랜 · 파손·분실 보상 한도 (보관만 하기 포함, 기본 선택 없음) */
  const protChoiceHTML=`<div class="fl2-row"><b>${S.lend?'② ':''}파손·분실 보상 한도</b>${S.lend?'':`<button class="rev-q" data-a="comp">보상 기준 자세히 ${I(IC.chev,'xs')}</button>`}</div>
@@ -1692,30 +1710,39 @@ SCR.proof=()=>{
   '낮음':{h:'계절·시기별로 찾는 편이에요',ppl:'4명',delta:'최근 30일 기준',first:'9.1일',days:'1.8일',top:24000,avg:14000,low:6000}
  }[lvl]||{h:'지금 찾는 사람이 많아요',ppl:'23명',delta:'지난달보다 +6명',first:'2.3일',days:'6.4일',top:62000,avg:41000,low:18000};
  const lv=dLvl(),k=PR.dem[lv],r=vRange(),pl=PLANS[S.plan]||PLANS.basic,pr=perRange();
- const np=npNow(),ct=S.item.cat,r3=r?[rent3(r[0],lv,np,ct),rent3(r[1],lv,np,ct)]:null,capOn=r&&capHit(r[1],lv,np,ct),
+ const np=npNow(),ct=S.item.cat,sz=S.item.size,nm=S.item.name,gSet=isGolfClubSet(ct,sz,nm),gt=gSet?golfTierOf(np,vMid()):null;
+ const r3=r?[rent3(r[0],lv,np,ct,sz,nm),rent3(r[1],lv,np,ct,sz,nm)]:null,capOn=r&&capHit(r[1],lv,np,ct,sz,nm),
   raw3=r?[Math.max(PR.minRent,rawRent3(r[0],lv)),Math.max(PR.minRent,rawRent3(r[1],lv))]:null;
+ const proofCard=gSet&&gt
+  ?`<div class="sec"><div class="sh"><b>1건 수익은 이렇게 계산해요</b><span>골프 등급별 3일 정액 기준</span></div><div class="card"><div class="sum">
+   <div><span>예상 신품가 · 골프 등급</span><b>${np?`${man(np)} · `:''}${gt.grade}</b></div>
+   <div><span>골프 등급별 3일 대여료 (수수료 전)</span><b>${won(gt.b3)}</b></div>
+   <div><span>${pl.n} 플랜 · 내 몫</span><b>${Math.round(pl.sh*100)}%</b></div>
+   <div class="t"><span>빌려줄 때마다</span><span>+${won(perMid())}</span></div>
+  </div><div class="note">골프 품목은 신품가 기준 등급별 3일 대여료(스탠다드 3.5만·프리미엄 5.5만·투어 7.5만) × 내 몫(플랜별 60~80%)으로 계산해요. 빌리는 분 표시가는 수수료 10%를 더한 금액(38,500·60,500·82,500원)이며, 수수료·손해면책료·택배비는 소유자 정산에서 제외돼요. 최종 등급은 입고 검수 후 확정돼요.</div></div></div>`
+  :r&&pr
+  ?`<div class="sec"><div class="sh"><b>1건 수익은 이렇게 계산해요</b><span>3일 대여 기준</span></div><div class="card"><div class="sum">
+   <div><span>예상 가액 · 중고 시세</span><b>${manR(r[0],r[1])}</b></div>
+   <div><span>3일 대여료 · 가액의 8%${k!==1?` × 수요 ${k}`:''} · 최소 2만원</span><b>${capOn?rng(raw3[0],raw3[1]):rng(r3[0],r3[1])}</b></div>
+   ${capOn?`<div><span>상한 적용 · 빌리는 분 3일 가격 ≤ ${capBase(np,ct)===capBase(0,ct)?`${esc(ct)} ${won(PR.capAbs[ct])}`:`신품가 ${man(np)}의 ${Math.round(capPctOf(ct)*100)}%`}</span><b>${rng(r3[0],r3[1])}</b></div>`:''}
+   <div><span>${pl.n} 플랜 · 내 몫</span><b>${Math.round(pl.sh*100)}%</b></div>
+   <div class="t"><span>빌려줄 때마다</span><span>+${rng(pr[0],pr[1])}</span></div>
+  </div><div class="note">대여 1건마다 검수·케어·포장 비용이 들어서, 가액이 낮아도 3일 대여료는 최소 2만원이에요. 렌탈샵보다 싸게 빌려주도록 빌리는 분이 내는 3일 가격은 신품가의 4%(전자기기 2%, 캠핑은 최대 6만원)를 넘지 않아요. 최소 2만원이 상한보다 우선이에요. 빌리는 분에게는 수수료 10%를 더한 가격으로 보여요. 가액은 검수 등급에 따라 시세 범위 안에서 확정돼요 (A 상단 · B 중간 · C 하단).</div></div></div>`:'';
  return `<div class="scr">${top('계산 근거')}
  <div class="copy"><h2>${esc(S.item.cat)} 용품은<br>${preset.h}</h2><p>키빗 보관·대여 데이터 · 최근 30일 기준</p></div>
  <div class="sec" style="margin-top:0"><div class="st2"><div class="card"><small>이 물건을 찾는 사람</small><b>${preset.ppl}</b><small class="plus">${preset.delta}</small></div><div class="card"><small>입고 후 첫 대여까지</small><b>${preset.first}</b><small>평균</small></div></div></div>
- ${r&&pr?`<div class="sec"><div class="sh"><b>1건 수익은 이렇게 계산해요</b><span>3일 대여 기준</span></div><div class="card"><div class="sum">
-  <div><span>예상 가액 · 중고 시세</span><b>${manR(r[0],r[1])}</b></div>
-  <div><span>3일 대여료 · 가액의 8%${k!==1?` × 수요 ${k}`:''} · 최소 2만원</span><b>${capOn?rng(raw3[0],raw3[1]):rng(r3[0],r3[1])}</b></div>
-  ${capOn?`<div><span>상한 적용 · 빌리는 분 3일 가격 ≤ ${capBase(np,ct)===capBase(0,ct)?`${esc(ct)} ${won(PR.capAbs[ct])}`:`신품가 ${man(np)}의 ${Math.round(capPctOf(ct)*100)}%`}</span><b>${rng(r3[0],r3[1])}</b></div>`:''}
-  <div><span>${pl.n} 플랜 · 내 몫</span><b>${Math.round(pl.sh*100)}%</b></div>
-  <div class="t"><span>빌려줄 때마다</span><span>+${rng(pr[0],pr[1])}</span></div>
- </div><div class="note">대여 1건마다 검수·케어·포장 비용이 들어서, 가액이 낮아도 3일 대여료는 최소 2만원이에요. 렌탈샵보다 싸게 빌려주도록 빌리는 분이 내는 3일 가격은 신품가의 4%(전자기기 2%, 캠핑은 최대 6만원)를 넘지 않아요. 최소 2만원이 상한보다 우선이에요. 빌리는 분에게는 수수료 10%를 더한 가격으로 보여요. 가액은 검수 등급에 따라 시세 범위 안에서 확정돼요 (A 상단 · B 중간 · C 하단).</div></div></div>`:''}
+ ${proofCard}
  <div class="sec" style="margin-bottom:8px"><div class="sh"><b>최근 3개월 대여 문의</b><span>주별 건수</span></div><div class="card"><svg class="spark" id="spark" viewBox="0 0 320 96" preserveAspectRatio="none"></svg><div class="row" style="justify-content:space-between;font-size:11px;color:var(--mut)"><span>9월</span><span>10월</span><span>11월</span><span>12월</span></div></div></div>
  ${cta('확인했어요',true,'','back')}</div>`;
 };
 
-const pkSelf=()=>S.item.size==='대형'&&S.pk.m==='self';
 SCR.pickup=()=>{
- const p=S.pk,big=S.item.size==='대형',self=pkSelf(),ok=p.date&&(self||(p.addr&&p.addr2.trim()));
+ const p=S.pk,big=S.item.size==='대형',canDrop=pkCanDrop(),self=pkSelf(),pfFull=shipFeeFor(S.item.size,S.item.cat,S.item.name),ok=p.date&&(self||(p.addr&&p.addr2.trim()));
  return `<div class="scr">${top('수거 예약')}
  ${stepsHTML(APPLY_STEPS,1)}
- <div class="copy"><h2>${self?'언제 맡기러<br>오실래요?':'언제 가지러<br>갈까요?'}</h2><p>${self?`${STORE.n}에 가져오시면 바로 입고해요. 일요일은 쉬어요.`:`기사님이 문 앞에서 직접 받아 가요. 수거비는 ${big?'용달':'택배'} 실비 ${won(pickFee())}이에요. 일요일은 쉬어요.`}</p></div>
- ${big?`<div class="sec" style="margin-top:0"><div class="seg">${[['visit','용달 방문 수거',won(PR.ship['대형'])],['self','보관소에 직접 맡기기','무료']].map(m=>`<button style="height:54px" class="${p.m===m[0]?'on':''}" data-a="pk-m" data-v="${m[0]}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div></div>`:''}
- <div class="sec" ${big?'':'style="margin-top:0"'}>${cal('pk','single',addD(TODAY,1),{s:p.date})}
+ <div class="copy"><h2>${self?'언제 맡기러<br>오실래요?':'언제 가지러<br>갈까요?'}</h2><p>${self?`${STORE.n}에 가져오시면 바로 입고해요. 일요일은 쉬어요.`:`기사님이 문 앞에서 직접 받아 가요. 수거비는 ${big?'용달':'택배'} 실비 ${won(pfFull)}이에요. 일요일은 쉬어요.`}</p></div>
+ ${canDrop?`<div class="sec" style="margin-top:0"><div class="seg">${[['visit',`${big?'용달':'택배'} 방문 수거`,won(pfFull)],['self','보관소에 직접 맡기기','무료']].map(m=>`<button style="height:54px" class="${p.m===m[0]?'on':''}" data-a="pk-m" data-v="${m[0]}">${m[1]}<small>${m[2]}</small></button>`).join('')}</div></div>`:''}
+ <div class="sec" ${canDrop?'':'style="margin-top:0"'}>${cal('pk','single',addD(TODAY,1),{s:p.date})}
  ${p.date?`<div class="cnote"><span>선택한 날</span><b>${fmt(p.date)}</b></div>`:''}</div>
  ${self?`<div class="sec"><div class="sh"><b>맡기러 갈 곳</b></div><div class="card">${storeHTML('신청번호를 말씀해 주시면 바로 받아 드려요')}</div></div>`
  :`<div class="sec"><div class="sh"><b>수거 주소</b></div>
@@ -1831,7 +1858,7 @@ SCR.detail=()=>{const k=S.detail,p=P[k],s2=shipOf(p)*2,t3=p.s3,big=p.sz==='대�
  <div style="font-size:12px;color:var(--mut);margin-top:3px">완전 보장 면책 ${won(w.fee)} (선택) · 기본 보장 본인부담 상한 ${man(w.cap)}</div>
  <div class="owner"><i>${esc(p.ow)}</i><div><b>${esc(p.ow)}** 님의 물건</b><br><span style="color:var(--mut)">${STORE.n}에 보관 중</span></div><span class="tag" style="margin-left:auto">키빗 검수</span></div></div>
  <div class="sec"><div class="card"><div class="sh" style="margin-bottom:6px"><b style="font-size:14px">상품 설명</b></div><p style="margin:0;font-size:13.5px;color:#47524D;line-height:1.65">${esc(p.d)}</p></div></div>
- <div class="sec"><div class="card"><dl class="kv"><dt>상태</dt><dd>${esc(p.st)}</dd><dt>구성품</dt><dd>${esc(p.inc)}</dd><dt>크기</dt><dd>${esc(p.sz)}${gbag?' (골프백 기본 등급)':''}</dd><dt>손해면책</dt><dd>무료 기본(최대 ${man(w.cap)} 부담) 또는 완전 보장 ${won(w.fee)} (본인부담 0원)</dd><dt>기간별 대여료</dt><dd>${[1,3,7,14].map(d=>`${d}일 ${won(showFor(p,d))}`).join(' · ')}<br><small style="color:var(--mut)">3일 넘으면 하루 요금이 내려가요</small></dd><dt>받는 방법</dt><dd>${big?'보관소 직접 수령·반납만 가능해요':gbag?`보관소 직접 수령 무료 · 골프백 택배 편도 ${won(shipOf(p))}`:`택배 왕복 ${won(s2)} 포함 · 보관소에서 직접 받으면 빠져요`}</dd></dl></div></div>
+ <div class="sec"><div class="card"><dl class="kv"><dt>상태</dt><dd>${esc(p.st)}</dd><dt>구성품</dt><dd>${esc(p.inc)}</dd><dt>크기</dt><dd>${esc(p.sz)}${gbag?' (골프백 기본 등급)':''}</dd><dt>손해면책</dt><dd>무료 기본(최대 ${man(w.cap)} 부담) 또는 완전 보장 ${won(w.fee)} (본인부담 0원)</dd><dt>기간별 대여료</dt><dd>1~3일(당일~2박3일) ${won(showFor(p,3))} · 4일(3박4일) ${won(showFor(p,4))}<br><small style="color:var(--mut)">4일째부터 하루당 3일 요금의 20% 추가 (+${won(r100(p.b3*PR.extRate*(1+PR.renterFee)))})</small></dd><dt>받는 방법</dt><dd>${big?'보관소 직접 수령·반납만 가능해요':gbag?`보관소 직접 수령 무료 · 골프백 택배 편도 ${won(shipOf(p))}`:`택배 왕복 ${won(s2)} 포함 · 보관소에서 직접 받으면 빠져요`}</dd></dl></div></div>
  <div class="sec"><div class="sh"><b style="display:inline-flex;align-items:center;gap:5px">후기 <span style="color:var(--gold);display:inline-flex">${I(IC.star,'sm fill')}</span> ${p.r}</b><span>${p.rc}개</span></div><div class="card" style="padding:4px 16px">${(()=>{
   const rvs={
    '골프':[['제주라운딩**','제주 2박3일 2라운드 치는데 골프장 렌탈보다 절반 가격에 채 컨디션도 훨씬 좋았어요. 완전 보장 면책까지 들어서 마음 편히 쳤습니다!'],['싱글도전**','그립이랑 헤드가 새것처럼 관리돼 있어서 바로 필드 나갔어요. 면책 옵션 덕분에 라운딩 내내 부담이 덜하네요.']],
@@ -1844,29 +1871,30 @@ SCR.detail=()=>{const k=S.detail,p=P[k],s2=shipOf(p)*2,t3=p.s3,big=p.sz==='대�
  })()}</div></div>
  ${cta('대여 기간 선택하기',true,'','rent-one')}</div>`};
 
-const rentCalc=()=>{const R=S.rent,items=R.items.map(k=>P[k]).filter(Boolean),days=R.s&&R.e?diff(R.s,R.e):0;
+const rentCalc=()=>{const R=S.rent,items=R.items.map(k=>P[k]).filter(Boolean),nights=R.s&&R.e?diff(R.s,R.e):0,days=R.s&&R.e?nights+1:0;
  const ship1=items.reduce((a,p)=>a+shipOf(p),0),hasL=items.some(p=>p.sz==='대형');
- const parcelOk=days!==1&&!hasL,recv=parcelOk?R.recv:'store',retn=parcelOk?R.retn:'store';
- /* 물건마다 최소 대여료 2만원(수수료 포함 22,000원)을 적용 */
+ const parcelOk=!hasL,recv=parcelOk?R.recv:'store',retn=parcelOk?R.retn:'store';
+ /* 이용 일수 = 박 수 + 1 (1~3일은 3일 요금, 4일째부터 하루 +20%) */
  const rentFee=days?items.reduce((a,p)=>a+showFor(p,days),0):0,rentBase=days?items.reduce((a,p)=>a+baseFor(p,days),0):0;
- const minItems=days?items.filter(p=>baseFor(p,days)===PR.minRent):[],longDisc=days>3?items.reduce((a,p)=>a+flatFor(p,days)-showFor(p,days),0):0;
+ const minItems=days?items.filter(p=>baseFor(p,days)===PR.minRent):[],longDisc=0;
  const waiverFull=items.reduce((a,p)=>a+waiverOf(p).fee,0),deductCap=items.reduce((a,p)=>a+waiverOf(p).cap,0);
  const waiverFee=R.waiver==='full'?waiverFull:0;
  const shipActual=(recv==='parcel'?ship1:0)+(retn==='door'?ship1:0);
  const base=rentFee+ship1*2,discR=recv==='store'?ship1:0,discT=retn==='store'?ship1:0;
- return {R,items,days,ship1,shipActual,hasL,parcelOk,recv,retn,rentFee,minItems,longDisc,base,discR,discT,waiverFull,deductCap,waiverFee,tot:rentFee+shipActual+waiverFee,svc:rentFee-rentBase}};
+ return {R,items,nights,days,ship1,shipActual,hasL,parcelOk,recv,retn,rentFee,minItems,longDisc,base,discR,discT,waiverFull,deductCap,waiverFee,tot:rentFee+shipActual+waiverFee,svc:rentFee-rentBase}};
 SCR.checkout=()=>{
- const C=rentCalc(),{R,items,days,parcelOk,recv,retn,rentFee,shipActual,waiverFull,deductCap,waiverFee,tot}=C;
+ const C=rentCalc(),{R,items,nights,days,parcelOk,recv,retn,rentFee,shipActual,waiverFull,deductCap,waiverFee,tot}=C;
  const isMin=p=>C.minItems.includes(p);
- const lockWhy=C.hasL?'대형 물품은 보관소에서만 주고받을 수 있어요':'1일 대여는 보관소에서만 주고받을 수 있어요';
+ const lockWhy='대형 물품은 보관소에서만 주고받을 수 있어요';
  const ok=days>0&&R.agree;
  const seg=(a,cur,opts)=>`<div class="seg">${opts.map(o=>`<button style="height:54px" class="${cur===o[0]?'on':''}" data-a="${a}" data-v="${o[0]}"${o[3]?' disabled':''}>${o[1]}<small>${o[2]}</small></button>`).join('')}</div>`;
  const recvTxt=R.s?(recv==='store'?`${fmt(R.s)}부터 방문 수령`:`${fmt(key(addD(parse(R.s),-1)))} 도착`):'';
  const shipLabel=items.some(isGolfBag)?'골프백 택배':'택배';
+ const dayLabel=days?(days<=3?'3일':`${days}일`):'';
  return `<div class="scr">${top('주문·결제')}
- <div class="sec" style="margin-top:4px"><div class="sh"><b>빌릴 물건 ${items.length}개</b><span>${days?`${days}일 ${won(rentFee)}`:`3일 ${won(items.reduce((a,p)=>a+p.s3,0))}`}</span></div><div class="card" style="padding:8px 12px">${R.items.filter(k=>P[k]).map(k=>{const w=waiverOf(P[k]);return `<div class="row" style="padding:6px 0;gap:10px">${art(P[k].a).replace('class="art','style="width:48px;height:48px;flex:none;border-radius:12px" class="art')}<div style="flex:1"><b style="font-size:13.5px">${esc(P[k].n)}</b><div style="font-size:12px;color:var(--mut)">${days?`${days}일 ${won(showFor(P[k],days))}${isMin(P[k])?' · 최소 대여료':''}`:`3일 ${won(P[k].s3)}`} · ${w.grade} 면책 ${won(w.fee)}</div></div>${R.items.length>1?`<button class="icb" data-a="rm" data-k="${k}" aria-label="빼기">${I(IC.x,'sm')}</button>`:''}</div>`;}).join('')}</div></div>
+ <div class="sec" style="margin-top:4px"><div class="sh"><b>빌릴 물건 ${items.length}개</b><span>${days?`${dayLabel} ${won(rentFee)}`:`1~3일 ${won(items.reduce((a,p)=>a+p.s3,0))}`}</span></div><div class="card" style="padding:8px 12px">${R.items.filter(k=>P[k]).map(k=>{const w=waiverOf(P[k]);return `<div class="row" style="padding:6px 0;gap:10px">${art(P[k].a).replace('class="art','style="width:48px;height:48px;flex:none;border-radius:12px" class="art')}<div style="flex:1"><b style="font-size:13.5px">${esc(P[k].n)}</b><div style="font-size:12px;color:var(--mut)">${days?`${dayLabel} ${won(showFor(P[k],days))}${isMin(P[k])?' · 최소 대여료':''}`:`1~3일 ${won(P[k].s3)}`} · ${w.grade} 면책 ${won(w.fee)}</div></div>${R.items.length>1?`<button class="icb" data-a="rm" data-k="${k}" aria-label="빼기">${I(IC.x,'sm')}</button>`:''}</div>`;}).join('')}</div></div>
  <div class="sec"><div class="sh"><b>대여 기간</b><span>${R.s&&!R.e?'반납일을 골라 주세요':'받는 날과 반납일을 골라 주세요'}</span></div>${cal('rt','range',addD(TODAY,1),{s:R.s,e:R.e})}
- ${days?`<div class="cnote"><span>${fmt(R.s)} → ${fmt(R.e)}</span><b>${days}박 ${days+1}일 · ${days}일 요금</b></div>`:''}</div>
+ ${days?`<div class="cnote"><span>${fmt(R.s)} → ${fmt(R.e)}</span><b>${nights}박 ${days}일 · ${dayLabel} 요금</b></div>`:''}</div>
  <div class="sec"><div class="sh"><b>받는 방법</b>${recvTxt?`<span>${recvTxt}</span>`:''}</div>${seg('recv',recv,[['store','보관소에서 받기','무료 (추천)'],['parcel',`${shipLabel}로 받기`,`+${won(C.ship1)} · 전날 도착`,!parcelOk]])}</div>
  <div class="sec"><div class="sh"><b>반납 방법</b>${R.e?`<span>${fmt(R.e)}</span>`:''}</div>${seg('retn',retn,[['store','보관소에 반납','무료 (추천)'],['door','문 앞 반납',`+${won(C.ship1)} · 기사님 수거`,!parcelOk]])}
  ${parcelOk?'':`<p class="pnote" style="margin-top:8px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:5px">${I(IC.store,'xs')} ${lockWhy}</p>`}
@@ -1879,7 +1907,7 @@ SCR.checkout=()=>{
   </div>
   <p class="fl2-sub" style="margin:8px 2px 0">등록 카드 사전승인으로 간편 대여해요. 완전 보장을 선택하면 라운딩·사용 중 파손 시 수리비 본인부담이 0원이에요.</p>
  </div>
- <div class="sec"><div class="sh"><b>결제 금액</b></div><div class="card"><div class="sum"><div><span>대여료 ${days?`${days}일`:'(기간 선택)'}</span><b>${won(rentFee)}</b></div><div><span>배송비 (${recv==='store'&&retn==='store'?'보관소 왕복 무료':`${recv==='parcel'?'수령':''}${recv==='parcel'&&retn==='door'?'·':''}${retn==='door'?'반납':''} 택배`})</span><b class="${shipActual?'':'plus'}">${shipActual?won(shipActual):'0원'}</b></div><div><span>손해면책 <small style="color:var(--mut)">${R.waiver==='full'?'완전 보장 · 본인부담 0원':`기본 보장 · 최대 ${man(deductCap)}`}</small></span><b>${won(waiverFee)}</b></div><div class="t"><span>총 결제 금액</span><span>${won(tot)}</span></div></div><p class="pnote" style="margin:10px 0 0;color:var(--mut);font-weight:500">대여료에 서비스 수수료(10%)가 포함돼 있어요${days?` · ${won(C.svc)}`:''}${C.longDisc>0?`<br>${days}일 빌려서 장기 할인 ${won(C.longDisc)}이 적용됐어요`:''}${C.minItems.length?`<br>물건마다 최소 대여료는 ${won(minShow)}이에요`:''}</p></div></div>
+ <div class="sec"><div class="sh"><b>결제 금액</b></div><div class="card"><div class="sum"><div><span>대여료 ${days?dayLabel:'(기간 선택)'}</span><b>${won(rentFee)}</b></div><div><span>배송비 (${recv==='store'&&retn==='store'?'보관소 왕복 무료':`${recv==='parcel'?'수령':''}${recv==='parcel'&&retn==='door'?'·':''}${retn==='door'?'반납':''} 택배`})</span><b class="${shipActual?'':'plus'}">${shipActual?won(shipActual):'0원'}</b></div><div><span>손해면책 <small style="color:var(--mut)">${R.waiver==='full'?'완전 보장 · 본인부담 0원':`기본 보장 · 최대 ${man(deductCap)}`}</small></span><b>${won(waiverFee)}</b></div><div class="t"><span>총 결제 금액</span><span>${won(tot)}</span></div></div><p class="pnote" style="margin:10px 0 0;color:var(--mut);font-weight:500">대여료에 서비스 수수료(10%)가 포함돼 있어요${days?` · ${won(C.svc)}`:''}${days>3?`<br>4일째부터 하루당 3일 요금의 20%가 추가돼요`:''}${C.minItems.length?`<br>물건마다 최소 대여료는 ${won(minShow)}이에요`:''}</p></div></div>
  <div class="sec"><div class="pm">${[['kakao','카카오페이','#FFE600','#191600',IC.wallet],['card','신한카드 ****1234','#1F4FA0','#fff',IC.card]].map(m=>`<button class="${R.pay===m[0]?'on':''}" data-a="rpay" data-v="${m[0]}"><i style="background:${m[2]};color:${m[3]}">${I(m[4],'sm')}</i><span>${m[1]}</span></button>`).join('')}</div></div>
  <div class="sec"><button class="agree ${R.agree?'on':''}" data-a="ragree"><i class="ck"></i><span><b>대여 약관과 손해면책 규정에 동의해요</b><small>${R.waiver==='full'?'완전 보장 면책 적용 · 파손 시 본인부담금 0원':`기본 보장 적용 · 파손 시 최대 ${man(deductCap)}까지 수리비가 청구될 수 있어요`}</small></span></button></div>
  ${cta(days?`${won(tot)} 결제하기`:'결제하기',ok,'','rent-pay')}</div>`};
@@ -2300,7 +2328,7 @@ async function persistStorageApplication(){
     quantity:S.item.qty,
     lend:S.lend,
     period_months:S.period,
-    day_rate:S.lend&&vMid()?showDay(vMid(),dLvl(),npNow(),S.item.cat):0,
+    day_rate:S.lend&&vMid()?showDay(vMid(),dLvl(),npNow(),S.item.cat,S.item.size,S.item.name):0,
     days_per_month:0,
     monthly_income:0,
     storage_fee:fee(),
@@ -2311,10 +2339,10 @@ async function persistStorageApplication(){
     est_value_min:vRange()?.[0]||null,
     est_value_max:vRange()?.[1]||null,
     demand_level:dLvl(),
-    rent_3d_owner:S.lend&&vMid()?rent3(vMid(),dLvl(),npNow(),S.item.cat):0,
+    rent_3d_owner:S.lend&&vMid()?rent3(vMid(),dLvl(),npNow(),S.item.cat,S.item.size,S.item.name):0,
     new_price:npNow()||null,
     per_rental_income:S.lend?perMid():0,
-    pickup_method:S.item.size==='대형'&&S.pk.m==='self'?'self':'visit',
+    pickup_method:pkSelf()?'self':'visit',
     pickup_fee:pickFee(),
     listing_title:S.lend?(S.post.t||`${S.item.name} 빌려줘요`):null,
     listing_body:S.lend?S.post.b:null,
